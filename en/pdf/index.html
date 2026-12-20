@@ -94,15 +94,15 @@
   <main class="container">
     <section class="hero">
       <h1>PDF Tools</h1>
-      <p class="subtitle">From merge, split, and edit to conversion — everyday PDF tasks, right in your browser.</p>
+      <p class="subtitle">Merge, split, edit, convert, and sign PDFs right in your browser.</p>
     </section>
 
     <div class="privacy-box" style="margin-top:18px">
       <span class="icon" aria-hidden="true">🔒</span>
-      <div><b>Your PDFs never leave your browser.</b> Uploaded PDFs are processed only in your browser's memory, and even the site operator cannot see the contents. Safe for contracts, resumes, and other sensitive documents.</div>
+      <div><b>Your PDFs never leave your browser.</b> Everything runs locally in memory, safe for contracts, resumes, and private documents.</div>
     </div>
 
-    <div class="ad-slot">[ AdSense — PDF Tools ]</div>
+    <div class="ad-slot">[ AdSense - PDF Tools ]</div>
 
     <div class="tool-search">
       <span class="ts-icon" aria-hidden="true">🔍</span>
@@ -112,33 +112,57 @@
     </div>
 
     <div class="tool-no-result" id="toolNoResult" hidden>
-      <strong>No results</strong> — try a different keyword.
+      <strong>No results found.</strong> Try a different keyword.
     </div>
 
-    <section class="category-section">
+    <nav class="category-pills" aria-label="PDF tool categories">
+      <a class="pill" href="#cat-pdf-edit">Merge, Split &amp; Edit<span class="count">5</span></a>
+      <a class="pill" href="#cat-pdf-convert">Format Conversion<span class="count">2</span></a>
+      <a class="pill" href="#cat-pdf-security">Security &amp; E-Sign<span class="count">3</span></a>
+    </nav>
+
+    <section class="category-section" id="cat-pdf-edit">
       <div class="header">
-        <div class="title">PDF Tools</div>
-        <div class="count">10</div>
+        <div class="title">Merge, Split &amp; Edit</div>
+        <span class="count">5 tools</span>
       </div>
       <div class="tool-grid">
-        <a class="tool-card" href="./pdf-merge/" data-keywords="merge pdf combine join free no watermark"><div class="icon">📑</div><div class="name">Merge PDF</div><div class="desc">Combine multiple PDFs into one — no watermark, no signup</div></a>
-        <a class="tool-card" href="./pdf-split/" data-keywords="split pdf extract pages range"><div class="icon">✂️</div><div class="name">Split PDF</div><div class="desc">Extract pages by range (1-3,5,7-10) into a new PDF</div></a>
-        <a class="tool-card" href="./pdf-edit/" data-keywords="pdf edit delete reorder rotate pages organize"><div class="icon">📝</div><div class="name">PDF Edit</div><div class="desc">Delete, reorder, and rotate pages on one screen (with thumbnail preview)</div></a>
-        <a class="tool-card" href="./pdf-stamp/" data-update data-keywords="pdf watermark pdf page numbers pdf metadata edit pdf change title"><div class="icon">🏷️</div><div class="name">PDF Watermark / Numbers / Metadata</div><div class="desc">Add watermark + page numbers + edit title / author — 3-in-1</div></a>
-        <a class="tool-card" href="./img-to-pdf/" data-keywords="image to pdf jpg png photos to pdf"><div class="icon">🖼️</div><div class="name">Image to PDF</div><div class="desc">Combine multiple photos into a single PDF — A4, Letter, or original size</div></a>
-        <a class="tool-card" href="./pdf-to-image/" data-keywords="pdf to jpg png convert image extract"><div class="icon">🎞️</div><div class="name">PDF to Image</div><div class="desc">Convert PDF pages to PNG / JPG — DPI options, page selection</div></a>
-        <a class="tool-card" href="./pdf-encrypt/" data-keywords="encrypt pdf password protect pdf pdf security rc4 lock"><div class="icon">🔒</div><div class="name">Encrypt PDF</div><div class="desc">Add password + restrict printing/copying/editing (RC4 128-bit)</div></a>
-        <a class="tool-card" href="./pdf-unlock/" data-keywords="remove pdf password unlock pdf decrypt"><div class="icon">🔓</div><div class="name">Unlock PDF</div><div class="desc">Remove password (you must know it) — lossless text & image preservation</div></a>
-        <a class="tool-card" href="./pdf-esign/" data-keywords="pdf esign pdf signature sign pdf electronic signature free contract sign"><div class="icon">✒️</div><div class="name">PDF E-Sign</div><div class="desc">Insert handwriting / text / image signature, drag to position & resize</div></a>
-        <a class="tool-card" href="./pdf-annotate/" data-new data-keywords="pdf edit pdf annotate add text to pdf pdf highlighter pdf white out fill pdf form"><div class="icon">✏️</div><div class="name">PDF Edit & Annotate</div><div class="desc">Add text, pen, highlighter & white-out on a PDF — KR/EN fonts</div></a>
+        <a class="tool-card" href="./pdf-merge/" data-keywords="merge pdf combine join free no watermark"><div class="icon">📑</div><div class="name">Merge PDF</div><div class="desc">Combine multiple PDFs into one with no watermarks or signup</div></a>
+        <a class="tool-card" href="./pdf-split/" data-keywords="split pdf extract pages range"><div class="icon">✂️</div><div class="name">Split PDF</div><div class="desc">Extract pages by range (1-3, 5, 7-10) into a new PDF</div></a>
+        <a class="tool-card" href="./pdf-edit/" data-keywords="pdf edit delete reorder rotate pages organize"><div class="icon">📝</div><div class="name">PDF Edit</div><div class="desc">Delete, reorder, and rotate pages with live thumbnail previews</div></a>
+        <a class="tool-card" href="./pdf-annotate/" data-new data-keywords="pdf edit pdf annotate add text to pdf pdf highlighter pdf white out fill pdf form"><div class="icon">✏️</div><div class="name">PDF Edit &amp; Annotate</div><div class="desc">Add text, pen marks, highlighter, and white-out directly on pages</div></a>
+        <a class="tool-card" href="./pdf-stamp/" data-update data-keywords="pdf watermark pdf page numbers pdf metadata edit pdf change title"><div class="icon">🏷️</div><div class="name">Watermark / Numbers / Metadata</div><div class="desc">Add watermarks, insert page numbers, and edit title or author metadata</div></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="cat-pdf-convert">
+      <div class="header">
+        <div class="title">Format Conversion</div>
+        <span class="count">2 tools</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./img-to-pdf/" data-keywords="image to pdf jpg png photos to pdf"><div class="icon">🖼️</div><div class="name">Image to PDF</div><div class="desc">Combine JPG and PNG photos into a single PDF (A4, Letter, or original)</div></a>
+        <a class="tool-card" href="./pdf-to-image/" data-keywords="pdf to jpg png convert image extract"><div class="icon">🎞️</div><div class="name">PDF to Image</div><div class="desc">Export PDF pages as PNG or JPG with DPI and page-range controls</div></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="cat-pdf-security">
+      <div class="header">
+        <div class="title">Security &amp; E-Sign</div>
+        <span class="count">3 tools</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./pdf-encrypt/" data-keywords="encrypt pdf password protect pdf pdf security rc4 lock"><div class="icon">🔒</div><div class="name">Encrypt PDF</div><div class="desc">Set a password and restrict printing, copying, or editing (RC4 128-bit)</div></a>
+        <a class="tool-card" href="./pdf-unlock/" data-keywords="remove pdf password unlock pdf decrypt"><div class="icon">🔓</div><div class="name">Unlock PDF</div><div class="desc">Remove a known password losslessly while preserving text and images</div></a>
+        <a class="tool-card" href="./pdf-esign/" data-keywords="pdf esign pdf signature sign pdf electronic signature free contract sign"><div class="icon">✒️</div><div class="name">PDF E-Sign</div><div class="desc">Insert a drawn, typed, or image signature and drag it into place</div></a>
       </div>
     </section>
 
     <section class="hub-intro">
-      <p class="hub-intro-eyebrow">— Browser-only processing</p>
-      <p class="hub-intro-lead">Your PDFs <span class="hl">never leave your device</span> — perfect for contracts, resumes, and other sensitive documents.</p>
+      <p class="hub-intro-eyebrow">Browser-only processing</p>
+      <p class="hub-intro-lead">Your PDFs <span class="hl">never leave your device</span>. Built for contracts, resumes, and private documents.</p>
       <p class="hub-intro-body">
-        Tools like SmallPDF, iLovePDF, and Adobe's online suite upload your file to the cloud. This site does the opposite — every operation runs in your browser's memory. Every tool here — merge, split, edit, image conversion, watermark/page numbers, password, e-sign, and annotation — is free, with no signup. There are no watermarks, logos, or ads automatically added to your output. All libraries are vendored (committed locally) so there is no external CDN dependency.
+        Online suites like SmallPDF, iLovePDF, and Adobe upload your documents to remote servers. Here, every tool runs directly in your browser's memory. Merge, split, edit, image conversion, watermark and page numbers, password protection, e-sign, and annotation are all free with no signup and no automatic watermarks. All libraries are bundled locally with no external CDN dependency.
       </p>
       <div class="hub-intro-meta">
         <span>Last reviewed: 2026-05-06</span>
@@ -158,34 +182,34 @@
         .hub-guide .guide-row .a a{color:var(--primary);text-decoration:none;font-weight:500}
         .hub-guide .guide-row .a a:hover{text-decoration:underline}
       </style>
-      <h2>Which tool for which job? — Quick picker</h2>
-      <p class="guide-sub">Not sure where to start? Find your situation below.</p>
+      <h2>Quick picker by task</h2>
+      <p class="guide-sub">Not sure where to start? Pick your situation below.</p>
       <div class="guide-grid">
-        <div class="guide-row"><div class="q">I have several PDFs that should be one file</div><div class="a"><a href="./pdf-merge/">PDF Merge</a> combines them in the order you choose — resume + cover letter + portfolio, no watermark added.</div></div>
-        <div class="guide-row"><div class="q">I only need a few pages out of a long PDF</div><div class="a"><a href="./pdf-split/">PDF Split</a> extracts a page range (e.g. 1-3,5,7-10) into a new file — also handy for breaking up oversized documents.</div></div>
+        <div class="guide-row"><div class="q">I have several PDFs that should be one file</div><div class="a"><a href="./pdf-merge/">Merge PDF</a> combines them in any order (resume, cover letter, portfolio) with no watermark added.</div></div>
+        <div class="guide-row"><div class="q">I only need a few pages out of a long PDF</div><div class="a"><a href="./pdf-split/">Split PDF</a> extracts a page range (e.g. 1-3, 5, 7-10) into a new file, handy for breaking up oversized documents.</div></div>
         <div class="guide-row"><div class="q">I need to delete, reorder, or rotate pages</div><div class="a"><a href="./pdf-edit/">PDF Edit</a> shows page thumbnails so you can do all three on one screen.</div></div>
-        <div class="guide-row"><div class="q">I want to turn photos into a PDF (or a PDF into images)</div><div class="a"><a href="./img-to-pdf/">Image → PDF</a> binds JPG/PNG photos into A4, Letter, or original-size pages; <a href="./pdf-to-image/">PDF → Image</a> goes the other way with DPI options.</div></div>
-        <div class="guide-row"><div class="q">This document needs a password or copy/print restrictions</div><div class="a"><a href="./pdf-encrypt/">Encrypt PDF</a> sets a password plus print/copy/edit permissions. For truly sensitive files, pair it with AES-encrypted archives.</div></div>
+        <div class="guide-row"><div class="q">I want to turn photos into a PDF (or a PDF into images)</div><div class="a"><a href="./img-to-pdf/">Image to PDF</a> binds JPG/PNG photos into A4, Letter, or original-size pages; <a href="./pdf-to-image/">PDF to Image</a> goes the other way with DPI options.</div></div>
+        <div class="guide-row"><div class="q">This document needs a password or copy/print restrictions</div><div class="a"><a href="./pdf-encrypt/">Encrypt PDF</a> sets a password plus print, copy, and edit permissions. For highly sensitive files, pair it with AES-encrypted archives.</div></div>
         <div class="guide-row"><div class="q">I know the password of my own PDF and want it removed</div><div class="a"><a href="./pdf-unlock/">Unlock PDF</a> strips only the encryption layer, preserving text, images, and links losslessly. Unknown passwords cannot be recovered.</div></div>
         <div class="guide-row"><div class="q">A contract needs my signature</div><div class="a"><a href="./pdf-esign/">PDF E-Sign</a> lets you draw, type, or upload a signature and drag it into position.</div></div>
-        <div class="guide-row"><div class="q">I need to write on the PDF — notes, highlights, filling forms</div><div class="a"><a href="./pdf-annotate/">PDF Annotate</a> puts text, pen, highlighter, and redaction boxes directly on the page.</div></div>
-        <div class="guide-row"><div class="q">I want a watermark, page numbers, or new title/author metadata</div><div class="a"><a href="./pdf-stamp/">Watermark · Page Numbers · Metadata</a> handles all three in one place — "draft"/"confidential" stamps included.</div></div>
+        <div class="guide-row"><div class="q">I need to write notes, highlights, or fill forms on a PDF</div><div class="a"><a href="./pdf-annotate/">PDF Annotate</a> puts text, pen, highlighter, and white-out boxes directly on the page.</div></div>
+        <div class="guide-row"><div class="q">I want a watermark, page numbers, or new title/author metadata</div><div class="a"><a href="./pdf-stamp/">Watermark, Page Numbers &amp; Metadata</a> handles all three in one place, including draft and confidential stamps.</div></div>
         <div class="guide-row"><div class="q">The PDF is locked, so merge/edit tools reject it</div><div class="a">Locked PDFs can't be edited directly. Remove the password first with <a href="./pdf-unlock/">Unlock</a>, then run <a href="./pdf-edit/">Edit</a> or <a href="./pdf-merge/">Merge</a>.</div></div>
       </div>
     </section>
 
     <section class="disclosure-group">
-      <h2>Tech & processing</h2>
+      <h2>Tech &amp; processing</h2>
       <details>
         <summary>Who uses it</summary>
         <div class="body">
           <div class="case-grid">
-        <div class="case"><b>Resumes · cover letters</b>Merge résumé + cover letter + portfolio into one PDF. Convert photo pages to PDF. Shrink size by removing unneeded pages.</div>
-        <div class="case"><b>Contracts · legal</b>Add a password to contracts + restrict print/copy/edit/annotate permissions (RC4 128-bit). Watermark "DRAFT · CONFIDENTIAL". Auto page numbering.</div>
-        <div class="case"><b>Students · researchers</b>Merge lecture handouts, extract specific pages (1-3, 5, 7-10), convert PDF → PNG to reuse in slides.</div>
-        <div class="case"><b>Sensitive documents</b>Watermark "for delivery only · do not duplicate" on ID copies. Clean PDF metadata (author / organization).</div>
-        <div class="case"><b>Unlock your own PDFs</b>If you own the PDF and remember the password, unlock it for lossless re-save (text, images, hyperlinks all preserved). No brute force.</div>
-        <div class="case"><b>Image → PDF</b>Convert JPG / PNG to a printable PDF. A4 / Letter / original sizes. Build multi-page PDFs.</div>
+        <div class="case"><b>Resumes and cover letters</b>Merge resume, cover letter, and portfolio into one PDF, convert photo pages, and drop unneeded pages.</div>
+        <div class="case"><b>Contracts and legal docs</b>Password-protect contracts with print/copy/edit restrictions (RC4 128-bit), add draft stamps, and number pages.</div>
+        <div class="case"><b>Students and researchers</b>Combine lecture handouts, extract specific page ranges, and export PDF pages as PNG for slides.</div>
+        <div class="case"><b>Sensitive documents</b>Stamp ID copies with "for submission only" watermarks and clean author or organization metadata.</div>
+        <div class="case"><b>Unlock your own PDFs</b>Remove a known password for lossless re-saving with text, images, and hyperlinks intact.</div>
+        <div class="case"><b>Image to PDF</b>Convert JPG or PNG photos into a clean multi-page PDF sized to A4, Letter, or original dimensions.</div>
       </div>
         </div>
       </details>
@@ -194,36 +218,36 @@
         <summary>Libraries used across the PDF tools</summary>
         <div class="body">
           <ul>
-            <li><b>Merge · split · edit · image → PDF</b> — pdf-lib (MIT, JavaScript)</li>
-            <li><b>Edit thumbnails · PDF → image</b> — pdf.js (Mozilla, Apache-2.0)</li>
-            <li><b>Set password</b> — pdf-lib-plus-encrypt CDN (RC4 128-bit). 4 permission flags (print/copy/edit/annotate)</li>
-            <li><b>Remove password</b> — qpdf (Apache 2.0, WebAssembly) validates the password and decrypts. It strips only the encryption layer and keeps the page structure → text, images, and hyperlinks are preserved</li>
-            <li><b>Multi-file batches</b> — pdf-merge / pdf-stamp / img-to-pdf all enforce a 100MB total cap</li>
+            <li><b>Merge, split, edit, image to PDF</b>: pdf-lib (MIT, JavaScript)</li>
+            <li><b>Edit thumbnails, PDF to image</b>: pdf.js (Mozilla, Apache-2.0)</li>
+            <li><b>Set password</b>: pdf-lib-plus-encrypt (RC4 128-bit) with 4 permission flags (print, copy, edit, annotate)</li>
+            <li><b>Remove password</b>: qpdf (Apache 2.0, WebAssembly) validates the password and strips only the encryption layer so text, images, and hyperlinks stay intact</li>
+            <li><b>Multi-file batches</b>: pdf-merge, pdf-stamp, and img-to-pdf enforce a 100MB total cap</li>
           </ul>
-          <p class="small">All libraries are vendored (committed in-repo) — no external CDN dependency. Works offline.</p>
+          <p class="small">All libraries are vendored locally in the repository with no external CDN dependency, so tools also work offline.</p>
         </div>
       </details>
 
       <details>
-        <summary>RC4 128-bit — actual security level</summary>
+        <summary>RC4 128-bit security level</summary>
         <div class="body">
-          <p>PDF 1.7 standard encryption (RC4 128-bit) — compatible with Adobe Acrobat, Preview, Chrome PDF, and all standard viewers.</p>
-          <p><b>Strengths</b> — adequate for common permission restrictions and password gating. Top compatibility.</p>
-          <p><b>Weaknesses</b> — late-1990s standard, weak by modern crypto standards. For trade secrets, legal evidence, or classified data, use external zip 7z AES-256 or a dedicated DRM solution instead.</p>
+          <p>Uses PDF 1.7 standard encryption (RC4 128-bit), compatible with Adobe Acrobat, Preview, Chrome PDF, and standard viewers.</p>
+          <p><b>Strengths</b>: Suitable for basic password gating and viewer permission flags with broad compatibility.</p>
+          <p><b>Limitations</b>: Older standard compared to modern AES-256. For trade secrets, legal evidence, or classified data, wrap files in an AES-256 archive (7z/zip) or use dedicated DRM.</p>
         </div>
       </details>
 
       <details>
         <summary>Mobile and PDF size limits</summary>
         <div class="body">
-          <p>Desktop Chrome handles 200MB / 200 pages comfortably. Mobile Safari / Chrome should stay under 50MB / 50 pages due to memory limits. The edit tool is more conservative (100+ page confirm, 200+ page strong confirm).</p>
+          <p>Desktop Chrome handles 200MB / 200 pages comfortably. Mobile Safari and Chrome should stay under 50MB / 50 pages due to memory limits. The edit tool is more conservative (confirmation prompt at 100+ pages).</p>
         </div>
       </details>
 
       <details>
         <summary>What gets preserved?</summary>
         <div class="body">
-          <p>pdf-lib copies page objects directly, so fonts, images, and hyperlinks survive. Interactive forms, digital signatures, and some annotations may change after editing. PDF unlock is lossless — qpdf strips only the encryption layer, so text, images, and hyperlinks are kept (no rasterization).</p>
+          <p>pdf-lib copies page objects directly, so fonts, images, and hyperlinks survive. Interactive forms, digital signatures, and some annotations may behave differently after editing. PDF unlock is lossless: qpdf strips only the encryption layer without rasterizing pages.</p>
         </div>
       </details>
     </section>
@@ -232,12 +256,12 @@
       <h2>Tech sources</h2>
       <div class="updated">Last verified: 2026-06-12</div>
       <ul>
-        <li><b>pdf-lib</b> — MIT / <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib.js.org</a></li>
-        <li><b>pdf.js</b> — Apache 2.0 / <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">mozilla.github.io/pdf.js</a></li>
-        <li><b>qpdf (password removal · decryption)</b> — Apache 2.0 / <a href="https://github.com/qpdf/qpdf" target="_blank" rel="noopener">github.com/qpdf/qpdf</a></li>
-        <li><b>pdf-lib-plus-encrypt</b> — MIT (pdf-lib fork)</li>
-        <li><b>JSZip (ZIP download)</b> — MIT / <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">stuk.github.io/jszip</a></li>
-        <li><b>PDF Spec 1.7</b> — ISO 32000-1:2008</li>
+        <li><b>pdf-lib</b>: MIT / <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib.js.org</a></li>
+        <li><b>pdf.js</b>: Apache 2.0 / <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">mozilla.github.io/pdf.js</a></li>
+        <li><b>qpdf (password removal and decryption)</b>: Apache 2.0 / <a href="https://github.com/qpdf/qpdf" target="_blank" rel="noopener">github.com/qpdf/qpdf</a></li>
+        <li><b>pdf-lib-plus-encrypt</b>: MIT (pdf-lib fork)</li>
+        <li><b>JSZip (ZIP download)</b>: MIT / <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">stuk.github.io/jszip</a></li>
+        <li><b>PDF Spec 1.7</b>: ISO 32000-1:2008</li>
       </ul>
     </section>
 
@@ -245,11 +269,11 @@
       <h2>Frequently asked questions</h2>
       <details>
         <summary>Do my uploaded PDFs really stay local?</summary>
-        <div class="answer">Yes. All processing happens in your browser via JavaScript. Merge, split, edit, and image-to-PDF use <b>pdf-lib</b> (MIT); PDF-to-image and edit thumbnails use <b>pdf.js</b> (Mozilla, Apache-2.0), all client-side. Even the site operator cannot see your file contents — nothing is uploaded.</div>
+        <div class="answer">Yes. All processing happens in your browser via JavaScript. Merge, split, edit, and image-to-PDF use <b>pdf-lib</b> (MIT), while PDF-to-image and thumbnails use <b>pdf.js</b> (Mozilla, Apache-2.0). Even the site operator cannot see your files because nothing is uploaded.</div>
       </details>
       <details>
         <summary>Can I work with password-protected PDFs?</summary>
-        <div class="answer">The merge, split, edit, and convert tools cannot process an encrypted PDF directly. If you know the password, run the <b>'Unlock PDF'</b> tool first to remove it (decryption via qpdf), then upload again. PDFs whose password you do not know cannot be unlocked.</div>
+        <div class="answer">The merge, split, edit, and convert tools cannot process an encrypted PDF directly. If you know the password, run <b>Unlock PDF</b> first to remove it (decryption via qpdf), then upload again. PDFs whose password you do not know cannot be unlocked.</div>
       </details>
       <details>
         <summary>How large can my PDFs be?</summary>
@@ -261,7 +285,7 @@
       </details>
       <details>
         <summary>It's flaky on mobile</summary>
-        <div class="answer">Mobile Safari and Chrome have memory limits around 500MB, so <b>large PDFs are best handled on desktop</b>. In-app browsers (e.g. messaging app webviews) are unsuitable for video/PDF work — use the 'Open in external browser' option (an auto-banner is shown).</div>
+        <div class="answer">Mobile Safari and Chrome have memory limits around 500MB, so <b>large PDFs are best handled on desktop</b>. In-app browsers (such as messaging app webviews) are unreliable for PDF work; use the "Open in external browser" option instead.</div>
       </details>
     </section>
 

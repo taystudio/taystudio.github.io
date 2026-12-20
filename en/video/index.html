@@ -90,15 +90,15 @@
   <main class="container">
     <section class="hero">
       <h1>Video Tools</h1>
-      <p class="subtitle">From compress, trim, and rotate to conversion — everyday video tasks, right in your browser.</p>
+      <p class="subtitle">Compress, trim, rotate, make GIFs, and extract MP3 right in your browser.</p>
     </section>
 
     <div class="privacy-box" style="margin-top:18px">
       <span class="icon" aria-hidden="true">🔒</span>
-      <div><b>Your video never leaves your browser.</b> Uploaded clips stay in browser memory and are processed by ffmpeg.wasm — even the site operator can't see the contents.</div>
+      <div><b>Your video never leaves your browser.</b> Clips stay in browser memory and are processed locally with ffmpeg.wasm.</div>
     </div>
 
-    <div class="ad-slot">[ AdSense — Video tools category ]</div>
+    <div class="ad-slot">[ AdSense - Video tools category ]</div>
 
     <div class="tool-search">
       <span class="ts-icon" aria-hidden="true">🔍</span>
@@ -108,28 +108,28 @@
     </div>
 
     <div class="tool-no-result" id="toolNoResult" hidden>
-      <strong>No results</strong> — try a different keyword.
+      <strong>No results found.</strong> Try a different keyword.
     </div>
 
     <section class="category-section">
       <div class="header">
-        <div class="title">Video tools</div>
-        <div class="count">5</div>
+        <div class="title">Video Tools</div>
+        <span class="count">5 tools</span>
       </div>
       <div class="tool-grid">
-        <a class="tool-card" href="./compress/" data-keywords="compress video reduce file size MP4 messenger"><div class="icon">🗜️</div><div class="name">Compress Video</div><div class="desc">Shrink file size with resolution and quality — fits email and messaging limits</div></a>
-        <a class="tool-card" href="./trim/" data-keywords="trim video MP4 cut clip timestamps"><div class="icon">✂️</div><div class="name">Trim Video</div><div class="desc">Cut by start and end times — Fast mode finishes in seconds</div></a>
-        <a class="tool-card" href="./rotate/" data-keywords="rotate video flip horizontal vertical mirror"><div class="icon">🔄</div><div class="name">Rotate Video</div><div class="desc">90°/180° rotation + horizontal/vertical flip — fix sideways phone clips</div></a>
-        <a class="tool-card" href="./to-gif/" data-keywords="video to gif animated gif maker reactions stickers"><div class="icon">🎞️</div><div class="name">Video to GIF</div><div class="desc">Turn a short clip into a GIF — for social, reactions, stickers</div></a>
-        <a class="tool-card" href="./to-mp3/" data-keywords="extract mp3 audio from video personal use"><div class="icon">🎵</div><div class="name">Extract MP3</div><div class="desc">Pull MP3 audio from your own videos — 5 bitrate presets (copyright notice)</div></a>
+        <a class="tool-card" href="./compress/" data-keywords="compress video reduce file size MP4 messenger"><div class="icon">🗜️</div><div class="name">Compress Video</div><div class="desc">Shrink file size with resolution and quality sliders for email and chat limits</div></a>
+        <a class="tool-card" href="./trim/" data-keywords="trim video MP4 cut clip timestamps"><div class="icon">✂️</div><div class="name">Trim Video</div><div class="desc">Cut by start and end times with a fast stream-copy mode</div></a>
+        <a class="tool-card" href="./rotate/" data-keywords="rotate video flip horizontal vertical mirror"><div class="icon">🔄</div><div class="name">Rotate Video</div><div class="desc">90°/180° rotation and horizontal or vertical flip to fix sideways clips</div></a>
+        <a class="tool-card" href="./to-gif/" data-keywords="video to gif animated gif maker reactions stickers"><div class="icon">🎞️</div><div class="name">Video to GIF</div><div class="desc">Turn short clips into animated GIFs with FPS and width controls</div></a>
+        <a class="tool-card" href="./to-mp3/" data-keywords="extract mp3 audio from video personal use"><div class="icon">🎵</div><div class="name">Extract MP3</div><div class="desc">Pull MP3 audio from your own videos with 5 bitrate presets</div></a>
       </div>
     </section>
 
     <section class="hub-intro">
-      <p class="hub-intro-eyebrow">— Powered by ffmpeg.wasm</p>
-      <p class="hub-intro-lead">Your video <span class="hl">never leaves your browser</span> — compress, trim, rotate, GIF, MP3.</p>
+      <p class="hub-intro-eyebrow">Powered by ffmpeg.wasm</p>
+      <p class="hub-intro-lead">Your video <span class="hl">never leaves your browser</span>. Compress, trim, rotate, GIF, and MP3.</p>
       <p class="hub-intro-body">
-        Tools like ezgif, freeconvert, and clideo upload to the cloud. This site uses ffmpeg.wasm (WebAssembly) to process videos entirely inside your browser. Five tools — compress, trim, rotate, GIF conversion, MP3 extraction — free and no signup. The first run downloads the ffmpeg library (~32MB) and caches it. <b>Desktop Chrome is recommended</b> (mobile memory limits).
+        Online converters upload your footage to remote servers. Here, ffmpeg.wasm (WebAssembly) runs every step locally inside your browser. Compress, trim, rotate, convert to GIF, and extract MP3 for free with no signup. On first run, the ffmpeg engine (~32MB) downloads once and stays cached. <b>Desktop Chrome is recommended</b> for larger clips due to mobile memory limits.
       </p>
       <div class="hub-intro-meta">
         <span>Last updated: 2026-05-05</span>
@@ -139,17 +139,17 @@
     </section>
 
     <section class="disclosure-group">
-      <h2>Processing & limits</h2>
+      <h2>Processing &amp; limits</h2>
       <details>
         <summary>Who uses it</summary>
         <div class="body">
           <div class="case-grid">
-        <div class="case"><b>Messaging · email</b>Shrink 1GB videos to 100MB for chat / email. 720p downscale, CRF 18–35 quality slider.</div>
-        <div class="case"><b>Rotated phone videos</b>Phone-shot videos saved sideways or upside down — 90 / 180 / 270 rotation + horizontal/vertical flip. Auto scale option.</div>
-        <div class="case"><b>SNS GIFs</b>Short clips (5–10s) → GIF for Instagram, X, KakaoTalk emoji. Optimized fps 10–30, width 240–640px.</div>
-        <div class="case"><b>MP3 extraction (your own)</b>Pull audio from interview / lecture videos you own. 5 bitrate steps (96 / 128 / 160 / 192 / 320 kbps).</div>
-        <div class="case"><b>Lecture · meeting trims</b>Cut a long video to the important section (e.g. 1:23 to 4:56). Fast mode finishes in seconds.</div>
-        <div class="case"><b>YouTube upload prep</b>1080p → 720p downscale for faster upload. Crop / rotate to the desired aspect. Personal videos only.</div>
+        <div class="case"><b>Messaging and email</b>Shrink large clips down to 100MB or less with 720p downscaling and a CRF 18-35 quality slider.</div>
+        <div class="case"><b>Sideways phone clips</b>Fix videos saved sideways or upside down using 90/180/270 rotation and flip options.</div>
+        <div class="case"><b>Social GIFs</b>Turn 5-10s clips into lightweight GIFs with 10-30 fps and 240-640px width presets.</div>
+        <div class="case"><b>Personal MP3 audio</b>Extract audio from your own lectures or interviews at 96 to 320 kbps.</div>
+        <div class="case"><b>Meeting and lecture trims</b>Cut a long recording down to the exact segment you need in seconds using Fast mode.</div>
+        <div class="case"><b>Quick upload prep</b>Downscale 1080p footage to 720p for faster sharing on messaging apps and email.</div>
       </div>
         </div>
       </details>
@@ -157,30 +157,30 @@
       <details>
         <summary>Why mobile fails more often</summary>
         <div class="body">
-          <p>Single-thread WASM (no COOP/COEP on GitHub Pages → no SharedArrayBuffer). iOS Safari caps at ~500MB; Android Chrome ~1GB. Decode + encode must fit that budget, so 1080p videos OOM easily.</p>
-          <p>Recommended: ≤ 720p, ≤ 1 minute, desktop Chrome. A 5-minute video compress takes ~1–3 minutes on desktop, 2–3× slower on mobile.</p>
+          <p>Single-thread WASM (GitHub Pages does not set COOP/COEP headers for SharedArrayBuffer) runs inside browser memory caps: roughly 500MB on iOS Safari and 1GB on Android Chrome. Decode plus encode must fit inside that budget, so 1080p clips can hit out-of-memory errors.</p>
+          <p>Recommended: 720p or lower and 1 minute or shorter on mobile, or use desktop Chrome for larger files. A 5-minute video compress takes roughly 1-3 minutes on desktop and 2-3x longer on mobile.</p>
         </div>
       </details>
 
       <details>
         <summary>Cancel and memory safety</summary>
         <div class="body">
-          <p>Every video tool supports mid-process cancel via <code>ffmpeg.terminate()</code> + <code>runSeq / activeRun</code>. Cancellation clears the WASM virtual filesystem and frees memory immediately. Next run starts with a fresh load.</p>
+          <p>Every video tool supports mid-process cancel via <code>ffmpeg.terminate()</code> + <code>runSeq / activeRun</code>. Cancellation clears the WASM virtual filesystem and frees memory right away so the next run starts clean.</p>
         </div>
       </details>
 
       <details>
         <summary>Format / codec support</summary>
         <div class="body">
-          <p><b>Input</b>: MP4, MOV, WebM, MKV, AVI, FLV — anything ffmpeg can decode.</p>
-          <p><b>Output</b>: MP4 (H.264 + AAC) / GIF / MP3 (libmp3lame). HDR 10-bit is auto-converted to SDR 8-bit. HEVC input decodes fine but always outputs H.264.</p>
+          <p><b>Input</b>: MP4, MOV, WebM, MKV, AVI, FLV, and most formats ffmpeg can decode.</p>
+          <p><b>Output</b>: MP4 (H.264 + AAC), GIF, or MP3 (libmp3lame). HDR 10-bit is automatically mapped to SDR 8-bit, and HEVC inputs decode and output as H.264.</p>
         </div>
       </details>
 
       <details>
         <summary>Copyright notice</summary>
         <div class="body">
-          <p>Use on content you own or are licensed to process. Audio extraction from third-party music / OTT content for redistribution is illegal. The site provides tools only — legal responsibility lies with the user.</p>
+          <p>Use these tools only on videos you own or are licensed to process. Extracting audio from third-party music or streaming content for redistribution is not allowed; legal responsibility lies with the user.</p>
         </div>
       </details>
     </section>
@@ -189,10 +189,10 @@
       <h2>Tech sources</h2>
       <div class="updated">Last verified: 2026-05-19</div>
       <ul>
-        <li><b>ffmpeg.wasm</b> — LGPL 2.1 / <a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="noopener">ffmpegwasm.netlify.app</a></li>
-        <li><b>ffmpeg</b> — <a href="https://ffmpeg.org/" target="_blank" rel="noopener">ffmpeg.org</a></li>
-        <li><b>libmp3lame</b> — LGPL / <a href="https://lame.sourceforge.io/" target="_blank" rel="noopener">lame.sourceforge.io</a></li>
-        <li><b>SharedArrayBuffer</b> — requires COOP/COEP headers (GitHub Pages can't set them → single-thread mode)</li>
+        <li><b>ffmpeg.wasm</b>: LGPL 2.1 / <a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="noopener">ffmpegwasm.netlify.app</a></li>
+        <li><b>ffmpeg</b>: <a href="https://ffmpeg.org/" target="_blank" rel="noopener">ffmpeg.org</a></li>
+        <li><b>libmp3lame</b>: LGPL / <a href="https://lame.sourceforge.io/" target="_blank" rel="noopener">lame.sourceforge.io</a></li>
+        <li><b>SharedArrayBuffer</b>: Requires COOP/COEP headers (runs in single-thread mode on static hosting)</li>
       </ul>
     </section>
 
@@ -200,33 +200,33 @@
       <h2>Frequently asked questions</h2>
       <details>
         <summary>Is the video I upload really not sent anywhere?</summary>
-        <div class="answer">Yes. All processing happens in your browser via ffmpeg.wasm (WebAssembly). The site operator never sees the contents. Only the ffmpeg library (~32MB) is downloaded from the jsdelivr CDN on first use; the video itself never leaves your device.</div>
+        <div class="answer">Yes. All processing happens in your browser via ffmpeg.wasm (WebAssembly). The site operator never sees your footage. Only the ffmpeg library (~32MB) downloads from CDN on first use; your video stays on your device.</div>
       </details>
       <details>
         <summary>Why do mobile browsers fail more often?</summary>
-        <div class="answer">Single-thread WASM has memory and CPU limits. iOS Safari caps tabs around 500MB; Android Chrome around 1GB. Decoding plus encoding has to fit in that budget, so 1080p videos can fail with out-of-memory errors. We recommend ≤ 720p and ≤ 1 minute on mobile, or use desktop Chrome for larger files. In-app browsers and older browsers have stricter limits — Chrome or desktop is preferred.</div>
+        <div class="answer">Single-thread WASM has memory and CPU limits. iOS Safari caps tabs around 500MB and Android Chrome around 1GB. Decoding plus encoding must fit in that budget, so 1080p videos can run out of memory. We recommend 720p or lower and 1 minute or less on mobile, or desktop Chrome for larger files.</div>
       </details>
       <details>
         <summary>Why is processing slow?</summary>
-        <div class="answer">GitHub Pages can't enable SharedArrayBuffer (no COOP/COEP headers), so ffmpeg.wasm runs single-threaded — about 0.3 to 1× the speed of multi-threaded. Compressing a 5-minute video takes about 1 to 3 minutes on desktop Chrome. Mobile is 2 to 3 times slower.</div>
+        <div class="answer">Static hosting cannot set COOP/COEP headers for SharedArrayBuffer, so ffmpeg.wasm runs single-threaded (about 0.3 to 1x multi-thread speed). Compressing a 5-minute video takes about 1 to 3 minutes on desktop Chrome and 2 to 3 times longer on mobile.</div>
       </details>
       <details>
         <summary>Can I process copyrighted videos?</summary>
-        <div class="answer">Technically yes, but please use only on videos you own or have a license for. Audio extraction in particular carries copyright risk — illegal use is prohibited.</div>
+        <div class="answer">Technically yes, but please use these tools only on videos you own or have permission to edit. Unauthorized audio extraction or redistribution of copyrighted material is prohibited.</div>
       </details>
       <details>
         <summary>Which video formats are supported?</summary>
-        <div class="answer">Inputs include MP4, MOV, WebM, MKV, AVI, and most other formats ffmpeg supports. Outputs are MP4 (H.264), GIF, or MP3 depending on the tool.</div>
+        <div class="answer">Inputs include MP4, MOV, WebM, MKV, AVI, and most formats ffmpeg supports. Outputs are MP4 (H.264), GIF, or MP3 depending on the tool.</div>
       </details>
     </section>
 
     <section class="tool-article" style="margin-top:32px">
       <h2>Good to know</h2>
       <ul style="line-height:1.8;color:var(--muted)">
-        <li><b>First run downloads ~32MB</b> — the ffmpeg.wasm library (the video processing engine). Wi-Fi recommended. After download, it's cached and subsequent visits start instantly.</li>
-        <li><b>Mobile memory limit (iOS Safari ~500MB / Android Chrome ~1GB)</b> — iOS Safari and older Android can stall on large videos (typically 30+ minutes or 1080p). Desktop Chrome is recommended.</li>
-        <li><b>Single-threaded processing</b> — multi-threading isn't available due to browser security policy. Compressing a 5-minute video takes about 1 to 3 minutes (relative to source).</li>
-        <li><b>Personal use only</b> — please use on content you own and respect audio/video copyright.</li>
+        <li><b>First run downloads ~32MB</b>: The ffmpeg.wasm video processing engine downloads once and stays cached for future visits. Wi-Fi is recommended for the first run.</li>
+        <li><b>Mobile memory limits (iOS Safari ~500MB / Android Chrome ~1GB)</b>: Older phones and iOS Safari can stall on long or 1080p videos. Desktop Chrome is recommended for large clips.</li>
+        <li><b>Single-threaded processing</b>: Multi-threading is unavailable under static hosting security headers, so compressing a 5-minute clip takes about 1 to 3 minutes on desktop.</li>
+        <li><b>Personal use only</b>: Please process only clips you own and respect audio and video copyright.</li>
       </ul>
     </section>
 
