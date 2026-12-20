@@ -1,4 +1,4 @@
-// TAYSTUDIO 정품 = https://taystudios.com · 무단 복제·재배포 금지
+// TayStudio 정품 = https://taystudios.com · 무단 복제·재배포 금지
   const CATS=[
     {k:'deco', name:'Dividers & decor', aliases:'divider line decoration aesthetic header 구분선', wide:true, items:['˗ˏˋ ★ ˎˊ˗','⋆｡˚ ☁︎ ˚｡⋆','꒰ ꒱','⊹ ࣪ ˖','⋆⑅˚₊','✧･ﾟ','·˚ ༘ ⋆｡˚','˚₊‧꒰ა ໒꒱ ‧₊˚','◜◝ ◜◝','♡⃕','◌͙','‧₊˚','┈┈┈┈┈','━━━━━','╌╌╌╌','· · · · ·','꒷꒦꒷꒦','❀ ❀ ❀','⟡','✶','✦','✧','☾','☽','❥','ㆍ','ʚɞ']},
     {k:'kao', name:'Kaomoji', aliases:'kaomoji text face emoticon japanese 카오모지', wide:true, items:['(｡•̀ᴗ-)✧','( ˶ˆᗜˆ˵ )','(◍•ᴗ•◍)','(｡♥‿♥｡)','٩(ˊᗜˋ*)و','(✿◕‿◕)','◝(ᵔᵕᵔ)◜','ʕ•ᴥ•ʔ','(•‿•)','¯\\_(ツ)_/¯','( ˘ ³˘)♡','(｡╥﹏╥｡)','ദ്ദി(ᵔᗜᵔ)','(＾▽＾)','( •̀ ω •́ )✧','(ノ◕ヮ◕)ノ','( ˙꒳​˙ )','(๑˃ᴗ˂)ﻭ','(っ˘̩╭╮˘̩)っ','(•ㅅ•)']},

@@ -35,7 +35,7 @@
   <rect width="1200" height="630" fill="url(#glow3)"/>
 
   <!-- Eyebrow -->
-  <text x="600" y="148" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="600" letter-spacing="6" fill="#94a3b8" text-anchor="middle">TAYSTUDIO · EST. 2026</text>
+  <text x="600" y="148" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="600" letter-spacing="6" fill="#94a3b8" text-anchor="middle">TayStudio · EST. 2026</text>
 
   <!-- Main brand: matches /en/ home "Useful things." -->
   <text x="600" y="280" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="120" font-weight="800" letter-spacing="-3" fill="url(#title-grad)" text-anchor="middle">Useful things<tspan fill="#3b82f6">.</tspan></text>

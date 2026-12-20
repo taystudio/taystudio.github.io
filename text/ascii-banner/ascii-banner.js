@@ -1,4 +1,4 @@
-// TAYSTUDIO 정품 = https://taystudios.com · 무단 복제·재배포 금지
+// TayStudio 정품 = https://taystudios.com · 무단 복제·재배포 금지
   // figlet 라이브러리·폰트 모두 self-host (vendor/). 외부 호출 없음.
   const FONTS=['Standard','Big','Slant','ANSI Shadow','Doom','Ghost','Small','Banner3'];
   const sel=document.getElementById('abFont'), txt=document.getElementById('abTxt'), fill=document.getElementById('abFill'),

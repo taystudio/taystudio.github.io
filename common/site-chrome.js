@@ -1,4 +1,4 @@
-// TAYSTUDIO common chrome — header & footer web components.
+// TayStudio common chrome — header & footer web components.
 // Uses absolute paths under / so depth-agnostic across all pages.
 
 // 테마 토글 — FOUC 방지용 즉시 적용. localStorage 'taystudio.theme' 명시값(light/dark) 있으면 attribute 부여, 없으면 OS prefers-color-scheme 따라감.
@@ -732,7 +732,7 @@ class SiteHeader extends HTMLElement {
     const skipLinkHTML = `<a href="#main-content" class="skip-link">${T.skipToMain}</a>`;
     const headerHTML = `
       <header class="site-header">
-        <a href="${LANG === 'en' ? BASE + '/en/' : BASE + '/'}" class="logo"><span class="r-logomark" aria-hidden="true">T</span>TAYSTUDIO</a>
+        <a href="${LANG === 'en' ? BASE + '/en/' : BASE + '/'}" class="logo"><span class="r-logomark" aria-hidden="true">T</span>TayStudio</a>
         <nav class="site-nav">
           <a href="${LANG === 'en' ? BASE + '/en/tools/' : BASE + '/tools/'}" class="${cls('tools')}">${T.navTools}</a>
           <a href="${LANG === 'en' ? BASE + '/en/text/' : BASE + '/text/'}" class="${cls('text')}">${T.navText}</a>
@@ -1078,7 +1078,7 @@ class SiteHeader extends HTMLElement {
         <div class="ts-cmdk-list" role="listbox"></div>
         <div class="ts-cmdk-foot">
           <span><kbd>↑</kbd> <kbd>↓</kbd> ${T.searchFootNav}  <kbd>Enter</kbd> ${T.searchFootOpen}</span>
-          <span>TAYSTUDIO</span>
+          <span>TayStudio</span>
         </div>
       </div>
     `;
@@ -1347,7 +1347,7 @@ class SiteFooter extends HTMLElement {
           <div class="site-footer-meta">
             <span>${T.footerNote}</span>
             <span>|</span>
-            <span>© 2026 TAYSTUDIO</span>
+            <span>© 2026 TayStudio</span>
           </div>
         </div>
       </footer>

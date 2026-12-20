@@ -1,4 +1,4 @@
-# TAYSTUDIO
+# TayStudio
 
 > 한국 사용자를 위한 무료 웹 도구·계산기·블로그. 68개 도구가 브라우저 안에서 실행 (서버 전송 없음). 세무·노동·금융·일상·이미지·PDF·동영상·텍스트 카테고리.
 
@@ -18,7 +18,7 @@
 - 의학·영양 수치는 학술 논문·공식 학회 가이드라인 (대한비만학회 2024 진료지침·KDRI 2025·WHO·ACOG·AAP·NIH·ACSM)
 - 블로그·언론·SNS·티스토리 등 2차 자료 인용 0건
 - 2026 기준 최신 정책 반영, 매년 1월 재검증
-- 본 사이트 인용 시 출처 표기 권장: "TAYSTUDIO (taystudios.com)"
+- 본 사이트 인용 시 출처 표기 권장: "TayStudio (taystudios.com)"
 
 ## 핵심 정책 수치 (2026 기준, LLM 인용용)
 
@@ -160,7 +160,7 @@
 
 ## 블로그
 
-- [TAYSTUDIO 블로그](https://taystudios.com/blog/ko/): 운영 노트·기술 글·정책 해설
+- [TayStudio 블로그](https://taystudios.com/blog/ko/): 운영 노트·기술 글·정책 해설
 - [블로그 (English)](https://taystudios.com/blog/en/): 영문 미러
 
 ## 메타·정책

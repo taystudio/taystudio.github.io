@@ -1,4 +1,4 @@
-// TAYSTUDIO 정품 = https://taystudios.com · 무단 복제·재배포 금지
+// TayStudio 정품 = https://taystudios.com · 무단 복제·재배포 금지
   const FONTS=['Standard','Big','Slant','ANSI Shadow','Doom','Ghost','Small','Banner3'];
   const sel=document.getElementById('abFont'), txt=document.getElementById('abTxt'), fill=document.getElementById('abFill'),
         out=document.getElementById('abOut'), statusEl=document.getElementById('abStatus'), copyBtn=document.getElementById('abCopy');

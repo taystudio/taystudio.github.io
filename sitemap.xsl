@@ -10,7 +10,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/>
-<title>TAYSTUDIO Sitemap — XML</title>
+<title>TayStudio Sitemap — XML</title>
 <style>
   :root { --bg:#fafafa; --card:#fff; --text:#111; --muted:#52525b; --border:#e5e7eb; --primary:#2563eb; --ok:#10b981; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0f1115; --card:#1a1d23; --text:#e5e7eb; --muted:#9ca3af; --border:#2a2e36; } }
@@ -38,7 +38,7 @@
 </style>
 </head>
 <body>
-<h1>TAYSTUDIO Sitemap</h1>
+<h1>TayStudio Sitemap</h1>
 <div class="meta">
   XML sitemap for <strong>taystudios.com</strong> — auto-rendered from <code>/sitemap.xml</code>.
   검색엔진(Google·Naver·Bing)이 이 페이지를 직접 파싱합니다. 시각 표시는 운영자 편의용.
@@ -95,7 +95,7 @@
 </table>
 
 <div class="footer-note">
-  TAYSTUDIO · sitemap.xml auto-render via XSL · 검색엔진은 raw XML만 파싱
+  TayStudio · sitemap.xml auto-render via XSL · 검색엔진은 raw XML만 파싱
 </div>
 </body>
 </html>

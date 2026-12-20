@@ -65,28 +65,36 @@
   padding: 0;
 }
 
-/* a11y skip-link — 키보드 사용자가 헤더 nav 건너뛰고 본문으로 바로 이동.
-   평소 화면 밖(clip-path inset). Tab focus 시에만 좌상단 가시 영역으로 슬라이드.
+/* a11y skip-link — 평소 완전 숨김(sr-only). 키보드 Tab(:focus-visible) 시에만 좌상단 노출.
    site-chrome.js SiteHeader가 첫 자식으로 prepend 함. */
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  z-index: 10000;
+}
+.skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  margin: 0;
   padding: 10px 16px;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
   background: var(--primary);
   color: #fff;
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
   border-radius: 0 0 8px 0;
-  z-index: 10000;
-  /* 평소: 화면 밖으로 이동 — display:none 대신 transform 사용해서 focus 가능. */
-  transform: translateY(-120%);
-  transition: transform .12s ease-out;
-}
-.skip-link:focus,
-.skip-link:focus-visible {
-  transform: translateY(0);
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
@@ -2220,7 +2228,7 @@ button:hover {
 .partner-disclosure { display: none !important; }
 
 /* Tools studio nav 우측 ↗ Blog chip — blog studio cross-link */
-/* Studios 드롭다운 — TAYSTUDIO 산하 studio 모음(현재 Blog, 확장 대비). 데스크톱 hover + 터치/키보드 클릭. */
+/* Studios 드롭다운 — TayStudio 산하 studio 모음(현재 Blog, 확장 대비). 데스크톱 hover + 터치/키보드 클릭. */
 .site-nav .nav-studios { position: relative; display: inline-flex; }
 .site-nav .nav-studios-trigger {
   height: 28px;
@@ -2376,6 +2384,7 @@ h1, h2 { letter-spacing: -0.03em; font-weight: 800; }
 }
 /* 검색·개인정보·드롭존·시즌배너 SVG 아이콘 정렬 */
 .tool-search .ts-icon svg { width: 16px; height: 16px; display: block; color: var(--muted); }
+.privacy-box { word-break: keep-all; }
 .privacy-box .icon {
   width: 24px; height: 24px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;

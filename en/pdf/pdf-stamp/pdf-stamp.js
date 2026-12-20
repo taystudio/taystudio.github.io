@@ -519,7 +519,7 @@ import * as pdfjsLib from '/pdf/vendor/pdf.min.mjs';
         pdf.setKeywords(kws);
       }
     }
-    pdf.setProducer('TAYSTUDIO PDF Stamp');
+    pdf.setProducer('TayStudio PDF Stamp');
     pdf.setModificationDate(new Date());
 
     const out = await pdf.save();
