@@ -93,15 +93,15 @@
   <main class="container">
     <section class="hero">
       <h1>PDF 도구</h1>
-      <p class="subtitle">PDF 합치기·자르기·편집부터 변환까지 — 자주 쓰는 작업을 브라우저 안에서 바로.</p>
+      <p class="subtitle">PDF 합치기, 자르기, 편집, 변환까지 브라우저 안에서 바로 처리합니다.</p>
     </section>
 
     <div class="privacy-box" style="margin-top:18px">
       <span class="icon" aria-hidden="true">🔒</span>
-      <div><b>PDF가 외부 서버로 전송되지 않습니다.</b> 업로드한 PDF는 사용자 브라우저 메모리에서만 처리되며, 사이트 운영자도 내용을 볼 수 없습니다. 계약서·이력서·민감 문서도 안심하고 사용하세요.</div>
+      <div><b>PDF가 외부 서버로 올라가지 않습니다.</b> 올린 파일은 내 브라우저 메모리에서만 처리되어 운영자도 내용을 볼 수 없습니다. 계약서나 이력서 같은 민감한 문서도 안심하고 쓰세요.</div>
     </div>
 
-    <div class="ad-slot">[ AdSense — PDF 도구 카테고리 ]</div>
+    <div class="ad-slot">[ AdSense - PDF 도구 카테고리 ]</div>
 
     <div class="tool-search">
       <span class="ts-icon" aria-hidden="true">🔍</span>
@@ -111,38 +111,62 @@
     </div>
 
     <div class="tool-no-result" id="toolNoResult" hidden>
-      <strong>검색 결과 없음</strong> — 다른 키워드로 시도해보세요.
+      <strong>검색 결과가 없습니다.</strong> 다른 키워드로 찾아보세요.
     </div>
 
-    <section class="category-section">
+    <nav class="category-pills" aria-label="PDF 도구 분류">
+      <a class="pill" href="#cat-pdf-edit">합치기/자르기/편집<span class="count">5</span></a>
+      <a class="pill" href="#cat-pdf-convert">포맷 변환<span class="count">2</span></a>
+      <a class="pill" href="#cat-pdf-security">보안/전자서명<span class="count">3</span></a>
+    </nav>
+
+    <section class="category-section" id="cat-pdf-edit">
       <div class="header">
-        <div class="title">PDF 도구</div>
-        <div class="count">10</div>
+        <div class="title">합치기/자르기/편집</div>
+        <span class="count">5개</span>
       </div>
       <div class="tool-grid">
-        <a class="tool-card" href="./pdf-merge/" data-keywords="PDF 합치기 무료 병합 머지 워터마크 없음"><div class="icon">📑</div><div class="name">PDF 합치기</div><div class="desc">여러 PDF를 1개로 병합 — 워터마크·가입 없음</div></a>
-        <a class="tool-card" href="./pdf-split/" data-keywords="PDF 자르기 분할 페이지 추출 범위"><div class="icon">✂️</div><div class="name">PDF 자르기</div><div class="desc">페이지 범위(1-3,5,7-10) 추출 → 새 PDF</div></a>
-        <a class="tool-card" href="./pdf-edit/" data-keywords="PDF 편집 페이지 삭제 순서 변경 회전 정리"><div class="icon">📝</div><div class="name">PDF 편집</div><div class="desc">페이지 삭제·순서 변경·회전을 한 화면에서 (썸네일 미리보기)</div></a>
-        <a class="tool-card" href="./pdf-stamp/" data-update data-keywords="pdf 워터마크 pdf 페이지번호 pdf 메타데이터 편집 pdf 제목 변경"><div class="icon">🏷️</div><div class="name">PDF 워터마크·번호·메타</div><div class="desc">워터마크 + 페이지번호 + 제목·저자 편집을 한 페이지에서</div></a>
-        <a class="tool-card" href="./img-to-pdf/" data-keywords="이미지 PDF 변환 사진 PDF 만들기 JPG PNG"><div class="icon">🖼️</div><div class="name">이미지 → PDF</div><div class="desc">사진 여러 장을 1 PDF로 — A4·Letter·원본 크기</div></a>
-        <a class="tool-card" href="./pdf-to-image/" data-keywords="PDF JPG 변환 PDF PNG PDF 이미지로"><div class="icon">🎞️</div><div class="name">PDF → 이미지</div><div class="desc">PDF 페이지를 PNG·JPG로 — DPI 옵션, 페이지 선택</div></a>
-        <a class="tool-card" href="./pdf-encrypt/" data-keywords="PDF 비밀번호 설정 PDF 암호화 PDF 잠금 PDF 보안 RC4"><div class="icon">🔒</div><div class="name">PDF 비밀번호 설정</div><div class="desc">PDF에 비밀번호 + 인쇄·복사·편집 권한 제한 (RC4 128bit)</div></a>
-        <a class="tool-card" href="./pdf-unlock/" data-keywords="PDF 비밀번호 해제 PDF 암호 제거 PDF 잠금 풀기"><div class="icon">🔓</div><div class="name">PDF 비밀번호 제거</div><div class="desc">비밀번호 입력 → 암호 없는 PDF로 (텍스트·이미지 무손실 보존)</div></a>
-        <a class="tool-card" href="./pdf-esign/" data-keywords="PDF 전자서명 PDF 서명 PDF 사인 전자 서명 무료 계약서 서명"><div class="icon">✒️</div><div class="name">PDF 전자서명</div><div class="desc">자필·텍스트·이미지 서명을 드래그로 삽입 — 위치·크기 조정</div></a>
-        <a class="tool-card" href="./pdf-annotate/" data-new data-keywords="PDF 편집 PDF 주석 PDF 글자 넣기 PDF 텍스트 PDF 형광펜 PDF 가림 양식 작성"><div class="icon">✏️</div><div class="name">PDF 편집·주석</div><div class="desc">텍스트·펜·형광펜·가림을 PDF 위에 — 한글·영문 글꼴</div></a>
+        <a class="tool-card" href="./pdf-merge/" data-keywords="PDF 합치기 무료 병합 머지 워터마크 없음"><div class="icon">📑</div><div class="name">PDF 합치기</div><div class="desc">여러 PDF를 하나로 병합 (워터마크, 회원가입 없음)</div></a>
+        <a class="tool-card" href="./pdf-split/" data-keywords="PDF 자르기 분할 페이지 추출 범위"><div class="icon">✂️</div><div class="name">PDF 자르기</div><div class="desc">원하는 페이지 범위(1-3, 5, 7-10)만 골라 새 PDF 저장</div></a>
+        <a class="tool-card" href="./pdf-edit/" data-keywords="PDF 편집 페이지 삭제 순서 변경 회전 정리"><div class="icon">📝</div><div class="name">PDF 편집</div><div class="desc">썸네일을 보며 페이지 삭제, 순서 변경, 회전</div></a>
+        <a class="tool-card" href="./pdf-annotate/" data-new data-keywords="PDF 편집 PDF 주석 PDF 글자 넣기 PDF 텍스트 PDF 형광펜 PDF 가림 양식 작성"><div class="icon">✏️</div><div class="name">PDF 편집 / 주석</div><div class="desc">PDF 위에 글자, 펜, 형광펜, 가림 박스 추가</div></a>
+        <a class="tool-card" href="./pdf-stamp/" data-update data-keywords="pdf 워터마크 pdf 페이지번호 pdf 메타데이터 편집 pdf 제목 변경"><div class="icon">🏷️</div><div class="name">PDF 워터마크 / 번호 / 메타</div><div class="desc">워터마크, 페이지 번호, 제목과 저자 정보 수정</div></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="cat-pdf-convert">
+      <div class="header">
+        <div class="title">포맷 변환</div>
+        <span class="count">2개</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./img-to-pdf/" data-keywords="이미지 PDF 변환 사진 PDF 만들기 JPG PNG"><div class="icon">🖼️</div><div class="name">이미지 → PDF</div><div class="desc">사진 여러 장을 PDF 하나로 묶기 (A4, Letter, 원본 크기)</div></a>
+        <a class="tool-card" href="./pdf-to-image/" data-keywords="PDF JPG 변환 PDF PNG PDF 이미지로"><div class="icon">🎞️</div><div class="name">PDF → 이미지</div><div class="desc">PDF 페이지를 PNG나 JPG 이미지로 저장 (DPI, 페이지 선택)</div></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="cat-pdf-security">
+      <div class="header">
+        <div class="title">보안/전자서명</div>
+        <span class="count">3개</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./pdf-encrypt/" data-keywords="PDF 비밀번호 설정 PDF 암호화 PDF 잠금 PDF 보안 RC4"><div class="icon">🔒</div><div class="name">PDF 비밀번호 설정</div><div class="desc">비밀번호 잠금과 인쇄, 복사, 편집 권한 제한 (RC4 128bit)</div></a>
+        <a class="tool-card" href="./pdf-unlock/" data-keywords="PDF 비밀번호 해제 PDF 암호 제거 PDF 잠금 풀기"><div class="icon">🔓</div><div class="name">PDF 비밀번호 제거</div><div class="desc">비밀번호 입력 후 암호 없는 PDF로 저장 (텍스트, 이미지 보존)</div></a>
+        <a class="tool-card" href="./pdf-esign/" data-keywords="PDF 전자서명 PDF 서명 PDF 사인 전자 서명 무료 계약서 서명"><div class="icon">✒️</div><div class="name">PDF 전자서명</div><div class="desc">자필, 텍스트, 이미지 서명을 드래그해서 원하는 위치에 삽입</div></a>
       </div>
     </section>
 
     <section class="hub-intro">
-      <p class="hub-intro-eyebrow">— 브라우저 안에서만 처리</p>
-      <p class="hub-intro-lead">PDF가 <span class="hl">외부 서버로 전송되지 않습니다</span> — 계약서·이력서·민감 문서 안심.</p>
+      <p class="hub-intro-eyebrow">브라우저 안에서만 처리</p>
+      <p class="hub-intro-lead">PDF가 <span class="hl">외부 서버로 올라가지 않습니다</span>. 계약서나 이력서도 안심하고 작업할 수 있어요.</p>
       <p class="hub-intro-body">
-        SmallPDF·iLovePDF·Adobe 온라인 도구는 클라우드 업로드 방식이지만, 본 사이트는 모든 처리가 사용자 브라우저 메모리에서만 일어납니다. PDF 합치기·자르기·편집(페이지 삭제·순서 변경·회전)·이미지↔PDF 변환·워터마크/페이지번호·비밀번호 설정/해제·전자서명·편집/주석까지 모든 도구를 무료·가입 없이 사용 가능합니다. 워터마크·로고·광고도 결과 파일에 자동 추가되지 않으며, 처리 라이브러리는 모두 vendoring(직접 commit)되어 외부 CDN 의존도 없습니다.
+        SmallPDF나 iLovePDF처럼 파일을 서버에 올리는 방식이 아니라, 브라우저 메모리 안에서 직접 처리합니다. PDF 합치기, 자르기, 페이지 편집, 이미지 변환, 워터마크, 비밀번호 설정과 해제, 전자서명, 주석까지 10가지 도구를 회원가입 없이 바로 쓸 수 있습니다. 결과 파일에 워터마크나 로고가 자동으로 붙지 않고, 처리 라이브러리도 사이트 안에 직접 담아 외부 CDN 의존성을 줄였습니다.
       </p>
       <div class="hub-intro-meta">
         <span>최종 갱신: 2026-05-17</span>
-        <span>도구 10선</span>
-        <span>파일 외부 전송 X</span>
+        <span>도구 10개</span>
+        <span>서버 전송 없음</span>
       </div>
     </section>
 
@@ -157,34 +181,34 @@
         .hub-guide .guide-row .a a{color:var(--primary);text-decoration:none;font-weight:500}
         .hub-guide .guide-row .a a:hover{text-decoration:underline}
       </style>
-      <h2>어떤 작업엔 어떤 도구? — 상황별 추천</h2>
-      <p class="guide-sub">“뭘 써야 할지” 헷갈릴 때, 자주 있는 상황에서 도구를 골라 보세요.</p>
+      <h2>상황별로 골라 쓰기</h2>
+      <p class="guide-sub">어떤 도구를 써야 할지 헷갈릴 때 참고해 보세요.</p>
       <div class="guide-grid">
-        <div class="guide-row"><div class="q">여러 PDF를 하나의 파일로 합치고 싶어요</div><div class="a"><a href="./pdf-merge/">PDF 합치기</a>로 이력서+자소서+포트폴리오 등 여러 문서를 순서대로 1개로 병합하세요. 워터마크·가입 없이 됩니다.</div></div>
-        <div class="guide-row"><div class="q">PDF에서 필요한 페이지만 빼내고 싶어요</div><div class="a"><a href="./pdf-split/">PDF 자르기</a>로 범위(예: 1-3,5,7-10)를 지정해 새 PDF로 추출하세요. 용량이 큰 문서를 나눌 때도 유용합니다.</div></div>
-        <div class="guide-row"><div class="q">페이지를 삭제·순서 변경·회전하고 싶어요</div><div class="a"><a href="./pdf-edit/">PDF 편집</a>이 썸네일 미리보기에서 삭제·순서·회전을 한 화면에서 처리합니다.</div></div>
-        <div class="guide-row"><div class="q">사진·이미지를 PDF로 만들고 싶어요</div><div class="a"><a href="./img-to-pdf/">이미지 → PDF</a>로 JPG·PNG 여러 장을 A4·Letter·원본 크기로 묶어 PDF를 만드세요. 반대로 PDF를 이미지로 뽑을 땐 <a href="./pdf-to-image/">PDF → 이미지</a>.</div></div>
-        <div class="guide-row"><div class="q">PDF에 비밀번호를 걸거나 인쇄·복사를 막고 싶어요</div><div class="a"><a href="./pdf-encrypt/">PDF 비밀번호 설정</a>으로 암호와 인쇄·복사·편집 권한 제한을 걸 수 있어요. 강한 보안이 필요한 문서는 별도 AES 압축을 권장합니다.</div></div>
-        <div class="guide-row"><div class="q">비밀번호 걸린 (본인 소유) PDF의 암호를 풀고 싶어요</div><div class="a">비밀번호를 알고 있다면 <a href="./pdf-unlock/">PDF 비밀번호 제거</a>가 암호 레이어만 벗겨 텍스트·이미지·링크를 무손실로 보존합니다. 모르는 비밀번호는 풀 수 없습니다.</div></div>
-        <div class="guide-row"><div class="q">계약서·서류에 서명을 넣어야 해요</div><div class="a"><a href="./pdf-esign/">PDF 전자서명</a>으로 자필·텍스트·이미지 서명을 드래그해 위치·크기를 맞춰 삽입하세요.</div></div>
-        <div class="guide-row"><div class="q">PDF 위에 글자·형광펜·주석을 넣거나 양식을 작성해야 해요</div><div class="a"><a href="./pdf-annotate/">PDF 편집·주석</a>이 텍스트·펜·형광펜·가림(한글·영문 글꼴)을 PDF 위에 직접 올립니다.</div></div>
-        <div class="guide-row"><div class="q">워터마크·페이지 번호를 넣거나 제목·저자(메타)를 바꾸고 싶어요</div><div class="a"><a href="./pdf-stamp/">PDF 워터마크·번호·메타</a>에서 “사본·confidential” 워터마크, 페이지 번호, 제목·저자 편집을 한 곳에서 처리하세요.</div></div>
-        <div class="guide-row"><div class="q">암호 걸린 PDF를 편집·합치기 하려는데 안 돼요</div><div class="a">잠긴 PDF는 바로 편집되지 않습니다. 먼저 <a href="./pdf-unlock/">비밀번호 제거</a>로 암호를 푼 뒤 <a href="./pdf-edit/">편집</a>·<a href="./pdf-merge/">합치기</a> 도구를 쓰세요.</div></div>
+        <div class="guide-row"><div class="q">여러 PDF를 하나의 파일로 합치고 싶어요</div><div class="a"><a href="./pdf-merge/">PDF 합치기</a>로 이력서, 자소서, 포트폴리오 등을 순서대로 하나로 묶을 수 있습니다.</div></div>
+        <div class="guide-row"><div class="q">PDF에서 필요한 페이지만 빼내고 싶어요</div><div class="a"><a href="./pdf-split/">PDF 자르기</a>에서 범위(예: 1-3, 5, 7-10)를 지정해 새 PDF로 추출하세요. 큰 문서를 나눌 때도 편합니다.</div></div>
+        <div class="guide-row"><div class="q">페이지를 삭제하거나 순서 변경, 회전을 하고 싶어요</div><div class="a"><a href="./pdf-edit/">PDF 편집</a>에서 썸네일을 보며 삭제, 순서 바꾸기, 회전을 한 번에 처리할 수 있습니다.</div></div>
+        <div class="guide-row"><div class="q">사진을 PDF로 묶거나 PDF를 이미지로 뽑고 싶어요</div><div class="a">사진 여러 장을 묶을 땐 <a href="./img-to-pdf/">이미지 → PDF</a>, 반대로 페이지를 PNG/JPG로 저장할 땐 <a href="./pdf-to-image/">PDF → 이미지</a>를 쓰세요.</div></div>
+        <div class="guide-row"><div class="q">PDF에 비밀번호를 걸거나 인쇄, 복사를 막고 싶어요</div><div class="a"><a href="./pdf-encrypt/">PDF 비밀번호 설정</a>으로 암호와 권한 제한을 걸 수 있어요. 강한 보안이 필요하면 별도 AES 압축을 권장합니다.</div></div>
+        <div class="guide-row"><div class="q">비밀번호 걸린 본인 PDF의 암호를 풀고 싶어요</div><div class="a">비밀번호를 알고 있다면 <a href="./pdf-unlock/">PDF 비밀번호 제거</a>로 암호만 벗겨낼 수 있습니다. 텍스트와 이미지도 그대로 유지됩니다.</div></div>
+        <div class="guide-row"><div class="q">계약서나 서류에 서명을 넣어야 해요</div><div class="a"><a href="./pdf-esign/">PDF 전자서명</a>으로 자필, 텍스트, 이미지 서명을 원하는 위치와 크기로 올려 저장하세요.</div></div>
+        <div class="guide-row"><div class="q">PDF 위에 글자나 형광펜을 넣고 양식을 채워야 해요</div><div class="a"><a href="./pdf-annotate/">PDF 편집 / 주석</a>에서 텍스트, 펜, 형광펜, 가림 박스를 바로 올릴 수 있습니다.</div></div>
+        <div class="guide-row"><div class="q">워터마크, 페이지 번호를 넣거나 문서 제목을 바꾸고 싶어요</div><div class="a"><a href="./pdf-stamp/">PDF 워터마크 / 번호 / 메타</a>에서 워터마크와 페이지 번호, 제목/저자 정보를 한 번에 수정하세요.</div></div>
+        <div class="guide-row"><div class="q">암호 걸린 PDF가 편집이나 합치기가 안 돼요</div><div class="a">잠긴 PDF는 바로 편집할 수 없습니다. 먼저 <a href="./pdf-unlock/">비밀번호 제거</a>로 암호를 푼 다음 <a href="./pdf-edit/">편집</a>이나 <a href="./pdf-merge/">합치기</a>를 쓰세요.</div></div>
       </div>
     </section>
 
     <section class="disclosure-group">
-      <h2>처리 방식·기술</h2>
+      <h2>처리 방식과 기술</h2>
       <details>
-        <summary>누가 어떻게 쓰나</summary>
+        <summary>자주 쓰는 활용 사례</summary>
         <div class="body">
           <div class="case-grid">
-        <div class="case"><b>이력서·자소서</b>여러 PDF 합치기로 이력서 + 자소서 + 포트폴리오 1 파일화. 사진 페이지를 PDF로 변환. 파일 크기 압축 안 되는데 페이지 삭제로 용량 축소.</div>
-        <div class="case"><b>계약서·법무</b>계약서 PDF에 비밀번호 + 인쇄·복사·편집 권한 제한 (RC4 128bit). 워터마크로 "사본·draft·confidential" 표시. 페이지 번호 자동 매김.</div>
-        <div class="case"><b>학생·연구자</b>여러 강의 자료 합치기, PDF에서 필요한 페이지만 추출(범위 1-3,5,7-10), PDF → PNG로 이미지 추출해 슬라이드 자료 활용.</div>
-        <div class="case"><b>중고거래·민감 문서</b>주민등록증·신분증 사본 PDF에 모자이크 없이 워터마크로 "거래용·재발급 불가" 표시. PDF 메타데이터(저자·기관) 정리.</div>
-        <div class="case"><b>본인 소유 PDF 비번 해제</b>오래된 본인 소유 암호 PDF의 비밀번호를 본인이 알고 있을 때 — 비밀번호 입력 후 무손실(텍스트·이미지·하이퍼링크) 재저장. 무차별 대입 X.</div>
-        <div class="case"><b>이미지 PDF화</b>JPG·PNG 사진을 PDF로 변환해 인쇄. A4·Letter·원본 사이즈 옵션. 여러 페이지 PDF 생성.</div>
+        <div class="case"><b>이력서, 자소서</b>이력서와 자소서, 포트폴리오를 PDF 하나로 합치기. 불필요한 페이지 삭제로 용량 정리.</div>
+        <div class="case"><b>계약서, 서류</b>비밀번호와 인쇄/복사 권한 제한(RC4 128bit), "사본" 워터마크 표시, 페이지 번호 매기기.</div>
+        <div class="case"><b>학생, 연구자</b>강의 자료 합치기, 필요한 페이지만 추출, PDF 페이지를 PNG로 뽑아 슬라이드에 활용.</div>
+        <div class="case"><b>민감 문서 공유</b>신분증 사본 PDF에 "거래용" 워터마크 추가, 문서 메타데이터(저자, 기관) 정리.</div>
+        <div class="case"><b>본인 PDF 비번 해제</b>비밀번호를 아는 본인 문서에서 암호 레이어만 제거해 텍스트와 링크를 그대로 유지.</div>
+        <div class="case"><b>이미지 PDF화</b>JPG나 PNG 사진 여러 장을 A4, Letter, 원본 크기로 묶어 인쇄용 PDF 생성.</div>
       </div>
         </div>
       </details>
@@ -193,49 +217,49 @@
         <summary>도구별 라이브러리 구성</summary>
         <div class="body">
           <ul>
-            <li><b>합치기·자르기·편집·이미지→PDF</b> — pdf-lib (MIT, JavaScript)</li>
-            <li><b>편집 썸네일·PDF→이미지</b> — pdf.js (Mozilla, Apache-2.0)</li>
-            <li><b>비밀번호 설정</b> — pdf-lib-plus-encrypt CDN (RC4 128bit). 인쇄·복사·편집·주석 권한 4종 제한 옵션</li>
-            <li><b>비밀번호 제거</b> — qpdf (Apache 2.0, WebAssembly)로 비밀번호 검증·복호화. 암호화 레이어만 제거하고 페이지 구조는 보존 → 텍스트·이미지·하이퍼링크 모두 유지</li>
-            <li><b>다중 파일 batch</b> — pdf-merge·pdf-stamp·img-to-pdf 모두 합계 100MB total 가드</li>
+            <li><b>합치기, 자르기, 편집, 이미지→PDF</b>: pdf-lib (MIT, JavaScript)</li>
+            <li><b>편집 썸네일, PDF→이미지</b>: pdf.js (Mozilla, Apache-2.0)</li>
+            <li><b>비밀번호 설정</b>: pdf-lib-plus-encrypt (RC4 128bit). 인쇄, 복사, 편집, 주석 권한 4종 제한</li>
+            <li><b>비밀번호 제거</b>: qpdf (Apache 2.0, WebAssembly)로 비밀번호 검증과 복호화. 페이지 구조를 유지해 텍스트, 이미지, 링크 보존</li>
+            <li><b>다중 파일 일괄 처리</b>: 합치기, 스탬프, 이미지→PDF 모두 합계 100MB 안전 가드 적용</li>
           </ul>
-          <p class="small">모든 라이브러리는 사이트에 vendoring(직접 commit)되어 외부 CDN 의존도가 없습니다. 외부 네트워크 오프라인 상태에서도 도구 동작 가능.</p>
+          <p class="small">주요 라이브러리는 사이트 안에 직접 포함되어 있어 외부 CDN 의존도가 낮고, 페이지가 로드된 뒤엔 오프라인에서도 동작합니다.</p>
         </div>
       </details>
 
       <details>
-        <summary>비밀번호 보안 — 진짜 안전한가요?</summary>
+        <summary>비밀번호 보안은 어느 정도인가요?</summary>
         <div class="body">
-          <p>RC4 128bit는 PDF 표준 암호화 알고리즘이지만, 1990년대 후반 표준이라 현대 보안 수준에서는 약한 편입니다. <b>강한 보안이 필요한 문서(영업비밀·법적 증거)는 외부 zip 7z AES-256 또는 전용 DRM 솔루션을 권장</b>합니다. 일반적인 권한 제한(인쇄·복사·편집 차단)·암호 보호 목적에는 충분합니다.</p>
-          <p class="small">PDF 표준이 AES-256를 지원하지만, pdf-lib-plus-encrypt 라이브러리는 RC4 128bit만 구현되어 있습니다. 추후 AES 지원 라이브러리 검토 예정.</p>
+          <p>RC4 128bit는 PDF 표준 암호화 방식이지만 오래된 표준이라 현대 기준으로는 약한 편입니다. <b>강한 보안이 필요한 영업비밀이나 중요 문서는 7z AES-256 압축이나 전용 DRM을 권장</b>합니다. 일반적인 열람 암호나 인쇄/복사 제한 용도로는 무난합니다.</p>
+          <p class="small">현재 사용하는 pdf-lib-plus-encrypt는 RC4 128bit만 지원합니다. 추후 AES 지원 라이브러리도 검토하고 있습니다.</p>
         </div>
       </details>
 
       <details>
-        <summary>PDF 크기 한계와 모바일 대응</summary>
+        <summary>PDF 크기 한계와 모바일 환경</summary>
         <div class="body">
-          <p>데스크톱 Chrome 기준 200MB·200쪽까지 무난. 모바일 Safari·Chrome은 메모리 한계로 50MB·50쪽 권장. 큰 PDF는 PDF 자르기로 범위를 좁힌 후 작업하세요. 편집 도구는 썸네일 생성으로 더 보수적인 한계 (100쪽+ confirm·200쪽+ 강화 confirm).</p>
+          <p>데스크톱 Chrome에서는 200MB, 200쪽 정도까지 무난하게 돌아갑니다. 모바일 브라우저는 메모리 한계 때문에 50MB, 50쪽 이하를 권장합니다. 큰 문서는 PDF 자르기로 범위를 줄인 뒤 작업하는 편이 안정적입니다.</p>
         </div>
       </details>
 
       <details>
-        <summary>결과 PDF에 폰트·이미지·하이퍼링크는 보존되나요?</summary>
+        <summary>결과 PDF에 폰트, 이미지, 하이퍼링크가 유지되나요?</summary>
         <div class="body">
-          <p>pdf-lib는 페이지 객체를 원본 그대로 복사하므로 폰트·이미지·하이퍼링크 대부분 유지됩니다. 단 PDF 폼 인터랙티브 동작·디지털 서명·일부 주석은 변경 후 동작이 달라질 수 있습니다. 비밀번호 제거는 qpdf가 암호화 레이어만 벗기므로 텍스트·이미지·하이퍼링크 무손실 — 이미지화로 처리하지 않습니다.</p>
+          <p>pdf-lib는 페이지 객체를 그대로 복사하기 때문에 폰트, 이미지, 하이퍼링크는 대부분 유지됩니다. 다만 인터랙티브 폼이나 디지털 서명, 일부 주석은 편집 후 동작이 달라질 수 있습니다. 비밀번호 제거도 qpdf가 암호 레이어만 벗기므로 이미지로 바뀌지 않고 텍스트가 그대로 남습니다.</p>
         </div>
       </details>
     </section>
 
     <section class="sources">
-      <h2>출처·기술 스택</h2>
+      <h2>출처와 기술 스택</h2>
       <div class="updated">최종 검증: 2026-06-12</div>
       <ul>
-        <li><b>pdf-lib</b> — MIT / <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib.js.org</a></li>
-        <li><b>pdf.js</b> — Apache 2.0 / <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">mozilla.github.io/pdf.js</a></li>
-        <li><b>qpdf (비밀번호 제거·복호화)</b> — Apache 2.0 / <a href="https://github.com/qpdf/qpdf" target="_blank" rel="noopener">github.com/qpdf/qpdf</a></li>
-        <li><b>pdf-lib-plus-encrypt</b> — MIT (pdf-lib fork) / <a href="https://github.com/cantoo-scribe/pdf-lib" target="_blank" rel="noopener">github.com/cantoo-scribe/pdf-lib</a></li>
-        <li><b>JSZip (PDF→이미지 ZIP 다운로드)</b> — MIT / <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">stuk.github.io/jszip</a></li>
-        <li><b>PDF Spec 1.7</b> — ISO 32000-1:2008 / <a href="https://www.iso.org/standard/51502.html" target="_blank" rel="noopener">ISO 32000-1</a></li>
+        <li><b>pdf-lib</b> (MIT) / <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib.js.org</a></li>
+        <li><b>pdf.js</b> (Apache 2.0) / <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">mozilla.github.io/pdf.js</a></li>
+        <li><b>qpdf (비밀번호 제거, 복호화)</b> (Apache 2.0) / <a href="https://github.com/qpdf/qpdf" target="_blank" rel="noopener">github.com/qpdf/qpdf</a></li>
+        <li><b>pdf-lib-plus-encrypt</b> (MIT) / <a href="https://github.com/cantoo-scribe/pdf-lib" target="_blank" rel="noopener">github.com/cantoo-scribe/pdf-lib</a></li>
+        <li><b>JSZip (PDF→이미지 ZIP 다운로드)</b> (MIT) / <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">stuk.github.io/jszip</a></li>
+        <li><b>PDF Spec 1.7</b> (ISO 32000-1:2008) / <a href="https://www.iso.org/standard/51502.html" target="_blank" rel="noopener">ISO 32000-1</a></li>
       </ul>
     </section>
 
@@ -243,23 +267,23 @@
       <h2>자주 묻는 질문</h2>
       <details>
         <summary>업로드한 PDF가 정말 외부로 안 가나요?</summary>
-        <div class="answer">네. 모든 처리는 사용자 브라우저의 JavaScript로만 일어납니다. PDF 합치기·자르기·편집·이미지→PDF는 <b>pdf-lib</b>(MIT), PDF→이미지·편집 썸네일은 <b>pdf.js</b>(Mozilla, Apache-2.0)로 클라이언트 사이드 동작. 사이트 운영자도 파일 내용을 볼 수 없으며 외부 서버로 전송되지 않습니다.</div>
+        <div class="answer">네. 모든 처리는 브라우저 안의 JavaScript로만 돌아갑니다. 합치기, 자르기, 편집, 이미지→PDF는 <b>pdf-lib</b>, PDF→이미지와 썸네일은 <b>pdf.js</b>로 클라이언트에서 처리해 파일이 외부 서버로 전송되지 않습니다.</div>
       </details>
       <details>
-        <summary>암호 걸린 PDF도 작업되나요?</summary>
-        <div class="answer">합치기·자르기·편집·변환 도구는 암호로 잠긴 PDF를 바로 처리하지 못합니다. 비밀번호를 알고 있다면 <b>'PDF 비밀번호 제거'</b> 도구로 먼저 암호를 풀고(qpdf로 복호화) 다시 업로드하세요. 비밀번호를 모르는 PDF는 풀 수 없습니다.</div>
+        <summary>암호 걸린 PDF도 작업할 수 있나요?</summary>
+        <div class="answer">잠긴 PDF는 바로 합치거나 편집할 수 없습니다. 비밀번호를 알고 있다면 <b>PDF 비밀번호 제거</b> 도구로 먼저 암호를 푼 다음 다시 올려서 작업하세요. 비밀번호를 모르는 파일은 풀 수 없습니다.</div>
       </details>
       <details>
         <summary>큰 PDF는 어디까지 처리되나요?</summary>
-        <div class="answer">데스크톱 Chrome 기준 <b>200MB·200쪽까지 무난</b>. 모바일은 50MB·50쪽 권장. 메모리 부족 시 PDF 자르기로 범위를 좁힌 후 작업하세요. 편집 도구는 썸네일 생성 때문에 더 보수적인 한계입니다.</div>
+        <div class="answer">데스크톱 Chrome 기준 <b>200MB, 200쪽 정도까지 무난</b>합니다. 모바일은 50MB, 50쪽 이하를 권장합니다. 메모리가 부족할 땐 PDF 자르기로 필요한 페이지만 나눠서 작업하세요.</div>
       </details>
       <details>
-        <summary>결과 PDF에 폰트·이미지·하이퍼링크는 보존되나요?</summary>
-        <div class="answer">pdf-lib는 페이지 객체를 원본 그대로 복사하므로 <b>폰트·이미지·하이퍼링크 대부분 유지</b>됩니다. 단 PDF 폼 인터랙티브 동작·디지털 서명·일부 주석은 변경 후 동작이 달라질 수 있습니다.</div>
+        <summary>결과 PDF에 폰트, 이미지, 하이퍼링크가 보존되나요?</summary>
+        <div class="answer">pdf-lib가 페이지 객체를 원본 그대로 복사해 <b>폰트, 이미지, 하이퍼링크 대부분이 유지</b>됩니다. 단 인터랙티브 폼이나 디지털 서명, 일부 주석은 변경 후 달라질 수 있습니다.</div>
       </details>
       <details>
         <summary>모바일에서 동작이 불안정해요</summary>
-        <div class="answer">모바일 Safari·Chrome은 메모리 한계가 ~500MB 정도라 <b>큰 PDF는 데스크톱 권장</b>. 또한 카톡·라인 등 in-app 브라우저는 동영상·PDF 처리에 부적합 — '외부 브라우저로 열기' 옵션을 사용하세요(자동 안내 배너 노출).</div>
+        <div class="answer">모바일 브라우저는 메모리 한계가 약 500MB 수준이라 <b>용량이 큰 PDF는 PC에서 작업하는 편이 안정적</b>입니다. 카톡이나 라인 인앱 브라우저에서는 파일 다운로드가 막힐 수 있으니 외부 브라우저로 열어 쓰세요.</div>
       </details>
     </section>
 

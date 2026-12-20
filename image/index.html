@@ -100,15 +100,15 @@
   <main class="container">
     <section class="hero">
       <h1>이미지 도구</h1>
-      <p class="subtitle">이미지 압축부터 배경 제거·OCR·증명사진까지 — 자주 쓰는 작업을 브라우저 안에서 바로.</p>
+      <p class="subtitle">압축, 배경 제거, OCR, 증명사진까지 브라우저에서 바로 처리합니다.</p>
     </section>
 
     <div class="privacy-box" style="margin-top:18px">
       <span class="icon" aria-hidden="true">🔒</span>
-      <div><b>파일이 외부 서버로 전송되지 않습니다.</b> 업로드한 이미지·PDF는 사용자 브라우저 메모리에서만 처리되며, 사이트 운영자도 내용을 볼 수 없습니다. 이력서·신분증·민감 문서도 안심하고 사용하세요.</div>
+      <div><b>파일이 외부 서버로 올라가지 않습니다.</b> 올린 이미지와 PDF는 내 브라우저 안에서만 처리되어 운영자도 볼 수 없습니다. 이력서나 신분증 같은 민감한 파일도 안심하고 쓰세요.</div>
     </div>
 
-    <div class="ad-slot">[ AdSense — 이미지 도구 카테고리 ]</div>
+    <div class="ad-slot">[ AdSense - 이미지 도구 카테고리 ]</div>
 
     <div class="tool-search">
       <span class="ts-icon" aria-hidden="true">🔍</span>
@@ -118,53 +118,97 @@
     </div>
 
     <div class="tool-no-result" id="toolNoResult" hidden>
-      <strong>검색 결과 없음</strong> — 다른 키워드로 시도해보세요.
+      <strong>검색 결과가 없습니다.</strong> 다른 키워드로 찾아보세요.
     </div>
 
-    <section class="category-section">
+    <nav class="category-pills" aria-label="이미지 도구 분류">
+      <a class="pill" href="#cat-img-convert">용량/포맷 변환<span class="count">4</span></a>
+      <a class="pill" href="#cat-img-edit">편집/합성<span class="count">5</span></a>
+      <a class="pill" href="#cat-img-privacy">개인정보 보호<span class="count">2</span></a>
+      <a class="pill" href="#cat-img-qr-ocr">QR/글자 추출<span class="count">3</span></a>
+      <a class="pill" href="#cat-img-gif-design">움짤/디자인<span class="count">4</span></a>
+    </nav>
+
+    <section class="category-section" id="cat-img-convert">
       <div class="header">
-        <div class="title">이미지 도구</div>
-        <div class="count">18</div>
+        <div class="title">용량/포맷 변환</div>
+        <span class="count">4개</span>
       </div>
       <div class="tool-grid">
-        <a class="tool-card" href="./compress/" data-keywords="이미지 압축 사진 용량 줄이기 카톡 5MB"><div class="icon">🗜️</div><div class="name">이미지 압축</div><div class="desc">화질 슬라이더로 용량 줄이기 — 카톡·이메일 첨부 한도</div></a>
-        <a class="tool-card" href="./resize/" data-keywords="이미지 리사이즈 사진 크기 변경 px JPG PNG WebP 포맷 변환"><div class="icon">📐</div><div class="name">이미지 리사이즈·포맷 변환</div><div class="desc">px·% 크기 변경 + JPG/PNG/WebP 포맷 변환</div></a>
-        <a class="tool-card" href="./format-convert/" data-keywords="webp jpg 변환 webp 안열림 avif 뷰어 png webp"><div class="icon">🔄</div><div class="name">WebP·AVIF 변환</div><div class="desc">webp·avif·jpg·png·gif 상호 변환 — 카톡·블로그 사진 한 번에</div></a>
-        <a class="tool-card" href="./heic-to-jpg/" data-keywords="HEIC JPG 변환 아이폰 사진 변환 HEIF"><div class="icon">📷</div><div class="name">HEIC → JPG</div><div class="desc">아이폰·아이패드 사진을 JPG·PNG로 일괄 변환</div></a>
-        <a class="tool-card" href="./crop/" data-keywords="이미지 자르기 사진 크롭 비율 인스타 16:9"><div class="icon">🖼️</div><div class="name">이미지 자르기</div><div class="desc">SNS 비율 프리셋(1:1·4:3·16:9·9:16) + 자유 크롭 + 회전</div></a>
-        <a class="tool-card" href="./merge/" data-keywords="사진 합치기 사진 이어붙이기 카톡 캡처 인스타 9분할"><div class="icon">🧩</div><div class="name">이미지 합치기</div><div class="desc">가로·세로·격자 — 카톡 캡처 합본·쿠팡 후기·인스타 9분할</div></a>
-        <a class="tool-card" href="./watermark/" data-keywords="사진 워터마크 블로그 도용 방지 인스타 워터마크 로고"><div class="icon">🔖</div><div class="name">이미지 워터마크</div><div class="desc">텍스트·로고 워터마크 — 위치·투명도·회전·반복</div></a>
-        <a class="tool-card" href="./mosaic/" data-keywords="얼굴 모자이크 사진 블러 처리 번호판 가리기 개인정보"><div class="icon">🟦</div><div class="name">모자이크/블러</div><div class="desc">얼굴·번호판·개인정보 가리기 — 박스 그리기로 영역 선택</div></a>
-        <a class="tool-card" href="./id-photo/" data-keywords="증명사진 만들기 여권 사진 이력서 민증 35x45 30x40"><div class="icon">🪪</div><div class="name">증명사진 만들기</div><div class="desc">여권·이력서·민증 표준 사이즈(300 DPI) 자동 크롭</div></a>
-        <a class="tool-card" href="./qr-gen/" data-keywords="QR코드 만들기 무료 URL Wi-Fi PNG SVG"><div class="icon">▣</div><div class="name">QR 코드 생성</div><div class="desc">URL·텍스트·Wi-Fi → PNG·SVG 다운로드</div></a>
-        <a class="tool-card" href="./qr-scan/" data-keywords="QR 인식 디코딩 카메라 이미지 스캔"><div class="icon">🔍</div><div class="name">QR 코드 인식</div><div class="desc">카메라·이미지에서 텍스트·URL·Wi-Fi 추출</div></a>
-        <a class="tool-card" href="./ocr/" data-keywords="이미지 글자 추출 OCR 한국어 텍스트 변환"><div class="icon">🔡</div><div class="name">이미지 글자 추출 (OCR)</div><div class="desc">한국어·영어 OCR — Tesseract.js WASM, 브라우저 내</div></a>
-        <a class="tool-card" href="./bg-remove/" data-keywords="배경 제거 누끼 따기 투명 PNG AI"><div class="icon">✂️</div><div class="name">배경 제거 (누끼)</div><div class="desc">AI로 사진 배경 자동 제거 → 투명 PNG (small ~43MB)</div></a>
-        <a class="tool-card" href="./exif-remove/" data-keywords="EXIF 제거 사진 GPS 삭제 위치정보 인스타 중고거래 메타데이터"><div class="icon">📍</div><div class="name">EXIF·GPS 제거</div><div class="desc">사진에서 GPS·날짜·기종 메타데이터 일괄 제거 — 인스타·중고거래 안전</div></a>
-        <a class="tool-card" href="./gif-compress/" data-keywords="GIF 압축 움짤 압축 애니메이션 GIF 용량 줄이기 카톡 GIF gifsicle"><div class="icon">🎞️</div><div class="name">GIF 압축</div><div class="desc">움짤 용량 줄이기 — 애니메이션 유지 (gifsicle.wasm), 카톡·블로그 GIF 첨부 한도</div></a>
-        <a class="tool-card" href="./photo-to-gif/" data-new data-keywords="움짤 만들기 GIF 만들기 사진 GIF 사진으로 움짤 여러장 GIF 애니메이션 인스타 움짤"><div class="icon">🎬</div><div class="name">사진으로 움짤(GIF)</div><div class="desc">사진 여러 장 → 움직이는 GIF — 순서·속도·맞춤·부메랑 + 실시간 미리보기</div></a>
-        <a class="tool-card" href="./color-picker/" data-keywords="컬러 픽커 색상 변환 Hex RGB HSL CMYK 이미지 색상 추출 팔레트 추출 WCAG 대비"><div class="icon">🎨</div><div class="name">컬러 픽커·팔레트</div><div class="desc">Hex·RGB·HSL·CMYK 동시 변환 + 이미지에서 주요 색상 8개 추출 + WCAG 대비 검사</div></a>
-        <a class="tool-card" href="./favicon-gen/" data-new data-keywords="favicon 생성기 파비콘 만들기 apple touch icon pwa 아이콘 웹사이트 아이콘"><div class="icon">✨</div><div class="name">Favicon 생성기</div><div class="desc">텍스트·이모지·이미지 → favicon·PWA 아이콘 다중 해상도 + HTML 코드 자동 생성</div></a>
+        <a class="tool-card" href="./compress/" data-keywords="이미지 압축 사진 용량 줄이기 카톡 5MB"><div class="icon">🗜️</div><div class="name">이미지 압축</div><div class="desc">화질 슬라이더로 용량 줄이기 (카톡, 이메일 첨부용)</div></a>
+        <a class="tool-card" href="./resize/" data-keywords="이미지 리사이즈 사진 크기 변경 px JPG PNG WebP 포맷 변환"><div class="icon">📐</div><div class="name">이미지 리사이즈 / 포맷 변환</div><div class="desc">px, % 크기 조절과 JPG/PNG/WebP 변환</div></a>
+        <a class="tool-card" href="./format-convert/" data-keywords="webp jpg 변환 webp 안열림 avif 뷰어 png webp"><div class="icon">🔄</div><div class="name">WebP / AVIF 변환</div><div class="desc">webp, avif, jpg, png, gif 상호 변환</div></a>
+        <a class="tool-card" href="./heic-to-jpg/" data-keywords="HEIC JPG 변환 아이폰 사진 변환 HEIF"><div class="icon">📷</div><div class="name">HEIC → JPG</div><div class="desc">아이폰, 아이패드 사진을 JPG나 PNG로 일괄 변환</div></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="cat-img-edit">
+      <div class="header">
+        <div class="title">편집/합성</div>
+        <span class="count">5개</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./crop/" data-keywords="이미지 자르기 사진 크롭 비율 인스타 16:9"><div class="icon">🖼️</div><div class="name">이미지 자르기</div><div class="desc">SNS 비율(1:1, 4:3, 16:9, 9:16), 자유 크롭, 회전</div></a>
+        <a class="tool-card" href="./merge/" data-keywords="사진 합치기 사진 이어붙이기 카톡 캡처 인스타 9분할"><div class="icon">🧩</div><div class="name">이미지 합치기</div><div class="desc">가로, 세로, 격자 합본 (카톡 캡처, 인스타 9분할)</div></a>
+        <a class="tool-card" href="./id-photo/" data-keywords="증명사진 만들기 여권 사진 이력서 민증 35x45 30x40"><div class="icon">🪪</div><div class="name">증명사진 만들기</div><div class="desc">여권, 이력서, 민증 표준 규격(300 DPI) 자동 크롭</div></a>
+        <a class="tool-card" href="./bg-remove/" data-keywords="배경 제거 누끼 따기 투명 PNG AI"><div class="icon">✂️</div><div class="name">배경 제거 (누끼)</div><div class="desc">사진 배경 자동 제거 후 투명 PNG 저장 (모델 ~43MB)</div></a>
+        <a class="tool-card" href="./watermark/" data-keywords="사진 워터마크 블로그 도용 방지 인스타 워터마크 로고"><div class="icon">🔖</div><div class="name">이미지 워터마크</div><div class="desc">텍스트나 로고 워터마크 삽입 (위치, 투명도, 반복)</div></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="cat-img-privacy">
+      <div class="header">
+        <div class="title">개인정보 보호</div>
+        <span class="count">2개</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./mosaic/" data-keywords="얼굴 모자이크 사진 블러 처리 번호판 가리기 개인정보"><div class="icon">🟦</div><div class="name">모자이크/블러</div><div class="desc">드래그로 영역을 잡아 얼굴이나 번호판 가리기</div></a>
+        <a class="tool-card" href="./exif-remove/" data-keywords="EXIF 제거 사진 GPS 삭제 위치정보 인스타 중고거래 메타데이터"><div class="icon">📍</div><div class="name">EXIF / GPS 제거</div><div class="desc">사진 속 위치정보, 촬영일, 기종 메타데이터 일괄 삭제</div></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="cat-img-qr-ocr">
+      <div class="header">
+        <div class="title">QR/글자 추출</div>
+        <span class="count">3개</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./qr-gen/" data-keywords="QR코드 만들기 무료 URL Wi-Fi PNG SVG"><div class="icon">▣</div><div class="name">QR 코드 생성</div><div class="desc">URL, 텍스트, Wi-Fi를 PNG나 SVG로 다운로드</div></a>
+        <a class="tool-card" href="./qr-scan/" data-keywords="QR 인식 디코딩 카메라 이미지 스캔"><div class="icon">🔍</div><div class="name">QR 코드 인식</div><div class="desc">카메라나 이미지에서 텍스트, URL, Wi-Fi 추출</div></a>
+        <a class="tool-card" href="./ocr/" data-keywords="이미지 글자 추출 OCR 한국어 텍스트 변환"><div class="icon">🔡</div><div class="name">이미지 글자 추출 (OCR)</div><div class="desc">한국어, 영어 글자 인식 (Tesseract.js WASM)</div></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="cat-img-gif-design">
+      <div class="header">
+        <div class="title">움짤/디자인</div>
+        <span class="count">4개</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./gif-compress/" data-keywords="GIF 압축 움짤 압축 애니메이션 GIF 용량 줄이기 카톡 GIF gifsicle"><div class="icon">🎞️</div><div class="name">GIF 압축</div><div class="desc">애니메이션을 유지한 채 움짤 용량 줄이기 (gifsicle)</div></a>
+        <a class="tool-card" href="./photo-to-gif/" data-new data-keywords="움짤 만들기 GIF 만들기 사진 GIF 사진으로 움짤 여러장 GIF 애니메이션 인스타 움짤"><div class="icon">🎬</div><div class="name">사진으로 움짤(GIF)</div><div class="desc">사진 여러 장으로 움직이는 GIF 만들기 (순서, 속도, 부메랑)</div></a>
+        <a class="tool-card" href="./color-picker/" data-keywords="컬러 픽커 색상 변환 Hex RGB HSL CMYK 이미지 색상 추출 팔레트 추출 WCAG 대비"><div class="icon">🎨</div><div class="name">컬러 픽커 / 팔레트</div><div class="desc">Hex, RGB, HSL, CMYK 변환과 이미지 색상 8개 추출</div></a>
+        <a class="tool-card" href="./favicon-gen/" data-new data-keywords="favicon 생성기 파비콘 만들기 apple touch icon pwa 아이콘 웹사이트 아이콘"><div class="icon">✨</div><div class="name">Favicon 생성기</div><div class="desc">텍스트, 이모지, 이미지로 파비콘과 HTML 코드 자동 생성</div></a>
       </div>
     </section>
 
     <section class="category-section" style="margin-top:24px">
       <div class="header" style="display:flex;align-items:baseline;gap:14px">
-        <div class="title" style="font-size:14px;color:var(--muted)">PDF 도구는 별도 카테고리로 이전되었습니다 </div>
-        <a href="/pdf/" style="color:var(--primary);text-decoration:none;font-size:14px;font-weight:500">/pdf/ 도구 10선 보기</a>
+        <div class="title" style="font-size:14px;color:var(--muted)">PDF 도구는 별도 메뉴로 분리되어 있습니다.</div>
+        <a href="/pdf/" style="color:var(--primary);text-decoration:none;font-size:14px;font-weight:500">PDF 도구 10개 보기</a>
       </div>
     </section>
 
     <section class="hub-intro">
-      <p class="hub-intro-eyebrow">— 브라우저 안에서만 처리</p>
-      <p class="hub-intro-lead">사진이 <span class="hl">외부 서버로 전송되지 않습니다</span> — 이력서·신분증·민감 사진 안심.</p>
+      <p class="hub-intro-eyebrow">브라우저 안에서만 처리</p>
+      <p class="hub-intro-lead">사진이 <span class="hl">외부 서버로 올라가지 않습니다</span>. 이력서나 신분증 사진도 안심하고 쓸 수 있어요.</p>
       <p class="hub-intro-body">
-        TinyPNG·remove.bg 같은 도구는 클라우드 업로드 방식이지만, 본 사이트는 모든 처리가 사용자 브라우저 메모리·WebAssembly에서만 일어납니다. 이미지 압축·리사이즈·HEIC→JPG 변환(아이폰 사진)·자르기(SNS 비율)·증명사진(여권·이력서·민증)·QR 생성/인식·OCR·배경 제거(AI)·WebP/AVIF 변환·이미지 합치기·워터마크·모자이크/블러까지 18가지 이미지 도구를 무료·가입 없이 사용 가능합니다. 첫 사용 시 OCR(~13MB)·배경 제거(~43MB) AI 모델만 자동 다운로드되고 이후 캐시됩니다. PDF 합치기·자르기·편집·이미지↔PDF 변환은 별도 <a href="/pdf/">PDF 도구</a> 카테고리로 분리되었습니다.
+        TinyPNG나 remove.bg처럼 파일을 서버에 올리는 방식이 아니라, 브라우저 메모리와 WebAssembly 안에서 직접 처리합니다. 압축, 리사이즈, 아이폰 HEIC 변환, 자르기, 증명사진, QR, OCR, 배경 제거, WebP/AVIF 변환, 합치기, 워터마크, 모자이크까지 18가지 도구를 회원가입 없이 바로 쓸 수 있습니다. 처음 실행할 때만 OCR(~13MB)이나 배경 제거(~43MB) 모델을 내려받고, 이후엔 브라우저에 캐시됩니다. PDF 관련 작업은 별도 <a href="/pdf/">PDF 도구</a> 메뉴에서 이용할 수 있어요.
       </p>
       <div class="hub-intro-meta">
         <span>최종 갱신: 2026-05-06</span>
-        <span>도구 18선</span>
-        <span>파일 외부 전송 X</span>
+        <span>도구 18개</span>
+        <span>서버 전송 없음</span>
       </div>
     </section>
 
@@ -179,87 +223,87 @@
         .hub-guide .guide-row .a a{color:var(--primary);text-decoration:none;font-weight:500}
         .hub-guide .guide-row .a a:hover{text-decoration:underline}
       </style>
-      <h2>어떤 작업엔 어떤 도구? — 상황별 추천</h2>
-      <p class="guide-sub">“뭘 써야 할지” 헷갈릴 때, 자주 있는 상황에서 도구를 골라 보세요.</p>
+      <h2>상황별로 골라 쓰기</h2>
+      <p class="guide-sub">어떤 도구를 써야 할지 헷갈릴 때 참고해 보세요.</p>
       <div class="guide-grid">
-        <div class="guide-row"><div class="q">사진 용량이 커서 카톡·이메일 첨부가 안 돼요</div><div class="a">먼저 <a href="./compress/">이미지 압축</a>으로 화질을 살짝 낮춰 용량을 줄이고, 그래도 크면 <a href="./resize/">리사이즈</a>로 픽셀 크기 자체를 줄이거나 <a href="./format-convert/">WebP 변환</a>으로 같은 화질에 더 작은 파일을 만드세요.</div></div>
-        <div class="guide-row"><div class="q">아이폰 사진(HEIC)이 PC·윈도우에서 안 열려요</div><div class="a"><a href="./heic-to-jpg/">HEIC → JPG</a>로 변환하면 윈도우·구형 갤러리에서도 열립니다. 여러 장·다중 페이지 HEIC도 한 번에 처리돼요.</div></div>
-        <div class="guide-row"><div class="q">블로그·쇼핑몰 이미지가 무거워 로딩이 느려요</div><div class="a"><a href="./format-convert/">WebP·AVIF 변환</a>으로 JPG보다 25~35% 작게 만들고, 필요하면 <a href="./compress/">압축</a>을 한 번 더 거치세요. 웹 페이지 속도에 직접 도움이 됩니다.</div></div>
-        <div class="guide-row"><div class="q">여권·이력서·민증 증명사진이 필요해요</div><div class="a"><a href="./id-photo/">증명사진 만들기</a>가 규격(여권 35×45·이력서 등)을 자동으로 맞추고 인쇄용 300DPI로 내보냅니다.</div></div>
-        <div class="guide-row"><div class="q">중고거래·SNS에 올리기 전 위치정보가 걱정돼요</div><div class="a">사진에 박힌 GPS·촬영일·기종은 <a href="./exif-remove/">EXIF·GPS 제거</a>로 지우고, 얼굴·번호판은 <a href="./mosaic/">모자이크/블러</a>로 가리면 신원 노출을 막을 수 있어요.</div></div>
-        <div class="guide-row"><div class="q">제품·인물 사진의 배경을 지우고 싶어요(누끼)</div><div class="a"><a href="./bg-remove/">배경 제거</a>가 AI로 배경을 자동 분리해 투명 PNG로 만들어줍니다. 상세페이지·프로필 사진에 유용해요.</div></div>
-        <div class="guide-row"><div class="q">여러 캡처를 하나로 붙이거나 인스타 9분할을 만들고 싶어요</div><div class="a"><a href="./merge/">이미지 합치기</a>로 가로·세로·격자 합본을 만드세요. 카톡 대화 캡처 합치기, 후기 이미지 이어붙이기에 자주 쓰입니다.</div></div>
-        <div class="guide-row"><div class="q">사진·스크린샷 속 글자를 텍스트로 옮기고 싶어요</div><div class="a"><a href="./ocr/">OCR(글자 추출)</a>이 한국어·영어(한자·일본어 옵션)를 인식합니다. 인쇄체는 정확도가 높고, 300dpi 이상 선명한 이미지일수록 잘 됩니다.</div></div>
-        <div class="guide-row"><div class="q">인스타·유튜브 규격에 맞게 잘라야 해요</div><div class="a"><a href="./crop/">자르기(크롭)</a>의 1:1·4:3·16:9·9:16 프리셋으로 비율을 맞추고 회전·반전도 함께 처리하세요.</div></div>
-        <div class="guide-row"><div class="q">사진 도용을 막고 싶어요</div><div class="a"><a href="./watermark/">워터마크</a>로 텍스트·로고를 위치·투명도·반복 설정해 넣을 수 있어요. 블로그·판매 이미지 보호에 씁니다.</div></div>
-        <div class="guide-row"><div class="q">움짤(GIF)을 만들거나, 움짤 용량을 줄이고 싶어요</div><div class="a">사진 여러 장으로 만들 땐 <a href="./photo-to-gif/">사진으로 움짤</a>, 이미 있는 GIF 용량을 줄일 땐 <a href="./gif-compress/">GIF 압축</a>(애니메이션 유지)을 쓰세요.</div></div>
-        <div class="guide-row"><div class="q">웹사이트 아이콘이나 디자인 색상 값이 필요해요</div><div class="a">사이트 아이콘은 <a href="./favicon-gen/">Favicon 생성기</a>로 다중 해상도를 한 번에, 색상은 <a href="./color-picker/">컬러 픽커·팔레트</a>로 Hex·RGB·HSL 변환과 이미지 색상 추출을 하세요.</div></div>
-        <div class="guide-row"><div class="q">QR 코드를 만들거나 읽고 싶어요</div><div class="a">만들 땐 <a href="./qr-gen/">QR 코드 생성</a>(URL·Wi-Fi → PNG·SVG), 읽을 땐 <a href="./qr-scan/">QR 코드 인식</a>(카메라·이미지)을 쓰면 됩니다.</div></div>
+        <div class="guide-row"><div class="q">사진 용량이 커서 카톡이나 이메일 첨부가 안 돼요</div><div class="a">먼저 <a href="./compress/">이미지 압축</a>으로 화질을 살짝 낮춰 용량을 줄이고, 그래도 크면 <a href="./resize/">리사이즈</a>로 해상도를 줄이거나 <a href="./format-convert/">WebP 변환</a>을 쓰면 됩니다.</div></div>
+        <div class="guide-row"><div class="q">아이폰 사진(HEIC)이 윈도우에서 안 열려요</div><div class="a"><a href="./heic-to-jpg/">HEIC → JPG</a>로 바꾸면 윈도우나 구형 뷰어에서도 바로 열립니다. 여러 장도 한꺼번에 변환할 수 있어요.</div></div>
+        <div class="guide-row"><div class="q">블로그나 쇼핑몰 이미지가 무거워서 느려요</div><div class="a"><a href="./format-convert/">WebP / AVIF 변환</a>으로 JPG보다 25~35% 가볍게 만들고, 필요하면 <a href="./compress/">압축</a>을 한 번 더 거치세요.</div></div>
+        <div class="guide-row"><div class="q">여권이나 이력서 증명사진이 필요해요</div><div class="a"><a href="./id-photo/">증명사진 만들기</a>에서 여권(35×45), 이력서, 민증 규격에 맞춰 자르고 인쇄용 300 DPI로 저장할 수 있습니다.</div></div>
+        <div class="guide-row"><div class="q">중고거래나 SNS에 올리기 전 위치정보가 신경 쓰여요</div><div class="a">사진 속 GPS나 기종 정보는 <a href="./exif-remove/">EXIF / GPS 제거</a>로 지우고, 얼굴이나 번호판은 <a href="./mosaic/">모자이크/블러</a>로 가리세요.</div></div>
+        <div class="guide-row"><div class="q">제품이나 인물 사진 배경을 지우고 싶어요</div><div class="a"><a href="./bg-remove/">배경 제거</a>가 AI로 배경만 떼어내 투명 PNG로 만들어 줍니다. 상세페이지나 프로필 사진에 편합니다.</div></div>
+        <div class="guide-row"><div class="q">캡처 여러 장을 이어 붙이거나 인스타 9분할을 만들고 싶어요</div><div class="a"><a href="./merge/">이미지 합치기</a>로 가로, 세로, 격자 합본을 만들 수 있어요. 카톡 대화 캡처나 후기 사진 정리에 자주 씁니다.</div></div>
+        <div class="guide-row"><div class="q">사진이나 캡처 속 글자를 텍스트로 뽑고 싶어요</div><div class="a"><a href="./ocr/">OCR(글자 추출)</a>이 한국어와 영어(한자, 일본어 옵션)를 인식합니다. 인쇄체고 해상도가 선명할수록 정확합니다.</div></div>
+        <div class="guide-row"><div class="q">인스타나 유튜브 비율에 맞춰 잘라야 해요</div><div class="a"><a href="./crop/">자르기(크롭)</a>에서 1:1, 4:3, 16:9, 9:16 프리셋으로 자르고 회전이나 반전도 같이 처리하세요.</div></div>
+        <div class="guide-row"><div class="q">사진 도용을 막고 싶어요</div><div class="a"><a href="./watermark/">워터마크</a>로 텍스트나 로고를 원하는 위치와 투명도로 넣을 수 있습니다.</div></div>
+        <div class="guide-row"><div class="q">움짤(GIF)을 만들거나 용량을 줄이고 싶어요</div><div class="a">사진 여러 장으로 만들 땐 <a href="./photo-to-gif/">사진으로 움짤</a>, 기존 GIF 용량을 줄일 땐 <a href="./gif-compress/">GIF 압축</a>을 쓰세요.</div></div>
+        <div class="guide-row"><div class="q">웹사이트 아이콘이나 색상 코드가 필요해요</div><div class="a">파비콘은 <a href="./favicon-gen/">Favicon 생성기</a>로 여러 크기를 한 번에 만들고, 색상은 <a href="./color-picker/">컬러 픽커 / 팔레트</a>에서 확인하세요.</div></div>
+        <div class="guide-row"><div class="q">QR 코드를 만들거나 읽고 싶어요</div><div class="a">만들 땐 <a href="./qr-gen/">QR 코드 생성</a>(PNG, SVG), 읽을 땐 <a href="./qr-scan/">QR 코드 인식</a>(카메라, 이미지)을 쓰면 됩니다.</div></div>
       </div>
     </section>
 
     <section class="disclosure-group">
-      <h2>처리 방식·기술</h2>
+      <h2>처리 방식과 기술</h2>
       <details>
-        <summary>누가 어떻게 쓰나</summary>
+        <summary>자주 쓰는 활용 사례</summary>
         <div class="body">
           <div class="case-grid">
-        <div class="case"><b>구직자·이력서</b>증명사진(여권·이력서·민증 표준 사이즈 300DPI) 즉시 제작, 이력서 PDF에 들어갈 사진 압축, EXIF GPS 제거로 회사에 위치정보 노출 방지.</div>
-        <div class="case"><b>중고거래</b>거래글 사진의 EXIF GPS·촬영일·기종 일괄 제거. 얼굴·번호판 모자이크/블러로 신원 노출 차단. WebP 변환으로 업로드 속도 향상.</div>
-        <div class="case"><b>인스타·블로그</b>1:1·4:3·16:9·9:16 SNS 비율 프리셋 자르기, 카톡 캡처 9분할 합치기, 배경 제거(누끼)로 깔끔한 제품 사진, 워터마크로 도용 방지.</div>
-        <div class="case"><b>이미지 글자 추출</b>스크린샷·사진·문서의 한국어·영어 텍스트 OCR 추출. 한자·중국어·일본어 옵션 지원. 영수증·메모·강의 노트 디지털화.</div>
-        <div class="case"><b>아이폰 사용자</b>HEIC 사진을 윈도우·구형 갤러리에서 열 수 있게 JPG·PNG로 변환. 다중 페이지 HEIC도 자동 분리, 20장 이상 batch 처리 confirm.</div>
-        <div class="case"><b>디자이너·마케터</b>WebP/AVIF로 웹 페이지 이미지 용량 50%+ 감소. QR 코드 PNG·SVG 즉시 생성. 18 도구 한 곳에서.</div>
+        <div class="case"><b>구직자, 이력서</b>여권, 이력서, 민증 표준 규격(300 DPI) 증명사진 제작, 이력서 사진 용량 줄이기, EXIF 위치정보 제거.</div>
+        <div class="case"><b>중고거래</b>거래 사진의 GPS, 촬영일, 기종 정보 일괄 삭제. 얼굴과 번호판 모자이크, WebP 변환으로 빠른 업로드.</div>
+        <div class="case"><b>인스타, 블로그</b>SNS 비율 프리셋 자르기, 카톡 캡처 이어붙이기와 9분할, 제품 사진 누끼 따기, 도용 방지 워터마크.</div>
+        <div class="case"><b>문서 글자 추출</b>스크린샷과 사진 속 한국어, 영어 글자를 텍스트로 변환. 영수증이나 강의 노트 정리에 유용.</div>
+        <div class="case"><b>아이폰 사용자</b>윈도우나 구형 갤러리에서 안 열리는 HEIC 사진을 JPG나 PNG로 일괄 변환.</div>
+        <div class="case"><b>디자이너, 마케터</b>WebP/AVIF 변환으로 웹 이미지 용량 절감, QR 코드 PNG/SVG 생성, 이미지 팔레트와 파비콘 제작.</div>
       </div>
         </div>
       </details>
 
       <details>
-        <summary>모든 18 도구의 처리 라이브러리</summary>
+        <summary>사용된 처리 라이브러리</summary>
         <div class="body">
           <ul>
-            <li><b>압축·리사이즈·자르기·합치기·증명사진·모자이크·워터마크</b> — Canvas API (브라우저 내장)</li>
-            <li><b>HEIC → JPG</b> — heic2any (Mozilla libheif WASM)</li>
-            <li><b>QR 생성</b> — qrcode-generator</li>
-            <li><b>QR 인식</b> — jsQR (카메라 스캔 + 이미지 디코드)</li>
-            <li><b>OCR (한국어·영어·한자·중국어·일본어)</b> — Tesseract.js v5 WASM</li>
-            <li><b>배경 제거 (AI)</b> — img.ly Background Removal (ONNX Runtime Web)</li>
-            <li><b>WebP/AVIF 변환</b> — Canvas toBlob (브라우저 native encoder)</li>
-            <li><b>EXIF 제거</b> — piexifjs 분석 + Canvas re-encode (메타데이터 자동 제거)</li>
+            <li><b>압축, 리사이즈, 자르기, 합치기, 증명사진, 모자이크, 워터마크</b>: Canvas API (브라우저 내장)</li>
+            <li><b>HEIC → JPG</b>: heic2any (Mozilla libheif WASM)</li>
+            <li><b>QR 생성</b>: qrcode-generator</li>
+            <li><b>QR 인식</b>: jsQR (카메라 스캔 + 이미지 디코드)</li>
+            <li><b>OCR (한국어, 영어, 한자, 중국어, 일본어)</b>: Tesseract.js v5 WASM</li>
+            <li><b>배경 제거 (AI)</b>: img.ly Background Removal (ONNX Runtime Web)</li>
+            <li><b>WebP/AVIF 변환</b>: Canvas toBlob (브라우저 기본 인코더)</li>
+            <li><b>EXIF 제거</b>: piexifjs 분석 + Canvas 재인코딩</li>
           </ul>
         </div>
       </details>
 
       <details>
-        <summary>모바일·iPad·iPhone에서 가능한가요?</summary>
+        <summary>모바일(아이폰, 아이패드, 안드로이드)에서도 되나요?</summary>
         <div class="body">
-          <p>iOS Safari 15+, iPadOS 15+, Android Chrome 90+에서 모두 정상 작동. 카메라 권한이 필요한 도구(QR 인식·OCR 일부)는 Safari가 권한을 요청하고, 거부 시에는 갤러리에서 이미지를 업로드해 처리합니다. iCloud·Google Photos 같은 클라우드 사진을 바로 불러올 때 권한이 만료되면 재선택 안내가 표시됩니다.</p>
-          <p class="small">iOS Safari는 메모리 한계가 데스크톱보다 낮아 (~500MB) 50MB+ 이미지는 다중 처리 시 메모리 부족이 발생할 수 있습니다. 배경 제거 AI(~43MB)·OCR(~13MB)는 첫 사용 시만 다운로드 후 IndexedDB 캐시.</p>
+          <p>iOS Safari 15+, iPadOS 15+, Android Chrome 90+에서 모두 동작합니다. 카메라가 필요한 도구(QR 인식 등)는 권한을 요청하며, 거부해도 갤러리에서 사진을 골라 쓸 수 있습니다.</p>
+          <p class="small">iOS Safari는 메모리 한계가 데스크톱보다 낮아(~500MB) 50MB가 넘는 큰 이미지를 여러 장 처리하면 멈출 수 있습니다. 배경 제거 AI(~43MB)와 OCR(~13MB)은 첫 실행 때만 내려받고 이후엔 캐시됩니다.</p>
         </div>
       </details>
 
       <details>
-        <summary>JPG·PNG·WebP·AVIF·HEIC 어떤 게 좋은가요?</summary>
+        <summary>JPG, PNG, WebP, AVIF, HEIC 중 어떤 포맷이 좋나요?</summary>
         <div class="body">
-          <p><b>JPG</b> — 사진에 좋고, SNS·이메일 첨부 호환성 최고. 투명 배경 X.</p>
-          <p><b>PNG</b> — 로고·아이콘·투명 배경 필요할 때. 사진은 용량 큼.</p>
-          <p><b>WebP</b> — JPG보다 25~35% 작고 투명 배경 가능. 2020년 이후 모든 브라우저 지원.</p>
-          <p><b>AVIF</b> — WebP보다 30% 더 작음. Safari 16+, Chrome 85+ 지원이지만 카톡·일부 구형 뷰어 호환성 떨어짐.</p>
-          <p><b>HEIC</b> — iPhone 기본 포맷, 가장 작지만 윈도우·구형 갤러리 안 열림. 공유 전 JPG/PNG로 변환 권장.</p>
+          <p><b>JPG</b>: 일반 사진에 무난하고 어디서나 잘 열립니다. 투명 배경은 지원하지 않습니다.</p>
+          <p><b>PNG</b>: 로고, 아이콘처럼 투명 배경이나 선명한 경계가 필요할 때 씁니다. 사진은 용량이 큽니다.</p>
+          <p><b>WebP</b>: JPG보다 25~35% 작고 투명 배경도 됩니다. 최신 브라우저 대부분 지원합니다.</p>
+          <p><b>AVIF</b>: WebP보다 30% 더 작지만 카톡이나 일부 구형 뷰어에선 안 열릴 수 있습니다.</p>
+          <p><b>HEIC</b>: 아이폰 기본 포맷으로 용량이 작지만 윈도우나 구형 갤러리에서 안 열려 공유 전 JPG/PNG 변환이 편합니다.</p>
         </div>
       </details>
     </section>
 
     <section class="sources">
-      <h2>출처·기술 스택</h2>
+      <h2>출처와 기술 스택</h2>
       <div class="updated">최종 검증: 2026-05-15</div>
       <ul>
-        <li><b>Tesseract.js</b> — Apache 2.0 / <a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noopener">tesseract.projectnaptha.com</a></li>
-        <li><b>heic2any</b> — Mozilla libheif 기반 / <a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">github.com/alexcorvi/heic2any</a></li>
-        <li><b>jsQR</b> — Apache 2.0 / <a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/cozmo/jsQR</a></li>
-        <li><b>img.ly Background Removal</b> — AGPL/Commercial / <a href="https://img.ly/showcases/cesdk/web/background-removal/web" target="_blank" rel="noopener">img.ly</a></li>
-        <li><b>piexifjs (EXIF 처리)</b> — MIT / <a href="https://github.com/hMatoba/piexifjs" target="_blank" rel="noopener">github.com/hMatoba/piexifjs</a></li>
-        <li><b>WebP/AVIF spec</b> — <a href="https://www.w3.org/TR/png/" target="_blank" rel="noopener">W3C</a> · <a href="https://aomediacodec.github.io/av1-avif/" target="_blank" rel="noopener">AOMedia AV1</a></li>
+        <li><b>Tesseract.js</b> (Apache 2.0) / <a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noopener">tesseract.projectnaptha.com</a></li>
+        <li><b>heic2any</b> (Mozilla libheif 기반) / <a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">github.com/alexcorvi/heic2any</a></li>
+        <li><b>jsQR</b> (Apache 2.0) / <a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/cozmo/jsQR</a></li>
+        <li><b>img.ly Background Removal</b> (AGPL/Commercial) / <a href="https://img.ly/showcases/cesdk/web/background-removal/web" target="_blank" rel="noopener">img.ly</a></li>
+        <li><b>piexifjs (EXIF 처리)</b> (MIT) / <a href="https://github.com/hMatoba/piexifjs" target="_blank" rel="noopener">github.com/hMatoba/piexifjs</a></li>
+        <li><b>WebP/AVIF 스펙</b> / <a href="https://www.w3.org/TR/png/" target="_blank" rel="noopener">W3C</a>, <a href="https://aomediacodec.github.io/av1-avif/" target="_blank" rel="noopener">AOMedia AV1</a></li>
       </ul>
     </section>
 
@@ -267,19 +311,19 @@
       <h2>자주 묻는 질문</h2>
       <details>
         <summary>업로드한 파일이 정말 외부로 안 가나요?</summary>
-        <div class="answer">네. 모든 처리는 사용자 브라우저의 JavaScript·WebAssembly로만 일어납니다. 이미지 압축은 canvas API, PDF는 pdf-lib(JS), OCR은 Tesseract.js(WASM), 배경 제거는 ONNX Runtime Web(WASM)에서 클라이언트 사이드로 동작. 사이트 운영자도 사용자 파일 내용을 볼 수 없습니다. 첫 사용 시 OCR 학습 데이터·배경 제거 AI 모델만 jsdelivr·staticimgly.com에서 자동 다운로드됩니다.</div>
+        <div class="answer">네. 모든 처리는 브라우저 안의 JavaScript와 WebAssembly로만 돌아갑니다. 이미지 압축은 Canvas API, OCR은 Tesseract.js, 배경 제거는 ONNX Runtime Web으로 동작해 운영자도 파일 내용을 볼 수 없습니다. 첫 실행 시 OCR 언어 파일과 배경 제거 모델만 CDN에서 내려받습니다.</div>
       </details>
       <details>
         <summary>한국어 OCR 정확도는 어느 정도인가요?</summary>
-        <div class="answer">Tesseract.js의 한국어 학습 데이터 기준 인쇄체 명조·고딕은 90~95% 정확. 손글씨·필기체·복잡한 표·세로쓰기는 50~70%로 떨어집니다. 정확도는 이미지 해상도(300dpi+ 권장)·배경 대비·폰트 종류에 크게 좌우됩니다.</div>
+        <div class="answer">Tesseract.js 한국어 데이터 기준으로 인쇄체 명조나 고딕은 90~95% 정도 나옵니다. 손글씨, 복잡한 표, 세로쓰기는 50~70% 수준으로 떨어지며, 300 DPI 이상 선명한 이미지일수록 결과가 좋습니다.</div>
       </details>
       <details>
-        <summary>큰 파일도 처리 가능한가요?</summary>
-        <div class="answer">데스크톱 Chrome 기준 100MB+ 이미지·PDF도 처리 가능. iOS Safari·모바일 브라우저는 메모리 한계로 ~500MB 이상에서 불안정할 수 있습니다. PDF 합치기처럼 여러 파일 동시 처리 시 합산 메모리 기준입니다.</div>
+        <summary>큰 파일도 처리할 수 있나요?</summary>
+        <div class="answer">데스크톱 Chrome에서는 100MB가 넘는 이미지도 처리할 수 있습니다. 모바일 브라우저는 메모리 한계가 낮아(~500MB) 큰 파일 여러 장을 한꺼번에 돌리면 느려지거나 멈출 수 있습니다.</div>
       </details>
       <details>
-        <summary>AI 모델 다운로드는 매번 일어나나요?</summary>
-        <div class="answer">아니요. 첫 사용 시만 다운로드되고 IndexedDB·브라우저 캐시에 저장돼 다음 방문은 즉시 시작됩니다. OCR 한국어 ~13MB, 배경 제거 small 모델 ~43MB. Wi-Fi 환경 권장.</div>
+        <summary>AI 모델 다운로드는 매번 하나요?</summary>
+        <div class="answer">아니요. 처음 쓸 때 한 번만 내려받아 브라우저 캐시에 저장하고, 다음부터는 바로 실행됩니다. OCR 한국어 약 13MB, 배경 제거 모델 약 43MB라 처음엔 Wi-Fi 환경을 권장합니다.</div>
       </details>
     </section>
 

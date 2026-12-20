@@ -284,232 +284,405 @@
       margin: 22px auto 0; max-width: 520px; line-height: 1.65;
     }
 
-    /* ── 카테고리 섹션 (도구 미리보기) ── */
-    .hero-stats { display:inline-flex; gap:10px; margin-top:26px; flex-wrap:wrap; justify-content:center; }
-    .hero-stats span { font-size:12.5px; font-weight:600; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 13px; background:var(--card); }
-    .hero-stats b { color:var(--primary); }
-    .tools-sec-head { display:flex; align-items:baseline; justify-content:space-between; margin:60px 0 18px; }
-    .tools-sec-head .sec-eye { font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--primary); }
-    .tools-sec-head .sec-h2 { font-size:24px; font-weight:800; letter-spacing:-.03em; margin-top:3px; }
-    .tools-sec-head .sec-cnt { color:var(--muted); font-size:13px; }
-    .hub-cardtop { display:flex; align-items:center; gap:13px; margin-bottom:16px; }
-    .hub-namewrap { display:flex; align-items:center; gap:8px; }
-    .hub-cnt { font-size:12px; font-weight:700; color:var(--primary); background:color-mix(in srgb, var(--primary) 11%, transparent); padding:2px 8px; border-radius:999px; }
-    .hub-tools { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
-    .hub-tools span { font-size:12.5px; color:var(--text); background:color-mix(in srgb, var(--muted) 7%, transparent); border:1px solid var(--border); border-radius:8px; padding:5px 10px; }
-    .hub-tools .more { color:var(--muted); background:transparent; border:none; padding:6px 4px; font-weight:500; font-size:12.5px; align-self:center; opacity:.8; }
-    .hub-go { font-size:13px; font-weight:700; color:var(--primary); display:inline-flex; align-items:center; gap:5px; transition:gap .2s ease; }
-    .hub-card:hover .hub-go { gap:9px; }
-
-    /* ── fancy: 아이콘 칩 입체감 + hover 디테일 ── */
-    .hub-card .hub-icon {
-      background: linear-gradient(145deg, color-mix(in srgb, var(--muted) 13%, var(--card)), color-mix(in srgb, var(--muted) 4%, var(--card))) !important;
-      box-shadow: 0 2px 7px rgba(20,30,50,.09), inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent);
-      transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s;
+    /* ── 히어로 하단 미니멀 검색 트리거 ── */
+    .home-search-wrap {
+      max-width: 500px;
+      margin: 26px auto 0;
     }
-    :root[data-theme="dark"] .hub-card .hub-icon {
-      box-shadow: 0 2px 7px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
-    }
-    .hub-card:hover .hub-icon {
-      transform: translateY(-3px) scale(1.07);
-      box-shadow: 0 9px 20px color-mix(in srgb, var(--primary) 24%, transparent);
-    }
-    .hub-card:hover {
-      box-shadow: 0 16px 38px color-mix(in srgb, var(--primary) 13%, rgba(20,30,50,.10)) !important;
-    }
-    .hub-cnt {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, transparent), color-mix(in srgb, var(--primary) 8%, transparent)) !important;
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 15%, transparent);
-    }
-    .hub-tools span { transition: border-color .2s ease, color .2s ease; }
-    .hub-card:hover .hub-tools span:not(.more) { border-color: color-mix(in srgb, var(--primary) 22%, var(--border)); }
-
-
-    .hub-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px; margin: 56px 0 0;
-    }
-    .hub-card {
-      display: block; padding: 32px 28px;
-      border: 1px solid var(--border); border-radius: 18px;
-      background: var(--card); text-decoration: none; color: inherit;
-      position: relative; overflow: hidden;
-      transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;
-    }
-    .hub-card::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(135deg, transparent 55%, rgba(99,102,241,.08));
-      opacity: 0; transition: opacity .35s;
-    }
-    .hub-card::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--primary), transparent);
-      transform: scaleX(0); transform-origin: 50% 50%;
-      transition: transform .4s cubic-bezier(.2,.8,.2,1);
-    }
-    .hub-card:hover {
-      transform: translateY(-4px);
-      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-      box-shadow: var(--hub-shadow);
-    }
-    .hub-card:hover::before { opacity: 1; }
-    .hub-card:hover::after { transform: scaleX(1); }
-    .hub-card.coming { cursor: default; opacity: .58; }
-    .hub-card.coming:hover {
-      transform: none; border-color: var(--border); box-shadow: none;
-    }
-    .hub-card.coming:hover::before { opacity: 0; }
-    .hub-card.coming:hover::after { transform: scaleX(0); }
-
-    .hub-meta {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 22px;
-    }
-    .hub-status {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--mono); font-size: 10px; letter-spacing: .22em;
-      text-transform: uppercase; color: var(--muted);
-    }
-    .hub-status.live { color: #16a34a; }
-    @media (prefers-color-scheme: dark) {
-      .hub-status.live { color: #4ade80; }
-    }
-    .live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, .55);
-      animation: livePulse 2.2s cubic-bezier(.4,0,.6,1) infinite;
-    }
-    @keyframes livePulse {
-      0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); }
-      70%  { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-    }
-    .hub-arrow {
-      font-size: 18px; color: var(--muted);
-      transition: transform .3s cubic-bezier(.2,.8,.2,1), color .3s;
-    }
-    .hub-card:hover .hub-arrow { transform: translateX(5px); color: var(--primary); }
-
-    .hub-icon { font-size: 40px; margin-bottom: 16px; line-height: 1; }
-    .hub-name {
-      font-size: 22px; font-weight: 700; margin: 0 0 8px;
-      letter-spacing: -.012em;
-    }
-    .hub-desc {
-      font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0;
-    }
-
-    .preview-section { margin-top: 72px; }
-    .preview-section .header {
-      display: flex; align-items: baseline; justify-content: space-between;
-      margin-bottom: 20px; padding: 0 4px;
-    }
-    .preview-section .title {
-      font-family: var(--mono); font-size: 11px; font-weight: 600;
-      letter-spacing: .25em; text-transform: uppercase; color: var(--muted);
-    }
-    .preview-section .all-link {
-      font-size: 13px; color: var(--primary); text-decoration: none;
-      font-weight: 600; transition: gap .2s;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .preview-section .all-link:hover { gap: 10px; }
-
-    /* quick-list — 카테고리별 인라인 도구 */
-    .quick-list {
-      margin-top: 56px;
+    button.home-search-btn {
+      width: 100%;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .15s, box-shadow .15s, color .15s, background .15s;
+    }
+    button.home-search-btn:hover {
+      background: var(--card);
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      box-shadow: var(--shadow-lg);
+      color: var(--text);
+    }
+    button.home-search-btn svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+    .home-search-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .home-search-kbd {
+      font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted);
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px;
+      padding: 2px 6px; flex-shrink: 0;
+    }
+
+    /* ── 최근 사용 스트립 ── */
+    .home-recent {
+      margin: 28px 0 -20px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
-    .ql-title {
-      font-family: var(--mono);
-      font-size: 11px;
+    .home-recent[hidden] { display: none; }
+    .home-recent-label { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .home-recent-list { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+    .home-recent-list a {
+      font-size: 12.5px; font-weight: 500; color: var(--text); background: var(--surface-2);
+      border-radius: 7px; padding: 4px 10px; text-decoration: none; transition: color .14s, background .14s;
+    }
+    .home-recent-list a:hover { color: var(--primary); background: var(--primary-soft); }
+    button.home-recent-clear {
+      width: auto; padding: 4px 8px; font-size: 11.5px; font-weight: 500; color: var(--muted);
+      background: transparent; border: none; border-radius: 6px; cursor: pointer;
+    }
+    button.home-recent-clear:hover { color: var(--text); background: var(--surface-2); }
+
+    /* ── 카테고리 섹션 (여유로운 2열 + 5번째 가로 풀폭, 제목 줄바꿈 원천 차단) ── */
+    .hero-stats { display:inline-flex; gap:8px; margin-top:24px; flex-wrap:wrap; justify-content:center; }
+    .hero-stats span { font-size:12.5px; font-weight:600; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:5px 12px; background:var(--card); }
+    .hero-stats b { color:var(--primary); }
+
+    .tools-sec-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin: 52px 0 16px;
+    }
+    .tools-sec-head .sec-eye { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
+    .tools-sec-head .sec-h2 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin-top: 2px; }
+    .tools-sec-head .sec-cnt { color: var(--muted); font-size: 13px; }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0;
+    }
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      color: inherit;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+      box-shadow: var(--shadow-lg);
+    }
+    .hub-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      margin-bottom: 16px;
+    }
+    .hub-cardtop {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .hub-card .hub-icon {
+      margin-bottom: 0;
+      width: 38px;
+      height: 38px;
+      font-size: 19px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .hub-namewrap { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .hub-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      word-break: keep-all;
+    }
+    .hub-cnt {
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: .25em;
-      text-transform: uppercase;
       color: var(--muted);
-      padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hub-go {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color .15s;
+    }
+    .hub-card:hover .hub-go,
+    .hub-card-head:hover .hub-go { color: var(--primary); }
+
+    /* 깔끔한 무테두리 틴트 링크 칩 (박스 안 박스 조잡함 제거) */
+    .hub-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hub-tools a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px 11px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .14s, background .14s, border-color .14s;
+    }
+    .hub-tools a:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: color-mix(in srgb, var(--primary) 24%, transparent);
+    }
+    .hub-tools a.hub-more {
+      color: var(--muted);
+      background: transparent;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+    .hub-tools a.hub-more:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* 5번째 카드(동영상 도구) — 데스크톱에서 하단 1줄 풀폭으로 깔끔하게 정렬 */
+    .hub-card.is-full {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 24px;
+    }
+    .hub-card.is-full .hub-card-head {
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+    .hub-card.is-full .hub-card-head .hub-go { display: none; }
+    .hub-card.is-full .hub-tools { flex: 1; }
+    .hub-card.is-full .hub-go-end {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: auto;
+      transition: color .15s;
+    }
+    .hub-card.is-full:hover .hub-go-end { color: var(--primary); }
+
+    @media (max-width: 700px) {
+      .hub-grid { grid-template-columns: 1fr; gap: 12px; }
+      .hub-card { padding: 18px 20px; }
+      .hub-card.is-full { flex-direction: column; align-items: stretch; gap: 0; padding: 18px 20px; }
+      .hub-card.is-full .hub-card-head { margin-bottom: 14px; }
+      .hub-card.is-full .hub-card-head .hub-go { display: inline; }
+      .hub-card.is-full .hub-go-end { display: none; }
+      .home-search-kbd { display: none; }
+    }
+
+    /* ── 사이트 소개 (3단 아이콘 카드 — 글 나열 제거, 한눈에 스캔) ── */
+    .home-trust {
+      margin-top: 56px;
+    }
+    .home-trust-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-bottom: 16px;
+    }
+    .home-trust-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .home-trust-title .hl { color: var(--primary); }
+    .home-trust-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .home-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .home-pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow);
+    }
+    .home-pillar-ic {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       margin-bottom: 12px;
+    }
+    .home-pillar-ic svg { width: 22px; height: 22px; display: block; }
+    .home-pillar b {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+      letter-spacing: -0.015em;
+    }
+    .home-pillar span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    @media (max-width: 720px) {
+      .home-trust { margin-top: 40px; }
+      .home-pillars { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    /* ── 자주 묻는 질문 (탭 분리 + 깔끔한 단일 카드 컨테이너 — 11줄 텍스트 벽 해소) ── */
+    .home-faq-wrap {
+      margin-top: 48px;
+    }
+    .home-faq-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .home-faq-top h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text);
+    }
+    .home-faq-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    button.home-faq-tab {
+      width: auto;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background .15s, color .15s, box-shadow .15s;
+    }
+    button.home-faq-tab:hover {
+      background: transparent;
+      color: var(--text);
+    }
+    button.home-faq-tab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .home-faq-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 4px 22px;
+      margin-top: 0;
+    }
+    .home-faq-card details:first-of-type { border-top: none; }
+    .home-faq-card details:last-of-type { border-bottom: none; }
+    .home-faq-card details[data-faq-hidden] { display: none; }
+    @media (max-width: 600px) {
+      .home-faq-card { padding: 4px 16px; }
+    }
+
+    /* ── quick-list (플랫 헤어라인 디렉토리 — 중첩 박스 제거) ── */
+    .quick-list {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ql-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
     }
     .ql-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px 22px;
-      padding: 18px 22px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    .ql-label {
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 14px;
-      flex-shrink: 0;
-      letter-spacing: -.005em;
-      margin-right: 12px;
-      padding-right: 14px;
-      border-right: 1px solid var(--border);
-      min-width: 52px;  /* 한글 라벨(계산기·텍스트 등)과 영어 라벨(PDF) border-right 위치 정렬 */
+      gap: 8px 18px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
     }
     .ql-row a {
       color: var(--text);
       text-decoration: none;
       font-weight: 500;
-      font-size: 14px;
+      font-size: 13.5px;
       white-space: nowrap;
       transition: color .15s;
     }
     .ql-row a:hover { color: var(--primary); }
     .ql-row a.ql-more {
-      margin-left: auto;
-      font-size: 13px;
       color: var(--primary);
       font-weight: 600;
     }
-    @media (max-width:640px) {
-      .quick-list { margin-top: 40px; gap: 6px; }
-      .ql-row { padding: 14px 16px; gap: 6px 16px; }
-      .ql-label { font-size: 13px; margin-right: 0; padding-right: 0; border-right: 0; flex-basis: 100%; margin-bottom: 6px; }
-      .ql-row a { font-size: 13.5px; }
-      .ql-row a.ql-more { font-size: 12.5px; }
-    }
-
-    .hub-intro {
-      max-width: 720px;
-      margin: 56px auto 0;
-      padding: 30px 32px 28px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
-      border-radius: 14px;
-      text-align: left;
-    }
-    .hub-intro-eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .25em;
-      text-transform: uppercase;
+    .ql-note {
+      font-size: 13.5px;
+      line-height: 1.65;
       color: var(--muted);
-      margin: 0 0 14px;
+      margin: 0 0 10px;
     }
-    .hub-intro-lead {
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.5;
-      margin: 0 0 14px;
-      letter-spacing: -.012em;
-      color: var(--text);
-    }
-    .hub-intro-lead .hl { color: var(--primary); }
-    .hub-intro-body {
-      font-size: 14.5px;
-      line-height: 1.8;
-      color: var(--muted);
-      margin: 0;
-    }
+    .ql-note a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .ql-note a:hover { text-decoration: underline; }
 
     .fade-up { animation: fadeUp .8s cubic-bezier(.2,.8,.2,1) both; }
     .d1 { animation-delay: .08s; }
@@ -537,16 +710,13 @@
       .preview-section { margin-top: 56px; }
     }
 
-    /* What's New 우상단 floating bell + popover */
-    .whatsnew-fab { position:fixed; top:84px; right:20px; z-index:90; width:46px; height:46px; border-radius:50%; background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); box-shadow:0 2px 12px rgba(0,0,0,.08); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; transition:transform .15s, box-shadow .15s, top .2s; }
-    .whatsnew-fab.is-scrolled { top:20px; }
-    .whatsnew-popover.is-scrolled { top:76px; }
-    .whatsnew-fab:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(0,0,0,.12); }
-    .whatsnew-fab svg { width:20px; height:20px; color:var(--text, #1a1d23); }
-    .whatsnew-fab .wn-dot { position:absolute; top:8px; right:8px; width:9px; height:9px; background:#dc2626; border-radius:50%; border:2px solid var(--card, #fff); display:none; animation:wn-pulse 2s ease-in-out infinite; }
+    /* What's New 우하단 floating bell + popover (sticky 헤더와 충돌 방지) */
+    .whatsnew-fab { position:fixed; bottom:24px; right:24px; z-index:90; width:44px; height:44px; border-radius:50%; background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); box-shadow:var(--shadow-lg); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; transition:transform .15s, border-color .15s; }
+    .whatsnew-fab:hover { transform:translateY(-2px); border-color:var(--border-strong); background:var(--card, #fff); }
+    .whatsnew-fab svg { width:19px; height:19px; color:var(--text, #1a1d23); }
+    .whatsnew-fab .wn-dot { position:absolute; top:8px; right:8px; width:8px; height:8px; background:#dc2626; border-radius:50%; border:2px solid var(--card, #fff); display:none; }
     .whatsnew-fab.has-new .wn-dot { display:block; }
-    @keyframes wn-pulse { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.2); } }
-    .whatsnew-popover { position:fixed; top:140px; right:20px; z-index:91; width:380px; max-width:calc(100vw - 40px); max-height:calc(100vh - 200px); background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); border-radius:14px; box-shadow:0 12px 40px rgba(0,0,0,.15); overflow:hidden; display:flex; flex-direction:column; opacity:0; transform:translateY(-8px); transition:opacity .2s, transform .2s; pointer-events:none; }
+    .whatsnew-popover { position:fixed; bottom:78px; right:24px; z-index:91; width:360px; max-width:calc(100vw - 32px); max-height:min(62vh, 480px); background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); border-radius:14px; box-shadow:var(--shadow-lg); overflow:hidden; display:flex; flex-direction:column; opacity:0; transform:translateY(8px); transition:opacity .18s, transform .18s; pointer-events:none; }
     .whatsnew-popover.open { opacity:1; transform:translateY(0); pointer-events:auto; }
     .wn-pop-header { padding:14px 18px; border-bottom:1px solid var(--border, #e5e7eb); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; gap:12px; }
     .wn-pop-title { font-size:14px; font-weight:700; color:var(--text, #1a1d23); display:flex; align-items:center; gap:8px; flex:1 1 auto; min-width:0; white-space:nowrap; }
@@ -580,10 +750,18 @@
   <site-header></site-header>
   <main class="container">
     <section class="hub-hero fade-up">
-      <p class="hub-eyebrow">TAYSTUDIO · EST. 2026</p>
+      <p class="hub-eyebrow">TAYSTUDIO 2026</p>
       <h1 class="hub-title">쓸모 있는<br>것들<span class="punct">.</span></h1>
-      <p class="hub-tagline">자주 쓰는 무료 도구.<br>가입·설치 없이, 입력값은 브라우저 안에서만.</p>
+      <p class="hub-tagline">자주 쓰는 무료 도구 모음.<br>가입이나 설치 없이, 모든 작업은 브라우저 안에서만 돌아갑니다.</p>
       <div class="hero-stats"><span><b>100%</b> 무료</span><span>가입 없음</span><span>브라우저 처리</span></div>
+
+      <div class="home-search-wrap">
+        <button type="button" class="home-search-btn" data-open-search aria-label="77개 도구 검색 열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="home-search-text">도구 바로 검색 (연봉, 이미지 압축, PDF 합치기, GIF...)</span>
+          <span class="home-search-kbd">⌘K</span>
+        </button>
+      </div>
 
       <div class="hero-install" hidden role="region" aria-label="앱 설치">
         <button type="button" class="install-cta" data-install-cta hidden title="브라우저에서 바로 설치 — 홈 화면·작업표시줄에 앱처럼 추가됩니다">
@@ -601,7 +779,7 @@
         <div class="lwc-icon" aria-hidden="true">🌐</div>
         <div class="lwc-body">
           <div class="lwc-title">You're viewing the Korean version</div>
-          <div class="lwc-sub">All 44 tools are also available in English — privacy-first, no upload, no signup.</div>
+          <div class="lwc-sub">All 44 tools are also available in English. Privacy-first, no upload, no signup.</div>
         </div>
         <div class="lwc-actions">
           <a href="/en/" class="lwc-cta" data-card-cta>Switch to English →</a>
@@ -678,205 +856,337 @@
           if (popover.classList.contains('open') && !popover.contains(e.target) && !fab.contains(e.target)) closePop();
         });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
-        // 스크롤 다운 시 fab + popover 위로 붙음 (site-header 사라진 공간 활용)
-        function onScroll() {
-          const scrolled = window.scrollY > 100;
-          fab.classList.toggle('is-scrolled', scrolled);
-          popover.classList.toggle('is-scrolled', scrolled);
-        }
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
       })();
     </script>
 
-        <div class="tools-sec-head">
+    <section class="home-recent" id="homeRecent" hidden aria-label="최근 사용한 도구">
+      <span class="home-recent-label">최근 사용</span>
+      <div class="home-recent-list" id="homeRecentList"></div>
+      <button type="button" class="home-recent-clear" id="homeRecentClear">지우기</button>
+    </section>
+
+    <div class="tools-sec-head">
       <div><div class="sec-eye">Tools</div><div class="sec-h2">도구 카테고리</div></div>
-      <div class="sec-cnt">5개 카테고리 · 77개 도구</div>
+      <div class="sec-cnt">5개 카테고리, 총 77개</div>
     </div>
     <section class="hub-grid">
-      <a class="hub-card fade-up d1" href="./tools/">
-        <div class="hub-cardtop">
-          <div class="hub-icon">🧮</div>
-          <div class="hub-namewrap"><h2 class="hub-name">계산기</h2><span class="hub-cnt">39</span></div>
-        </div>
-        <div class="hub-tools"><span>연봉 실수령액</span><span>주휴수당</span><span>4대보험</span><span>양도소득세</span><span>BMI</span><span>만 나이</span><span class="more">+33</span></div>
-        <span class="hub-go">전체 보기 →</span>
-      </a>
-      <a class="hub-card fade-up d2" href="./image/">
-        <div class="hub-cardtop">
-          <div class="hub-icon">📸</div>
-          <div class="hub-namewrap"><h2 class="hub-name">이미지 도구</h2><span class="hub-cnt">18</span></div>
-        </div>
-        <div class="hub-tools"><span>이미지 압축</span><span>배경 제거</span><span>증명사진</span><span>OCR</span><span>QR 코드</span><span>HEIC→JPG</span><span class="more">+12</span></div>
-        <span class="hub-go">전체 보기 →</span>
-      </a>
-      <a class="hub-card fade-up d3" href="./pdf/">
-        <div class="hub-cardtop">
-          <div class="hub-icon">📑</div>
-          <div class="hub-namewrap"><h2 class="hub-name">PDF 도구</h2><span class="hub-cnt">10</span></div>
-        </div>
-        <div class="hub-tools"><span>PDF 합치기</span><span>자르기</span><span>편집</span><span>비밀번호</span><span>이미지→PDF</span><span class="more">+5</span></div>
-        <span class="hub-go">전체 보기 →</span>
-      </a>
-      <a class="hub-card fade-up d4" href="./text/">
-        <div class="hub-cardtop">
-          <div class="hub-icon">📝</div>
-          <div class="hub-namewrap"><h2 class="hub-name">텍스트 도구</h2><span class="hub-cnt">5</span></div>
-        </div>
-        <div class="hub-tools"><span>글자수 세기</span><span>한↔영 변환</span><span>SNS 글 정리</span><span>특수문자</span><span>아스키 배너</span></div>
-        <span class="hub-go">전체 보기 →</span>
-      </a>
-      <a class="hub-card fade-up d5" href="./video/">
-        <div class="hub-cardtop">
-          <div class="hub-icon">🎬</div>
-          <div class="hub-namewrap"><h2 class="hub-name">동영상 도구</h2><span class="hub-cnt">5</span></div>
-        </div>
-        <div class="hub-tools"><span>압축</span><span>자르기</span><span>회전</span><span>GIF 변환</span><span>MP3 추출</span></div>
-        <span class="hub-go">전체 보기 →</span>
-      </a>
-    </section>
-
-    <section class="hub-intro fade-up" style="animation-delay:.30s">
-      <p class="hub-intro-eyebrow">— 사이트 소개</p>
-      <p class="hub-intro-lead">입력값·이미지·PDF가 <span class="hl">외부 서버로 전송되지 않습니다</span>.</p>
-      <p class="hub-intro-body">회원가입·앱 설치 없이 바로 쓰는 도구 모음입니다. 모든 처리는 사용자 브라우저 안에서만 일어나기 때문에 이력서 사진·신분증·민감 PDF 같은 자료도 안심하고 다룰 수 있습니다. 세금 계산·연봉 시뮬레이션·이미지 압축·OCR·QR·PDF 합치기·배경 제거까지, 일상에서 자주 부딪히는 작업을 한 곳에서 끝낼 수 있도록 정리했습니다.</p>
-    </section>
-
-    <section class="disclosure-group" style="margin-top:48px;max-width:760px;margin-left:auto;margin-right:auto">
-      <h2 style="text-align:center;font-size:22px">더 알아보기</h2>
-
-      <details>
-        <summary>왜 TAYSTUDIO인가 — 6가지 강점</summary>
-        <div class="body">
-          <div class="case-grid">
-            <div class="case"><b>외부 전송 없음</b>이미지·PDF·동영상·계산기 입력값 모두 브라우저 안에서만 처리됩니다. 이력서 사진·신분증·민감 PDF·연봉 입력값도 서버로 가지 않습니다.</div>
-            <div class="case"><b>가입 없음 · 무료</b>회원가입·이메일·앱 설치 모두 필요 없습니다. URL 열면 바로 사용. 도구 입력값과 방문 통계는 구분해 처리합니다.</div>
-            <div class="case"><b>2026 최신 기준</b>4대보험·소득세·자동차세·실업급여·최저시급 등 모든 계산기가 2026년 1월 기준 공식 요율로 갱신되어 있습니다.</div>
-            <div class="case"><b>공식 출처 명시</b>국세청·보건복지부·국민건강보험공단·근로복지부·법령정보센터 등 15개 공식 출처를 각 도구 페이지에 표기합니다.</div>
-            <div class="case"><b>광고·affiliate 분리</b>광고와 affiliate 추천은 명시 표기합니다. 계산 결과나 추천에 광고주가 개입하지 않습니다.</div>
-            <div class="case"><b>WASM 기반 고급 처리</b>OCR(Tesseract)·AI 배경 제거(ONNX)·동영상 압축(ffmpeg) 등 무거운 처리도 브라우저 안에서. 데스크톱 앱급 성능.</div>
+      <div class="hub-card fade-up d1">
+        <a class="hub-card-head" href="./tools/">
+          <div class="hub-cardtop">
+            <div class="hub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="3" fill="#334155"/><rect x="6.5" y="4.5" width="11" height="4.2" rx="1.2" fill="#93c5fd"/><rect x="6.5" y="10.8" width="2.8" height="2.4" rx=".8" fill="#e2e8f0"/><rect x="10.6" y="10.8" width="2.8" height="2.4" rx=".8" fill="#e2e8f0"/><rect x="14.7" y="10.8" width="2.8" height="2.4" rx=".8" fill="#94a3b8"/><rect x="6.5" y="14.5" width="2.8" height="2.4" rx=".8" fill="#e2e8f0"/><rect x="10.6" y="14.5" width="2.8" height="2.4" rx=".8" fill="#e2e8f0"/><rect x="6.5" y="18" width="6.9" height="2.2" rx=".8" fill="#cbd5e1"/><rect x="14.7" y="14.5" width="2.8" height="5.7" rx=".9" fill="#3b82f6"/></svg></div>
+            <div class="hub-namewrap"><h2 class="hub-name">계산기</h2><span class="hub-cnt">39개</span></div>
           </div>
+          <span class="hub-go">전체 보기 →</span>
+        </a>
+        <div class="hub-tools">
+          <a href="/tools/salary/">연봉 실수령액</a>
+          <a href="/tools/weekly-pay/">주휴수당</a>
+          <a href="/tools/insurance/">4대보험</a>
+          <a href="/tools/capgain/">양도소득세</a>
+          <a href="/tools/loan/">대출 이자</a>
+          <a href="/tools/growth/">성장 백분위</a>
+          <a href="/tools/bmi/">BMI</a>
+          <a href="/tools/age/">만 나이</a>
+          <a class="hub-more" href="./tools/">+31</a>
         </div>
-      </details>
-
-      <details>
-        <summary>누가 어떻게 쓰나 — 6가지 시나리오</summary>
-        <div class="body">
-          <div class="case-grid">
-            <div class="case"><b>직장인 — 매년 1·5월</b>연말정산 환급 예측, 종합소득세 신고, 연봉 협상 전 실수령액 비교, 퇴직금·연차수당 정산.</div>
-            <div class="case"><b>자영업·프리랜서</b>종합소득세 8단계 누진세율 계산, 부가세 신고, 부동산 양도세 시뮬레이션, 사업소득세 추정.</div>
-            <div class="case"><b>구직자 · 이직 준비</b>실업급여 일액·기간, 새 회사 연봉 협상 백 데이터, 증명사진 6×4cm 즉시 제작, 이력서 PDF 합치기·압축.</div>
-            <div class="case"><b>임신·육아</b>출산예정일·분유 농도·이유식 시기·아기 옷 사이즈·성장 백분위. 부모 둘 다 쓰는 육아휴직 6+6 모드 계산.</div>
-            <div class="case"><b>콘텐츠 크리에이터</b>인스타 2,200자·트위터 280자 한도 체크, 사진 EXIF GPS 제거, 동영상 GIF 변환, 워터마크 적용, 배경 누끼.</div>
-            <div class="case"><b>학생·일반</b>BMI·기초대사량·체지방률·만 나이·D-day·QR 만들기·이미지 글자 추출(OCR)·HEIC→JPG 변환.</div>
-          </div>
-        </div>
-      </details>
-
-      <details>
-        <summary>정말 무료인가요? 숨겨진 비용은요?</summary>
-        <div class="body">
-          <p>전부 무료입니다. 회원가입·결제·이메일 입력 모두 없습니다. 사이트 운영은 화면에 표기된 광고·affiliate 추천(쿠팡 파트너스 등)으로만 이뤄지며, 어느 도구도 사용에 제한이 없습니다.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>업로드한 파일·입력값은 어디로 가나요?</summary>
-        <div class="body">
-          <p>이미지·PDF·동영상 파일과 계산기 입력값은 브라우저에서 처리하며, 변환·계산을 위해 운영자 서버에 업로드하지 않습니다. 사이트 방문 시에는 운영 통계·보안·광고를 위한 접속 정보가 별도로 처리될 수 있습니다.</p>
-          <p class="small">Google Analytics·GoatCounter·Cloudflare 및 자체 접속 통계를 사용합니다. 처리 항목, 광고·쿠키와 선택권은 <a href="/privacy/">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>계산기 결과가 실제 명세서·고지서와 다른데요?</summary>
-        <div class="body">
-          <p>본 사이트의 계산기는 공식 요율 기반 <b>추정치</b>입니다. 회사 비과세 정책(식대 20만원·자가운전 등), 회사 자체 공제(노조비·복지기금), 연말정산 시 추가 공제, 건강보험 4월 정산 등에 따라 ±10~30만원 차이가 날 수 있습니다. 각 도구 페이지 하단의 "공식 출처" 섹션에서 적용한 법령·요율의 출처 링크를 확인할 수 있습니다.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>아이폰 HEIC 파일을 어디서 변환하나요?</summary>
-        <div class="body">
-          <p><a href="/image/heic-to-jpg/">이미지 → HEIC → JPG</a> 도구에서 변환합니다. 다중 페이지 HEIC도 자동 분리되며, 20장 이상 batch 처리 시 confirm으로 안전망 표시. 변환된 JPG는 EXIF GPS도 제거된 상태로 저장됩니다.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>iPad·iPhone에서도 잘 작동하나요?</summary>
-        <div class="body">
-          <p>iOS Safari 15+ / iPadOS 15+에서 정상 작동합니다. 카메라 권한이 필요한 도구(QR 인식·OCR)는 Safari가 권한을 요청하고, 권한 거부 시에는 갤러리에서 이미지를 업로드해 처리할 수 있습니다. iCloud·Google Photos 같은 클라우드 사진을 바로 불러올 때 권한 만료 안내가 나오면 다시 선택해 주세요.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>큰 파일은 어디까지 가능한가요?</summary>
-        <div class="body">
-          <p>도구별로 가드가 다릅니다 — 이미지 100MB·PDF 100MB·동영상 1GB가 일반적인 상한입니다. 메모리·기기 성능에 따라 그보다 작아도 실패할 수 있어, 동영상 도구는 추정 메모리를 사전 표시하고 위험 시 confirm으로 차단합니다.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>법령·요율이 바뀌면 어떻게 갱신되나요?</summary>
-        <div class="body">
-          <p>각 도구 페이지의 "공식 출처" 섹션에 최종 검증일을 표기합니다. 매년 11월(고시 시즌)·1월(연도 시작)에 전수 점검하며, 큰 변경(국민연금 인상, 최저시급 등)이 발표되면 즉시 반영합니다. 사이트 변경 이력은 <a href="/about/">About</a> 페이지에서 확인할 수 있습니다.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>오류·계산 오기를 발견했어요</summary>
-        <div class="body">
-          <p>이메일 thlee991@gmail.com 로 알려 주세요. 공식 출처와 비교해 즉시 갱신합니다. 특히 세율·요율 같은 수치는 공식 페이지를 직접 확인하는 정책이므로, 출처 링크와 함께 알려 주시면 빠르게 처리됩니다.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>공식 출처 — 15개 정부·공공기관</summary>
-        <div class="body">
-          <p>모든 계산기·도구의 수치는 다음 공식 페이지를 직접 확인하여 매년 11월·1월에 전수 갱신합니다. 블로그·언론 인용은 사용하지 않습니다.</p>
-          <ul>
-            <li><b>세금·소득</b> — <a href="https://www.nts.go.kr/" target="_blank" rel="nofollow noopener">국세청 홈택스</a> · <a href="https://www.law.go.kr/" target="_blank" rel="nofollow noopener">국가법령정보센터</a></li>
-            <li><b>4대보험</b> — <a href="https://www.nhis.or.kr/" target="_blank" rel="nofollow noopener">국민건강보험공단</a> · <a href="https://www.nps.or.kr/" target="_blank" rel="nofollow noopener">국민연금공단</a> · <a href="https://www.ei.go.kr/" target="_blank" rel="nofollow noopener">고용보험</a></li>
-            <li><b>노동·임금</b> — <a href="https://www.moel.go.kr/" target="_blank" rel="nofollow noopener">고용노동부</a> (최저시급·주휴수당·육아휴직)</li>
-            <li><b>복지·육아</b> — <a href="https://www.mohw.go.kr/" target="_blank" rel="nofollow noopener">보건복지부</a> (부모급여·아기 분유·이유식)</li>
-            <li><b>부동산</b> — <a href="https://www.molit.go.kr/" target="_blank" rel="nofollow noopener">국토교통부</a> (중개수수료·전월세 전환율)</li>
-            <li><b>표준</b> — <a href="https://www.kssn.net/" target="_blank" rel="nofollow noopener">한국표준협회 KS</a> · <a href="https://cldr.unicode.org/" target="_blank" rel="nofollow noopener">Unicode CLDR</a></li>
-            <li><b>오픈소스 라이브러리</b> — <a href="https://pdf-lib.js.org/" target="_blank" rel="nofollow noopener">pdf-lib</a> (MIT) · <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="nofollow noopener">pdf.js</a> (Apache 2.0) · <a href="https://tesseract.projectnaptha.com/" target="_blank" rel="nofollow noopener">Tesseract.js</a> (OCR) · <a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="nofollow noopener">ffmpeg.wasm</a> (LGPL 2.1)</li>
-          </ul>
-          <p class="small">사용자 데이터·파일은 외부 서버로 전송되지 않으며, 위 출처는 수치·법령 검증용 외부 링크입니다. <code>nofollow noopener</code> 적용으로 SEO 신호 분리.</p>
-        </div>
-      </details>
-    </section>
-
-    <section class="quick-list fade-up d4" style="margin-top:32px;border-top:1px solid var(--border);padding-top:28px">
-      <div class="ql-title">— 자주 찾는 도구 바로가기</div>
-      <div class="ql-row" style="margin-bottom:22px">
-        <span class="ql-label">인기 도구</span>
-        <a href="/video/to-gif/">동영상 GIF 변환</a>
-        <a href="/text/symbols/">특수문자 모음</a>
-        <a href="/text/sns-format/">인스타 줄바꿈</a>
-        <a href="/text/kbd-convert/">한영타 변환</a>
-        <a href="/image/id-photo/">증명사진 만들기</a>
-        <a href="/image/compress/">이미지 압축</a>
-        <a href="/pdf/pdf-merge/">PDF 합치기</a>
-        <a href="/pdf/pdf-unlock/">PDF 비밀번호 해제</a>
-        <a href="/tools/salary/">연봉 실수령액</a>
-        <a href="/tools/weekly-pay/">주휴수당</a>
-        <a href="/tools/growth/">아기 성장 백분위</a>
-        <a href="/tools/baby-clothes/">아기 옷 사이즈</a>
       </div>
-      <div class="ql-title">— 만든 사람의 기술·운영 노트</div>
-      <p class="hub-intro-body" style="max-width:760px;margin:0 0 14px">이 도구들을 직접 만들어 운영하는 백엔드 개발자가 쓰는 <a href="/blog/ko/">기술 블로그</a>입니다. 이 사이트를 만들며 부딪힌 SEO·인프라·성능 기록을 그대로 공개합니다.</p>
-      <div class="ql-row">
-        <span class="ql-label">운영 노트</span>
-        <a href="/blog/ko/cloudflare-worker-d1-analytics/">Cloudflare Workers 서버리스</a>
-        <a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">D1 방문자 대시보드</a>
-        <a href="/blog/ko/analytics-gsc-vs-naver-vs-cloudflare/">GSC·네이버·CF 비교</a>
-        <a href="/blog/ko/seo-google-sandbox-1month/">구글 샌드박스</a>
-        <a href="/blog/ko/seo-naver-webmaster-guide/">네이버 서치어드바이저</a>
-        <a href="/blog/ko/web-performance-measure-curl-sips/">웹 성능 측정</a>
-        <a href="/blog/ko/github-pages-custom-domain/">도메인 연결</a>
-        <a class="ql-more" href="/blog/ko/">전체 글 →</a>
+
+      <div class="hub-card fade-up d2">
+        <a class="hub-card-head" href="./image/">
+          <div class="hub-cardtop">
+            <div class="hub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3.5" width="19" height="17" rx="3" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2"/><circle cx="8.5" cy="8.5" r="2.2" fill="#fbbf24"/><path d="M3 18l5.2-5.5a1.4 1.4 0 0 1 2 0L14 16.5l2.5-2.5a1.4 1.4 0 0 1 2 0L21 16.8V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#10b981"/><path d="M12.5 20l4-4a1.4 1.4 0 0 1 2 0L21 18.5a2 2 0 0 1-2 1.5z" fill="#059669"/></svg></div>
+            <div class="hub-namewrap"><h2 class="hub-name">이미지 도구</h2><span class="hub-cnt">18개</span></div>
+          </div>
+          <span class="hub-go">전체 보기 →</span>
+        </a>
+        <div class="hub-tools">
+          <a href="/image/compress/">이미지 압축</a>
+          <a href="/image/bg-remove/">배경 제거</a>
+          <a href="/image/id-photo/">증명사진</a>
+          <a href="/image/ocr/">OCR</a>
+          <a href="/image/qr-gen/">QR 코드</a>
+          <a href="/image/heic-to-jpg/">HEIC→JPG</a>
+          <a href="/image/mosaic/">모자이크</a>
+          <a class="hub-more" href="./image/">+11</a>
+        </div>
+      </div>
+
+      <div class="hub-card fade-up d3">
+        <a class="hub-card-head" href="./pdf/">
+          <div class="hub-cardtop">
+            <div class="hub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 2.5h9l5 5v13a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20.5V4A1.5 1.5 0 0 1 5 2.5z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/><path d="M14 2.5v4a1 1 0 0 0 1 1h4" fill="#e2e8f0"/><rect x="2" y="11" width="18" height="8" rx="2" fill="#ef4444"/><text x="11" y="17" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="800" font-family="system-ui,-apple-system,sans-serif">PDF</text></svg></div>
+            <div class="hub-namewrap"><h2 class="hub-name">PDF 도구</h2><span class="hub-cnt">10개</span></div>
+          </div>
+          <span class="hub-go">전체 보기 →</span>
+        </a>
+        <div class="hub-tools">
+          <a href="/pdf/pdf-merge/">PDF 합치기</a>
+          <a href="/pdf/pdf-split/">자르기</a>
+          <a href="/pdf/pdf-edit/">편집</a>
+          <a href="/pdf/pdf-unlock/">비밀번호 해제</a>
+          <a href="/pdf/img-to-pdf/">이미지→PDF</a>
+          <a class="hub-more" href="./pdf/">+5</a>
+        </div>
+      </div>
+
+      <div class="hub-card fade-up d4">
+        <a class="hub-card-head" href="./text/">
+          <div class="hub-cardtop">
+            <div class="hub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3" width="11.5" height="11.5" rx="2.5" fill="#3b82f6"/><text x="8.2" y="11.5" text-anchor="middle" fill="#fff" font-size="8.2" font-weight="800" font-family="system-ui,-apple-system,sans-serif">한</text><rect x="10" y="9.5" width="11.5" height="11.5" rx="2.5" fill="#10b981"/><text x="15.8" y="18" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="system-ui,-apple-system,sans-serif">A</text></svg></div>
+            <div class="hub-namewrap"><h2 class="hub-name">텍스트 도구</h2><span class="hub-cnt">5개</span></div>
+          </div>
+          <span class="hub-go">전체 보기 →</span>
+        </a>
+        <div class="hub-tools">
+          <a href="/text/counter/">글자수 세기</a>
+          <a href="/text/kbd-convert/">한↔영 변환</a>
+          <a href="/text/sns-format/">SNS 글 정리</a>
+          <a href="/text/symbols/">특수문자</a>
+          <a href="/text/ascii-banner/">아스키 배너</a>
+        </div>
+      </div>
+
+      <div class="hub-card is-full fade-up d5">
+        <a class="hub-card-head" href="./video/">
+          <div class="hub-cardtop">
+            <div class="hub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3.5" fill="#f97316"/><rect x="2" y="4" width="20" height="5" rx="2" fill="#fb923c" opacity=".45"/><polygon points="9.8 8.4 16.6 12 9.8 15.6" fill="#fff"/></svg></div>
+            <div class="hub-namewrap"><h2 class="hub-name">동영상 도구</h2><span class="hub-cnt">5개</span></div>
+          </div>
+          <span class="hub-go">전체 보기 →</span>
+        </a>
+        <div class="hub-tools">
+          <a href="/video/compress/">동영상 압축</a>
+          <a href="/video/trim/">자르기</a>
+          <a href="/video/rotate/">회전</a>
+          <a href="/video/to-gif/">GIF 변환</a>
+          <a href="/video/to-mp3/">MP3 추출</a>
+        </div>
+        <a class="hub-go-end" href="./video/">전체 보기 →</a>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        const box = document.getElementById('homeRecent');
+        const list = document.getElementById('homeRecentList');
+        const clearBtn = document.getElementById('homeRecentClear');
+        if (!box || !list || !window.TayStudio) return;
+        function renderRecent() {
+          const items = window.TayStudio.getRecentTools().slice(0, 6);
+          if (!items.length) { box.hidden = true; return; }
+          const esc = window.TayStudio.escapeHtml;
+          list.innerHTML = items.map(it => `<a href="${esc(it.path)}">${esc(it.title)}</a>`).join('');
+          box.hidden = false;
+        }
+        renderRecent();
+        clearBtn?.addEventListener('click', () => {
+          window.TayStudio.clearRecentTools();
+          box.hidden = true;
+        });
+      })();
+    </script>
+
+    <section class="home-trust">
+      <div class="home-trust-head">
+        <h2 class="home-trust-title">파일이 <span class="hl">외부 서버로 전송되지 않습니다</span></h2>
+        <p class="home-trust-sub">이력서 사진이나 신분증, 민감한 PDF도 안심하고 바로 작업하세요</p>
+      </div>
+      <div class="home-pillars">
+        <div class="home-pillar">
+          <div class="home-pillar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.8v5.5c0 5 3.2 8.7 7.5 10.2 4.3-1.5 7.5-5.2 7.5-10.2V5.8L12 2.5z" fill="#10b981"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <b>브라우저 안에서 바로 처리</b>
+          <span>올린 파일과 입력값은 외부 서버로 나가지 않고 기기 안에서 바로 처리됩니다.</span>
+        </div>
+        <div class="home-pillar">
+          <div class="home-pillar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#dbeafe"/><path d="M13 5.5 7.5 13h4.3l-.8 5.5L16.5 11h-4.3l.8-5.5z" fill="#2563eb"/></svg></div>
+          <b>가입 없이 무료로 바로 사용</b>
+          <span>로그인이나 횟수 제한 없이 링크만 열면 77개 도구를 바로 쓸 수 있습니다.</span>
+        </div>
+        <div class="home-pillar">
+          <div class="home-pillar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="16.5" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/><path d="M3 7.5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3V9.5H3v-2z" fill="#3b82f6"/><path d="m8.8 14.8 2.2 2.2 4.2-4.5" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <b>2026 공식 기준 반영</b>
+          <span>국세청, 4대보험 공단, 고용노동부 등 15개 공식 출처를 기준으로 매년 요율을 점검합니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-faq-wrap">
+      <div class="home-faq-top">
+        <h2>자주 묻는 질문</h2>
+        <div class="home-faq-tabs" role="tablist" aria-label="질문 분류">
+          <button type="button" class="home-faq-tab active" role="tab" aria-selected="true" data-faq-tab="basic">기본 안내</button>
+          <button type="button" class="home-faq-tab" role="tab" aria-selected="false" data-faq-tab="guide">활용과 기술</button>
+        </div>
+      </div>
+      <div class="disclosure-group home-faq-card" id="homeFaqCard">
+
+      <details>
+        <summary>어떤 특징이 있나요?</summary>
+        <div class="body">
+          <div class="case-grid">
+            <div class="case"><b>외부 전송 없음</b>이미지, PDF, 동영상, 계산기 입력값 모두 브라우저 안에서만 처리됩니다. 이력서 사진이나 신분증, 민감한 PDF도 서버로 올라가지 않습니다.</div>
+            <div class="case"><b>가입 없이 무료</b>회원가입이나 이메일 입력, 앱 설치가 필요 없습니다. 주소만 열면 바로 쓸 수 있고, 도구 입력값과 방문 통계는 분리해서 처리합니다.</div>
+            <div class="case"><b>2026 최신 기준</b>4대보험, 소득세, 자동차세, 실업급여, 최저시급 등 모든 계산기를 2026년 1월 공식 요율로 맞춰뒀습니다.</div>
+            <div class="case"><b>공식 출처 명시</b>국세청, 보건복지부, 국민건강보험공단, 고용노동부, 법령정보센터 등 15개 공식 출처를 각 도구 페이지 하단에 적어뒀습니다.</div>
+            <div class="case"><b>광고와 추천 분리</b>광고와 제휴 추천은 따로 표기합니다. 계산 결과나 도구 동작에 광고주가 개입하지 않습니다.</div>
+            <div class="case"><b>브라우저 내 고급 처리</b>OCR(Tesseract), AI 배경 제거(ONNX), 동영상 압축(ffmpeg) 같은 무거운 작업도 서버 없이 브라우저 안에서 처리합니다.</div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>주로 어떤 분들이 쓰나요?</summary>
+        <div class="body">
+          <div class="case-grid">
+            <div class="case"><b>직장인 (1월, 5월 시즌)</b>연말정산 환급 예측, 종합소득세 확인, 연봉 협상 전 실수령액 비교, 퇴직금과 연차수당 정산에 자주 쓰입니다.</div>
+            <div class="case"><b>자영업자, 프리랜서</b>종합소득세 8단계 누진세율 계산, 부가세 계산, 부동산 양도세 시뮬레이션, 사업소득세 추정에 활용할 수 있습니다.</div>
+            <div class="case"><b>구직자, 이직 준비</b>실업급여 일액과 기간 확인, 연봉 협상 비교, 증명사진 제작, 이력서 PDF 합치기와 압축을 한 번에 처리할 수 있습니다.</div>
+            <div class="case"><b>임신, 육아 부모</b>출산예정일, 분유량, 아기 옷 사이즈, 성장 백분위, 부모가 함께 쓰는 육아휴직 6+6 급여 계산에 쓰입니다.</div>
+            <div class="case"><b>콘텐츠 크리에이터</b>인스타 2,200자 및 X 280자 한도 체크, 사진 GPS 제거, 동영상 GIF 변환, 워터마크, 배경 누끼 작업에 편합니다.</div>
+            <div class="case"><b>학생, 일반 사용자</b>BMI, 기초대사량, 체지방률, 만 나이, D-day, QR 만들기, 이미지 글자 추출(OCR), 아이폰 HEIC 변환 등을 바로 쓸 수 있습니다.</div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>정말 무료인가요? 숨겨진 비용은 없나요?</summary>
+        <div class="body">
+          <p>전부 무료입니다. 회원가입이나 결제, 이메일 입력도 없습니다. 사이트 운영은 화면에 표시되는 광고와 제휴 추천으로만 이뤄지며, 모든 도구를 횟수 제한 없이 쓰실 수 있습니다.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>올린 파일이나 입력값은 어디로 가나요?</summary>
+        <div class="body">
+          <p>이미지, PDF, 동영상 파일과 계산기 입력값은 전부 사용자 브라우저 안에서만 처리되며 운영자 서버로 전송하지 않습니다. 사이트 접속 시에는 운영 통계와 보안, 광고를 위한 기본 접속 정보만 별도로 처리될 수 있습니다.</p>
+          <p class="small">접속 통계는 Google Analytics, GoatCounter, Cloudflare 및 자체 통계를 사용합니다. 자세한 처리 항목과 선택권은 <a href="/privacy/">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>계산기 결과가 실제 명세서나 고지서와 다른데요?</summary>
+        <div class="body">
+          <p>본 사이트의 계산기는 공식 요율 기준 <b>추정치</b>입니다. 회사 비과세 정책(식대 20만원, 자가운전 등), 회사 자체 공제(노조비, 복지기금), 연말정산 추가 공제, 건강보험 4월 정산 등에 따라 10~30만원 정도 차이가 날 수 있습니다. 각 도구 하단의 공식 출처 섹션에서 적용된 법령과 요율 출처를 직접 확인하실 수 있습니다.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>아이폰 HEIC 파일은 어디서 변환하나요?</summary>
+        <div class="body">
+          <p><a href="/image/heic-to-jpg/">이미지 도구 → HEIC → JPG</a>에서 바로 변환할 수 있습니다. 다중 페이지 HEIC도 자동으로 분리되고, 20장 이상 한 번에 돌릴 때는 확인 창을 띄워줍니다. 변환된 JPG는 GPS 위치정보도 함께 제거되어 저장됩니다.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>아이폰이나 아이패드에서도 잘 되나요?</summary>
+        <div class="body">
+          <p>iOS Safari 15 이상, iPadOS 15 이상에서 정상 동작합니다. 카메라 권한이 필요한 도구(QR 인식, OCR)는 권한을 허용하거나, 거부한 경우 갤러리에서 사진을 골라 처리할 수 있습니다. iCloud나 Google Photos 사진을 바로 불러올 때 권한이 만료되면 다시 선택해 주세요.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>큰 파일은 어디까지 처리할 수 있나요?</summary>
+        <div class="body">
+          <p>도구별로 권장 상한이 다릅니다. 보통 이미지는 100MB, PDF는 100MB, 동영상은 1GB까지 안내하고 있습니다. 기기 메모리에 따라 그보다 작아도 부담이 될 수 있어서 동영상 도구는 예상 메모리 사용량을 미리 보여줍니다.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>법령이나 요율이 바뀌면 언제 반영되나요?</summary>
+        <div class="body">
+          <p>각 도구 페이지 하단의 공식 출처 섹션에 마지막 확인 날짜를 적어둡니다. 매년 11월 고시 시즌과 1월 연초에 전체 점검하고, 국민연금 인상이나 최저시급처럼 큰 변경이 발표되면 바로 반영합니다. 변경 이력은 <a href="/about/">운영자 소개</a>에서 보실 수 있습니다.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>오류나 계산이 틀린 부분을 발견했어요</summary>
+        <div class="body">
+          <p>이메일 thlee991@gmail.com 으로 알려주시면 공식 출처와 대조해서 바로 수정합니다. 세율이나 요율 관련 제보는 공식 기관 링크를 함께 보내주시면 더 빠르게 확인할 수 있습니다.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>참고하는 공식 출처 (15개 공공기관)</summary>
+        <div class="body">
+          <p>모든 계산기와 도구의 수치는 아래 공식 페이지를 직접 확인해 매년 11월과 1월에 갱신합니다. 블로그나 언론 기사는 1차 출처로 쓰지 않습니다.</p>
+          <ul>
+            <li><b>세금, 소득</b>: <a href="https://www.nts.go.kr/" target="_blank" rel="nofollow noopener">국세청 홈택스</a>, <a href="https://www.law.go.kr/" target="_blank" rel="nofollow noopener">국가법령정보센터</a></li>
+            <li><b>4대보험</b>: <a href="https://www.nhis.or.kr/" target="_blank" rel="nofollow noopener">국민건강보험공단</a>, <a href="https://www.nps.or.kr/" target="_blank" rel="nofollow noopener">국민연금공단</a>, <a href="https://www.ei.go.kr/" target="_blank" rel="nofollow noopener">고용보험</a></li>
+            <li><b>노동, 임금</b>: <a href="https://www.moel.go.kr/" target="_blank" rel="nofollow noopener">고용노동부</a> (최저시급, 주휴수당, 육아휴직)</li>
+            <li><b>복지, 육아</b>: <a href="https://www.mohw.go.kr/" target="_blank" rel="nofollow noopener">보건복지부</a> (부모급여, 아기 분유, 이유식)</li>
+            <li><b>부동산</b>: <a href="https://www.molit.go.kr/" target="_blank" rel="nofollow noopener">국토교통부</a> (중개수수료, 전월세 전환율)</li>
+            <li><b>표준</b>: <a href="https://www.kssn.net/" target="_blank" rel="nofollow noopener">한국표준협회 KS</a>, <a href="https://cldr.unicode.org/" target="_blank" rel="nofollow noopener">Unicode CLDR</a></li>
+            <li><b>오픈소스 라이브러리</b>: <a href="https://pdf-lib.js.org/" target="_blank" rel="nofollow noopener">pdf-lib</a> (MIT), <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="nofollow noopener">pdf.js</a> (Apache 2.0), <a href="https://tesseract.projectnaptha.com/" target="_blank" rel="nofollow noopener">Tesseract.js</a> (OCR), <a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="nofollow noopener">ffmpeg.wasm</a> (LGPL 2.1)</li>
+          </ul>
+          <p class="small">사용자 데이터와 파일은 외부 서버로 전송되지 않으며, 위 링크는 수치와 법령 확인용 외부 출처입니다.</p>
+        </div>
+      </details>
+      </div>
+    </section>
+    <script>
+      (function () {
+        const card = document.getElementById('homeFaqCard');
+        const tabs = document.querySelectorAll('.home-faq-tab');
+        if (!card || !tabs.length) return;
+        const items = Array.from(card.querySelectorAll(':scope > details'));
+        // 기본 안내(5개): 무료/파일보안/계산차이/법령갱신/오류제보 (idx 2,3,4,8,9)
+        // 활용·기술(6개): 강점/시나리오/HEIC/모바일/큰파일/공식출처 (idx 0,1,5,6,7,10)
+        const basicIdx = new Set([2, 3, 4, 8, 9]);
+        function applyTab(mode) {
+          tabs.forEach(t => {
+            const on = t.dataset.faqTab === mode;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          items.forEach((d, i) => {
+            const show = mode === 'basic' ? basicIdx.has(i) : !basicIdx.has(i);
+            if (show) d.removeAttribute('data-faq-hidden');
+            else { d.open = false; d.setAttribute('data-faq-hidden', '1'); }
+          });
+          // 보이는 첫/마지막 border 정리
+          const vis = items.filter(d => !d.hasAttribute('data-faq-hidden'));
+          items.forEach(d => { d.style.borderTop = ''; d.style.borderBottom = ''; });
+          if (vis.length) {
+            vis[0].style.borderTop = 'none';
+            vis[vis.length - 1].style.borderBottom = 'none';
+          }
+        }
+        tabs.forEach(t => t.addEventListener('click', () => applyTab(t.dataset.faqTab)));
+        applyTab('basic');
+      })();
+    </script>
+
+    <section class="quick-list">
+      <div>
+        <div class="ql-group-title">자주 찾는 도구 바로가기</div>
+        <div class="ql-row">
+          <a href="/video/to-gif/">동영상 GIF 변환</a>
+          <a href="/text/symbols/">특수문자 모음</a>
+          <a href="/text/sns-format/">인스타 줄바꿈</a>
+          <a href="/text/kbd-convert/">한영타 변환</a>
+          <a href="/image/id-photo/">증명사진 만들기</a>
+          <a href="/image/compress/">이미지 압축</a>
+          <a href="/pdf/pdf-merge/">PDF 합치기</a>
+          <a href="/pdf/pdf-unlock/">PDF 비밀번호 해제</a>
+          <a href="/tools/salary/">연봉 실수령액</a>
+          <a href="/tools/weekly-pay/">주휴수당</a>
+          <a href="/tools/growth/">아기 성장 백분위</a>
+          <a href="/tools/baby-clothes/">아기 옷 사이즈</a>
+        </div>
+      </div>
+      <div>
+        <div class="ql-group-title">개발 및 운영 기록</div>
+        <p class="ql-note">이 도구들을 직접 만들고 운영하는 백엔드 개발자의 <a href="/blog/ko/">기술 블로그</a>입니다. 사이트를 운영하며 겪은 SEO, 인프라, 성능 기록을 정리해두고 있습니다.</p>
+        <div class="ql-row">
+          <a href="/blog/ko/cloudflare-worker-d1-analytics/">Cloudflare Workers 서버리스</a>
+          <a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">D1 방문자 대시보드</a>
+          <a href="/blog/ko/analytics-gsc-vs-naver-vs-cloudflare/">GSC / 네이버 / CF 비교</a>
+          <a href="/blog/ko/seo-google-sandbox-1month/">구글 샌드박스</a>
+          <a href="/blog/ko/seo-naver-webmaster-guide/">네이버 서치어드바이저</a>
+          <a href="/blog/ko/web-performance-measure-curl-sips/">웹 성능 측정</a>
+          <a href="/blog/ko/github-pages-custom-domain/">도메인 연결</a>
+          <a class="ql-more" href="/blog/ko/">전체 글 →</a>
+        </div>
       </div>
     </section>
   </main>

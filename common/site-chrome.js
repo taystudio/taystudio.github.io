@@ -53,9 +53,9 @@
     if (file.size > maxBytes) {
       const actualMB = (file.size / 1024 / 1024).toFixed(1);
       if (isEnglish()) {
-        alert(`${label || 'File'} is ${actualMB}MB — exceeds the ${sizeMB}MB recommended limit. Browser memory limits may make processing unstable. Use a smaller file.`);
+        alert(`${label || 'File'} is ${actualMB}MB, which exceeds the ${sizeMB}MB recommended limit. Processing may fail due to browser memory limits. Please use a smaller file.`);
       } else {
-        alert(`${label || '파일'} 크기 ${actualMB}MB — 권장 한계 ${sizeMB}MB 초과. 브라우저 메모리 한계로 처리 불안정·실패 가능. 더 작은 파일 사용 권장.`);
+        alert(`${label || '파일'} 크기가 ${actualMB}MB로 권장 한계(${sizeMB}MB)를 넘었습니다. 브라우저 메모리 부족으로 실패할 수 있어 더 작은 파일을 권장합니다.`);
       }
       return false;
     }
@@ -236,7 +236,7 @@
       let msg;
       if (en) {
         msg = `📋 Pasted ${usedCount} image${usedCount > 1 ? 's' : ''}`;
-        if (skipped > 0) msg += ` (${skipped} skipped — single-file tool)`;
+        if (skipped > 0) msg += ` (${skipped} skipped, single-file tool)`;
       } else {
         msg = `📋 ${usedCount}장 붙여넣음`;
         if (skipped > 0) msg += ` (${skipped}장은 단일 파일 도구라 무시)`;
@@ -273,16 +273,16 @@ const I18N = {
     installExternal: '외부 열기',
     installDone: '✓ 설치됨',
     installPrompt: '웹앱 설치',
-    installInAppTitle: 'in-app 브라우저는 앱 설치 미지원 — Chrome·Safari로 열어주세요',
+    installInAppTitle: '인앱 브라우저에서는 앱 설치가 안 됩니다. Chrome이나 Safari로 열어주세요',
     installAlreadyTitle: '이미 앱으로 설치됨',
-    installPromptTitle: '브라우저에서 바로 설치 — 홈 화면·작업표시줄에 앱처럼 추가됩니다',
+    installPromptTitle: '홈 화면이나 작업표시줄에 앱처럼 추가할 수 있습니다',
     videoInAppTitle: '⚠ in-app 브라우저는 동영상 처리에 부적합합니다',
     videoUnsupportedTitle: '⚠ 이 브라우저는 동영상 처리에 한계가 있을 수 있습니다',
-    videoBannerBody: '메모리·WASM 한계로 자주 실패. <b>Chrome / Safari</b> 또는 <b>데스크톱</b>에서 안정적으로 동작합니다.',
+    videoBannerBody: '메모리와 WASM 한계로 자주 실패할 수 있습니다. <b>Chrome / Safari</b> 또는 <b>데스크톱</b>에서 안정적으로 동작합니다.',
     videoBtnExternal: '외부 브라우저로 열기',
     videoBtnChrome: 'Chrome으로 열기',
     inAppModalTitle: '외부 브라우저에서 열기',
-    inAppModalBody: '카카오·라인·페북 등 in-app 브라우저는 <b>앱 설치 기능을 지원하지 않습니다</b>. Chrome·Safari로 열면 홈 화면에 앱처럼 추가할 수 있어요.',
+    inAppModalBody: '카카오톡, 라인, 페이스북 등 인앱 브라우저는 <b>앱 설치 기능을 지원하지 않습니다</b>. Chrome이나 Safari로 열면 홈 화면에 앱처럼 추가할 수 있어요.',
     inAppHowto: '방법',
     inAppStep1: '화면 <b>우측 상단 메뉴(⋮ 또는 ⋯)</b> 탭',
     inAppStep2: '<b>"외부 브라우저로 열기"</b> 또는 <b>"다른 브라우저에서 열기"</b> 선택',
@@ -300,11 +300,11 @@ const I18N = {
     navPdf: 'PDF',
     navVideo: '동영상',
     navStudios: 'Studios',
-    studioBlogDesc: '기술 노트·운영 가이드',
-    studioToolsDesc: '계산기·이미지·PDF·동영상',
+    studioBlogDesc: '개발 및 운영 기록',
+    studioToolsDesc: '계산기, 이미지, PDF, 동영상',
     studioCurrent: '현재',
     studiosMore: '+ 더 추가 예정',
-    disclaimerHTML: '본 사이트의 모든 계산은 <b>참고용 추정치</b>입니다. 정확한 결과는 공식 기관·전문가 상담을 권장합니다 ·',
+    disclaimerHTML: '본 사이트의 모든 계산은 <b>참고용 추정치</b>입니다. 정확한 결과는 공식 기관이나 전문가 상담을 권장합니다.',
     disclaimerLink: '자세히',
     closeAriaLabel: '공지 닫기',
     closeTitle: '닫기',
@@ -318,11 +318,22 @@ const I18N = {
     langBannerForEnUser: '🌐 This site is also available in <b>English</b>',
     langBannerCTAForEnUser: 'View English version →',
     langBannerDismiss: 'Dismiss',
-    // 테마 토글 — 현재 보이는 색 반대로 즉시 전환. 아이콘은 "다음에 갈 모드" (라이트 중이면 🌙, 다크 중이면 ☀️).
-    themeLight: '☀️',
-    themeDark: '🌙',
+    themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    themeDark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     themeTitleToLight: '라이트 모드로 전환',
     themeTitleToDark: '다크 모드로 전환',
+    searchLabel: '검색',
+    searchTitle: '전체 77개 도구 검색 (⌘K)',
+    searchPlaceholder: '도구 검색 (예: 연봉, 이미지 압축, PDF 합치기, GIF...)',
+    searchRecent: '최근 사용한 도구',
+    searchPopular: '자주 찾는 도구',
+    searchResults: '검색 결과',
+    searchEmpty: '일치하는 도구가 없습니다. 다른 키워드로 검색해보세요.',
+    searchFootNav: '이동',
+    searchFootOpen: '열기',
+    copyResult: '복사',
+    copiedResult: '복사됨',
+    copiedToast: '계산 결과를 복사했어요',
     skipToMain: '본문 바로가기',
   },
   en: {
@@ -330,9 +341,9 @@ const I18N = {
     installExternal: 'Open Externally',
     installDone: '✓ Installed',
     installPrompt: 'Install Web App',
-    installInAppTitle: 'In-app browsers do not support app install — please open in Chrome/Safari',
+    installInAppTitle: 'In-app browsers do not support app install. Please open in Chrome or Safari',
     installAlreadyTitle: 'Already installed as app',
-    installPromptTitle: 'Install instantly from your browser — adds to home screen/taskbar like a native app',
+    installPromptTitle: 'Install from your browser to add to home screen or taskbar',
     videoInAppTitle: '⚠ In-app browsers are not suitable for video processing',
     videoUnsupportedTitle: '⚠ This browser may have limitations for video processing',
     videoBannerBody: 'Frequent failures due to memory/WASM limits. Works reliably in <b>Chrome / Safari</b> or on <b>desktop</b>.',
@@ -357,11 +368,11 @@ const I18N = {
     navPdf: 'PDF',
     navVideo: 'Video',
     navStudios: 'Studios',
-    studioBlogDesc: 'Tech notes · guides',
-    studioToolsDesc: 'Calculators · Image · PDF · Video',
+    studioBlogDesc: 'Tech notes and guides',
+    studioToolsDesc: 'Calculators, Image, PDF, Video',
     studioCurrent: 'current',
     studiosMore: '+ more coming',
-    disclaimerHTML: 'All calculations on this site are <b>estimates for reference</b>. Consult official authorities or professionals for accurate results ·',
+    disclaimerHTML: 'All calculations on this site are <b>estimates for reference</b>. Consult official authorities or professionals for accurate results.',
     disclaimerLink: 'Learn more',
     closeAriaLabel: 'Close notice',
     closeTitle: 'Close',
@@ -375,11 +386,22 @@ const I18N = {
     langBannerForKoUser: '🌐 이 사이트는 <b>한국어</b>로도 볼 수 있어요',
     langBannerCTAForKoUser: '한국어로 보기 →',
     langBannerDismiss: '닫기',
-    // 테마 토글 — 현재 보이는 색 반대로 즉시 전환. 아이콘은 "다음에 갈 모드".
-    themeLight: '☀️',
-    themeDark: '🌙',
+    themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    themeDark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     themeTitleToLight: 'Switch to light mode',
     themeTitleToDark: 'Switch to dark mode',
+    searchLabel: 'Search',
+    searchTitle: 'Search all tools (⌘K)',
+    searchPlaceholder: 'Search tools (e.g. BMI, compress, PDF merge, GIF...)',
+    searchRecent: 'Recently Used',
+    searchPopular: 'Popular Tools',
+    searchResults: 'Results',
+    searchEmpty: 'No matching tools found.',
+    searchFootNav: 'Navigate',
+    searchFootOpen: 'Open',
+    copyResult: 'Copy',
+    copiedResult: 'Copied',
+    copiedToast: 'Result copied to clipboard',
     skipToMain: 'Skip to main content',
   }
 };
@@ -702,9 +724,11 @@ class SiteHeader extends HTMLElement {
     // Studios 드롭다운 아이콘 — 심플한 단색 라인 SVG(currentColor). 이모지 대신.
     const ICON_TOOLS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg>';
     const ICON_BLOG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6"/><path d="M9 16.5h4"/></svg>';
+    const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    const kbdHint = isMac ? '⌘K' : 'Ctrl K';
     const toolsHref = LANG === 'en' ? BASE + '/en/' : BASE + '/';
     const blogHref = LANG === 'en' ? BASE + '/blog/en/' : BASE + '/blog/ko/';
-    // 키보드 사용자가 헤더 nav 건너뛰고 본문으로 바로 점프. 평소 화면 밖, focus 시에만 표시 (CSS .skip-link).
     const skipLinkHTML = `<a href="#main-content" class="skip-link">${T.skipToMain}</a>`;
     const headerHTML = `
       <header class="site-header">
@@ -716,6 +740,9 @@ class SiteHeader extends HTMLElement {
           <a href="${LANG === 'en' ? BASE + '/en/pdf/' : BASE + '/pdf/'}" class="${cls('pdf')}">${T.navPdf}</a>
           <a href="${LANG === 'en' ? BASE + '/en/video/' : BASE + '/video/'}" class="${cls('video')}">${T.navVideo}</a>
           <span class="header-actions">
+            <button type="button" class="nav-search-btn" data-open-search title="${T.searchTitle}" aria-label="${T.searchTitle}">
+              ${ICON_SEARCH}<span class="nav-search-label">${T.searchLabel}</span><span class="nav-search-kbd">${kbdHint}</span>
+            </button>
             <span class="nav-studios" data-studios>
               <button type="button" class="nav-studios-trigger" aria-haspopup="true" aria-expanded="false">${T.navStudios}<span class="nav-studios-caret" aria-hidden="true">▾</span></button>
               <span class="nav-studios-menu" role="menu">
@@ -731,7 +758,7 @@ class SiteHeader extends HTMLElement {
                 <span class="nav-studios-more">${T.studiosMore}</span>
               </span>
             </span>
-            <a href="${altUrl}" class="lang-toggle" title="${T.langToggleTitle}" rel="alternate" hreflang="${LANG === 'en' ? 'ko' : 'en'}">${T.langToggleLabel}</a>
+            <a href="${altUrl}" class="lang-toggle" title="${T.langToggleTitle}" rel="alternate" hreflang="${LANG === 'en' ? 'ko' : 'en'}">${LANG === 'en' ? 'KO' : 'EN'}</a>
             <button type="button" class="theme-toggle" title="${themeTitle}" aria-label="${themeTitle}">${themeIcon}</button>
           </span>
         </nav>
@@ -743,7 +770,7 @@ class SiteHeader extends HTMLElement {
     const langBannerHTML = !showLangBanner ? '' : `
       <div id="ts-lang-banner" role="note" style="position:relative;background:rgba(37,99,235,0.08);border-bottom:1px solid rgba(37,99,235,0.25);padding:9px 44px 9px 20px;text-align:center;font-size:13px;line-height:1.5;color:var(--text)">
         ${langBannerCopy}
-        · <a href="${altUrl}" id="ts-lang-banner-cta" style="color:var(--primary);font-weight:600;text-decoration:none">${langBannerCTA}</a>
+        <a href="${altUrl}" id="ts-lang-banner-cta" style="color:var(--primary);font-weight:600;text-decoration:none;margin-left:6px">${langBannerCTA}</a>
         <button id="ts-lang-banner-close" type="button" aria-label="${T.langBannerDismiss}" title="${T.langBannerDismiss}" style="position:absolute;top:50%;right:8px;transform:translateY(-50%);width:auto;padding:2px 8px;font-size:18px;font-weight:400;line-height:1;background:transparent;color:var(--muted);border:none;border-radius:4px;cursor:pointer">×</button>
       </div>
     `;
@@ -788,7 +815,7 @@ class SiteHeader extends HTMLElement {
         try { localStorage.setItem('taystudio.theme', next); } catch (_) {}
         // 아이콘·title 갱신 — 다음 클릭 시 도달할 모드 표시.
         const newDark = next === 'dark';
-        themeToggle.textContent = newDark ? T.themeLight : T.themeDark;
+        themeToggle.innerHTML = newDark ? T.themeLight : T.themeDark;
         const newTitle = newDark ? T.themeTitleToLight : T.themeTitleToDark;
         themeToggle.title = newTitle;
         themeToggle.setAttribute('aria-label', newTitle);
@@ -834,13 +861,15 @@ class SiteHeader extends HTMLElement {
 })();
 
 // 도구 검색 필터 — hub 페이지의 #toolSearch 발견 시 자동 활성.
-// data-keywords + name + desc 매칭. body 파싱 끝난 뒤 실행되도록 DOMContentLoaded 대기.
+// data-keywords + name + desc 매칭. 검색 중 빈 카테고리·추천·배너 자동 숨김.
 (function toolSearchFilter() {
   function init() {
     const search = document.getElementById('toolSearch');
     if (!search) return;
     const cards = Array.from(document.querySelectorAll('.tool-grid .tool-card'));
     if (!cards.length) return;
+    const sections = Array.from(document.querySelectorAll('.category-section'));
+    const hideWhileSearching = Array.from(document.querySelectorAll('.featured-section, .season-banner, .category-pills'));
     const wrap = search.closest('.tool-search');
     const clearBtn = wrap && wrap.querySelector('.ts-clear');
     const noResultEl = document.getElementById('toolNoResult');
@@ -854,6 +883,14 @@ class SiteHeader extends HTMLElement {
         c.style.display = match ? '' : 'none';
         if (match) visible++;
       }
+      for (const sec of sections) {
+        const secCards = sec.querySelectorAll('.tool-grid .tool-card');
+        if (!secCards.length) continue;
+        const anyVisible = Array.from(secCards).some(c => c.style.display !== 'none');
+        sec.style.display = anyVisible ? '' : 'none';
+      }
+      for (const el of hideWhileSearching) el.style.display = q ? 'none' : '';
+      if (q) document.querySelectorAll('.category-pills .pill.active').forEach(p => p.classList.remove('active'));
       if (wrap) wrap.classList.toggle('has-value', q.length > 0);
       if (noResultEl) noResultEl.hidden = visible > 0 || q.length === 0;
     }
@@ -866,7 +903,6 @@ class SiteHeader extends HTMLElement {
         search.focus();
       });
     }
-    // "/" 단축키로 포커스 (입력 중인 다른 필드 제외)
     document.addEventListener('keydown', (e) => {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target;
@@ -875,19 +911,418 @@ class SiteHeader extends HTMLElement {
       e.preventDefault();
       search.focus();
     });
-    // Esc로 클리어
     search.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && search.value) {
-        search.value = '';
-        filter();
+      if (e.key === 'Escape' && search.value) { search.value = ''; filter(); }
+    });
+
+    // 카테고리 필 인터랙티브 필터
+    const pillsNav = document.querySelector('.category-pills');
+    if (pillsNav && sections.length > 1) {
+      if (!pillsNav.querySelector('[data-cat-all]')) {
+        const allPill = document.createElement('button');
+        allPill.type = 'button';
+        allPill.className = 'pill active';
+        allPill.setAttribute('data-cat-all', '1');
+        allPill.innerHTML = (LANG === 'en' ? 'All' : '전체') + `<span class="count">${cards.length}</span>`;
+        pillsNav.insertBefore(allPill, pillsNav.firstChild);
+      }
+      pillsNav.addEventListener('click', (e) => {
+        const pill = e.target.closest('.pill');
+        if (!pill) return;
+        e.preventDefault();
+        if (search.value) { search.value = ''; filter(); }
+        pillsNav.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const targetHref = pill.getAttribute('href') || '';
+        if (pill.hasAttribute('data-cat-all') || !targetHref.startsWith('#')) {
+          sections.forEach(s => { s.style.display = ''; });
+          return;
+        }
+        const targetId = targetHref.slice(1);
+        sections.forEach(s => { s.style.display = (s.id === targetId) ? '' : 'none'; });
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+// 최근 사용한 도구 기록 + 글로벌 ⌘K Command Palette + 결과 복사 버튼
+(function globalQuickSearchAndRecent() {
+  const RECENT_KEY = 'taystudio.recentTools';
+  const MAX_RECENT = 6;
+  const CAT_LABELS = LANG === 'en'
+    ? { tools: 'Calculator', image: 'Image', pdf: 'PDF', video: 'Video', text: 'Text' }
+    : { tools: '계산기', image: '이미지', pdf: 'PDF', video: '동영상', text: '텍스트' };
+
+  const SEARCH_ALIASES = {
+    '/tools/salary/': '월급 연봉 실수령 세후 급여',
+    '/tools/brokerage/': '복비 부동산 수수료 중개보수',
+    '/tools/acqtax/': '집살때 취득세 부동산세금',
+    '/tools/capgain/': '양도세 비과세 1주택',
+    '/tools/comprehensive/': '종소세 5월 세금 프리랜서',
+    '/tools/year-end/': '13월 월급 환급 연말정산',
+    '/tools/weekly-pay/': '알바 주휴 15시간',
+    '/tools/hourly/': '최저시급 알바 월급환산',
+    '/tools/severance/': '퇴사 퇴직금',
+    '/tools/unemployment/': '실업급여 구직급여',
+    '/tools/parental-leave/': '육아휴직 6+6 급여',
+    '/tools/growth/': '아기 키 몸무게 백분위 영유아',
+    '/tools/baby-clothes/': '아기옷 신생아 사이즈',
+    '/tools/baby-formula/': '분유 신생아 수유',
+    '/tools/pregnancy/': '임신 출산 예정일 주수',
+    '/tools/age/': '만나이 나이계산',
+    '/tools/loan/': '주담대 대출 원리금 이자',
+    '/image/compress/': '사진 용량 줄이기 카톡 압축',
+    '/image/bg-remove/': '누끼 배경지우기 투명',
+    '/image/heic-to-jpg/': '아이폰 사진 변환 heic jpg',
+    '/image/id-photo/': '여권사진 이력서 증명사진 민증',
+    '/image/ocr/': '사진 글자 추출 텍스트 변환',
+    '/image/mosaic/': '얼굴 모자이크 블러 가리기 번호판',
+    '/image/exif-remove/': 'gps 위치정보 사진 메타데이터 삭제',
+    '/image/photo-to-gif/': '움짤 만들기 사진 gif',
+    '/pdf/pdf-merge/': 'pdf 합치기 병합',
+    '/pdf/pdf-split/': 'pdf 자르기 나누기 분할',
+    '/pdf/pdf-unlock/': 'pdf 비번 비밀번호 해제 풀기',
+    '/pdf/pdf-encrypt/': 'pdf 잠금 암호 비밀번호 설정',
+    '/pdf/pdf-esign/': '전자서명 사인 계약서',
+    '/video/to-gif/': '움짤 영상 gif 변환 짤',
+    '/video/to-mp3/': '음원 추출 오디오 mp3',
+    '/video/compress/': '영상 용량 줄이기 카톡 동영상 압축',
+    '/text/symbols/': '특수문자 이모지 카오모지 인스타',
+    '/text/sns-format/': '인스타 줄바꿈 공백 해시태그',
+    '/text/kbd-convert/': '한영타 오타 dkssudgktpdy',
+    '/text/counter/': '글자수 자소서 공백 바이트',
+  };
+
+  const POPULAR_PATHS = LANG === 'en'
+    ? ['/en/video/to-gif/', '/en/image/compress/', '/en/pdf/pdf-merge/', '/en/image/id-photo/', '/en/tools/bmi/', '/en/text/counter/']
+    : ['/video/to-gif/', '/text/symbols/', '/tools/salary/', '/image/compress/', '/pdf/pdf-merge/', '/image/id-photo/'];
+
+  function getCategory(p) {
+    const clean = p.replace(/^\/en/, '');
+    const m = clean.match(/^\/(tools|image|pdf|video|text)\//);
+    return m ? m[1] : '';
+  }
+  function isToolDetailPath(p) {
+    const clean = p.replace(/^\/en/, '');
+    return /^\/(tools|image|pdf|video|text)\/[^/]+\/?$/.test(clean) && !/\/(privacy|terms|404)\/?$/.test(clean);
+  }
+  function getRecentTools() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(x => x && x.path && x.title && (LANG === 'en' ? x.path.startsWith('/en/') : !x.path.startsWith('/en/')));
+    } catch (_) { return []; }
+  }
+  function clearRecentTools() {
+    try { localStorage.removeItem(RECENT_KEY); } catch (_) {}
+  }
+  function recordCurrentTool() {
+    const path = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+    if (!isToolDetailPath(path)) return;
+    const h1 = document.querySelector('h1');
+    let title = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : document.title.split('|')[0].trim();
+    title = title.replace(/\s*202\d년\s*기준\s*$/, '').trim();
+    if (!title) return;
+    const cat = getCategory(path);
+    try {
+      const prev = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      const next = [{ path, title, cat }, ...(Array.isArray(prev) ? prev.filter(x => x && x.path !== path) : [])].slice(0, MAX_RECENT * 2);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    } catch (_) {}
+  }
+
+  let catalogPromise = null;
+  function loadCatalog() {
+    if (catalogPromise) return catalogPromise;
+    catalogPromise = fetch('/common/tool-titles.json')
+      .then(r => r.json())
+      .then(map => {
+        const items = [];
+        for (const [path, rawTitle] of Object.entries(map)) {
+          const isEnPath = path.startsWith('/en/');
+          if (LANG === 'en' ? !isEnPath : isEnPath) continue;
+          if (!isToolDetailPath(path)) continue;
+          const cat = getCategory(path);
+          const title = String(rawTitle).replace(/&amp;/g, '&');
+          const alias = SEARCH_ALIASES[path] || '';
+          items.push({
+            path, title, cat, catLabel: CAT_LABELS[cat] || cat,
+            haystack: (title + ' ' + (CAT_LABELS[cat] || '') + ' ' + path + ' ' + alias).toLowerCase()
+          });
+        }
+        return items;
+      })
+      .catch(() => []);
+    return catalogPromise;
+  }
+
+  let backdrop = null, inputEl = null, listEl = null, activeIdx = 0, currentItems = [];
+
+  function ensureModal() {
+    if (backdrop) return;
+    backdrop = document.createElement('div');
+    backdrop.className = 'ts-cmdk-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', T.searchTitle);
+    backdrop.innerHTML = `
+      <div class="ts-cmdk">
+        <div class="ts-cmdk-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" class="ts-cmdk-input" placeholder="${T.searchPlaceholder}" autocomplete="off" spellcheck="false">
+          <button type="button" class="ts-cmdk-esc">ESC</button>
+        </div>
+        <div class="ts-cmdk-list" role="listbox"></div>
+        <div class="ts-cmdk-foot">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> ${T.searchFootNav}  <kbd>Enter</kbd> ${T.searchFootOpen}</span>
+          <span>TAYSTUDIO</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    inputEl = backdrop.querySelector('.ts-cmdk-input');
+    listEl = backdrop.querySelector('.ts-cmdk-list');
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeSearch(); });
+    backdrop.querySelector('.ts-cmdk-esc').addEventListener('click', closeSearch);
+    inputEl.addEventListener('input', () => renderList(inputEl.value));
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeSearch(); return; }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (currentItems.length) { activeIdx = (activeIdx + 1) % currentItems.length; updateActive(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (currentItems.length) { activeIdx = (activeIdx - 1 + currentItems.length) % currentItems.length; updateActive(); }
+      } else if (e.key === 'Enter') {
+        const chosen = currentItems[activeIdx];
+        if (chosen) { e.preventDefault(); location.href = chosen.path; }
       }
     });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+
+  function updateActive() {
+    if (!listEl) return;
+    listEl.querySelectorAll('.ts-cmdk-item').forEach((el, idx) => {
+      const on = idx === activeIdx;
+      el.classList.toggle('is-active', on);
+      if (on) el.scrollIntoView({ block: 'nearest' });
+    });
   }
+
+  async function renderList(query) {
+    const catalog = await loadCatalog();
+    const q = (query || '').trim().toLowerCase();
+    const esc = window.TayStudio.escapeHtml;
+    let html = '';
+    currentItems = [];
+    if (!q) {
+      const recent = getRecentTools().slice(0, 4);
+      if (recent.length) {
+        html += `<div class="ts-cmdk-group">${T.searchRecent}</div>`;
+        for (const r of recent) {
+          const item = { path: r.path, title: r.title, catLabel: CAT_LABELS[r.cat] || '' };
+          currentItems.push(item);
+          html += `<a class="ts-cmdk-item" href="${esc(item.path)}" role="option"><span class="ts-cmdk-item-title">${esc(item.title)}</span><span class="ts-cmdk-cat">${esc(item.catLabel)}</span></a>`;
+        }
+      }
+      const recentSet = new Set(recent.map(r => r.path));
+      const pop = POPULAR_PATHS.map(p => catalog.find(c => c.path === p)).filter(c => c && !recentSet.has(c.path));
+      if (pop.length) {
+        html += `<div class="ts-cmdk-group">${T.searchPopular}</div>`;
+        for (const item of pop) {
+          currentItems.push(item);
+          html += `<a class="ts-cmdk-item" href="${esc(item.path)}" role="option"><span class="ts-cmdk-item-title">${esc(item.title)}</span><span class="ts-cmdk-cat">${esc(item.catLabel)}</span></a>`;
+        }
+      }
+    } else {
+      const terms = q.split(/\s+/).filter(Boolean);
+      const matched = catalog.filter(c => terms.every(t => c.haystack.includes(t))).slice(0, 20);
+      if (!matched.length) html = `<div class="ts-cmdk-empty">${T.searchEmpty}</div>`;
+      else {
+        html += `<div class="ts-cmdk-group">${T.searchResults} (${matched.length})</div>`;
+        for (const item of matched) {
+          currentItems.push(item);
+          html += `<a class="ts-cmdk-item" href="${esc(item.path)}" role="option"><span class="ts-cmdk-item-title">${esc(item.title)}</span><span class="ts-cmdk-cat">${esc(item.catLabel)}</span></a>`;
+        }
+      }
+    }
+    listEl.innerHTML = html;
+    activeIdx = 0;
+    updateActive();
+  }
+
+  function openSearch(initialQuery) {
+    ensureModal();
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (typeof initialQuery === 'string') inputEl.value = initialQuery;
+    renderList(inputEl.value);
+    setTimeout(() => { inputEl.focus(); inputEl.select(); }, 20);
+  }
+  function closeSearch() {
+    if (!backdrop) return;
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-open-search]')) { e.preventDefault(); openSearch(''); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      if (backdrop && backdrop.classList.contains('open')) closeSearch();
+      else openSearch('');
+    } else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (document.getElementById('toolSearch')) return;
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      e.preventDefault();
+      openSearch('');
+    }
+  });
+
+  function attachResultCopyButtons() {
+    document.querySelectorAll('.result').forEach((box) => {
+      if (!box.querySelector('.result-value') || box.querySelector('.ts-result-copy, [data-copy-btn]')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ts-result-copy';
+      btn.innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>${T.copyResult}</span>`;
+      btn.addEventListener('click', () => {
+        const lines = [];
+        const h1 = document.querySelector('h1');
+        if (h1) lines.push(h1.textContent.replace(/\s+/g, ' ').trim());
+        const lbl = box.querySelector('.result-label'), val = box.querySelector('.result-value'), sub = box.querySelector('.result-sub');
+        if (lbl && val) lines.push(`${lbl.textContent.trim()}: ${val.textContent.trim()}`);
+        else if (val) lines.push(val.textContent.trim());
+        if (sub && sub.textContent.trim()) lines.push(sub.textContent.trim());
+        box.querySelectorAll('.breakdown-row').forEach((row) => {
+          const rLbl = row.querySelector('.label')?.textContent?.trim(), rVal = row.querySelector('.value')?.textContent?.trim();
+          if (rLbl && rVal) lines.push(`- ${rLbl}: ${rVal}`);
+        });
+        const text = lines.join('\n');
+        if (!text) return;
+        navigator.clipboard?.writeText(text).then(() => {
+          btn.classList.add('copied');
+          btn.querySelector('span').textContent = T.copiedResult;
+          window.TayStudio?.showToast?.(T.copiedToast, { duration: 1800 });
+          setTimeout(() => { btn.classList.remove('copied'); btn.querySelector('span').textContent = T.copyResult; }, 1800);
+        }).catch(() => {});
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  // 깔끔한 Lucide 라인 SVG + 비비드 시맨틱 컬러 매핑 (도구 성격별 직관적 구분)
+  const ICON_MAP = {
+    // 부동산 (amber/orange)
+    'tools/brokerage': ['handshake', 'amber'], 'tools/acqtax': ['house-plus', 'orange'],
+    'tools/property-tax': ['building-2', 'amber'], 'tools/comp-property': ['landmark', 'orange'],
+    'tools/capgain': ['house', 'amber'], 'tools/rent-convert': ['arrow-left-right', 'orange'],
+    // 금융·세금 (blue/sky/teal/emerald)
+    'tools/salary': ['won-bill', 'blue'], 'tools/year-end': ['refund-won', 'sky'],
+    'tools/comprehensive': ['receipt', 'blue'], 'tools/vat': ['percent', 'indigo'],
+    'tools/inheritance': ['scroll', 'violet'], 'tools/gifttax': ['gift', 'pink'],
+    'tools/insurance': ['shield-check', 'teal'], 'tools/loan': ['landmark', 'blue'],
+    'tools/savings': ['piggy-bank', 'emerald'], 'tools/compound': ['trending-up', 'emerald'],
+    // 근로·고용 (indigo/sky)
+    'tools/hourly': ['clock', 'indigo'], 'tools/weekly-pay': ['calendar-check', 'blue'],
+    'tools/annual-leave': ['palmtree', 'teal'], 'tools/severance': ['briefcase', 'indigo'],
+    'tools/unemployment': ['door-open', 'sky'], 'tools/parental-leave': ['baby', 'pink'],
+    // 임신·육아 (pink/rose)
+    'tools/pregnancy': ['calendar-heart', 'pink'], 'tools/ovulation': ['calendar-days', 'rose'],
+    'tools/baby-formula': ['milk', 'sky'], 'tools/baby-clothes': ['shirt', 'pink'],
+    'tools/growth': ['chart-line', 'violet'], 'tools/baby-names': ['sparkles', 'pink'],
+    // 자동차 (sky/cyan)
+    'tools/cartax': ['car-front', 'sky'], 'tools/cartax-yearly': ['car', 'cyan'],
+    // 건강 (emerald/rose/orange)
+    'tools/bmi': ['scale', 'emerald'], 'tools/calorie': ['flame', 'orange'],
+    'tools/body-fat': ['ruler', 'teal'], 'tools/ideal-weight': ['weight', 'emerald'],
+    'tools/heart-rate': ['heart-pulse', 'rose'],
+    // 디지털·기기 (cyan/indigo)
+    'tools/storage': ['hard-drive', 'cyan'], 'tools/monitor': ['monitor', 'indigo'],
+    // 생활 (violet/amber)
+    'tools/age': ['cake', 'pink'], 'tools/dday': ['calendar-clock', 'violet'],
+    // 이미지 (기능이 바로 보이는 커스텀 픽토그램)
+    'image/compress': ['img-compress', 'blue'], 'image/resize': ['scaling', 'indigo'],
+    'image/format-convert': ['img-convert', 'sky'], 'image/heic-to-jpg': ['heic-jpg', 'cyan'],
+    'image/crop': ['crop', 'violet'], 'image/merge': ['grid-3x3', 'indigo'],
+    'image/watermark': ['stamp', 'amber'], 'image/mosaic': ['mosaic-grid', 'rose'],
+    'image/id-photo': ['id-portrait', 'blue'], 'image/qr-gen': ['qr-code', 'emerald'],
+    'image/qr-scan': ['scan-line', 'teal'], 'image/ocr': ['scan-text', 'sky'],
+    'image/bg-remove': ['bg-cutout', 'pink'], 'image/exif-remove': ['map-pin-off', 'rose'],
+    'image/gif-compress': ['gif-compress', 'orange'], 'image/photo-to-gif': ['gif-badge', 'amber'],
+    'image/color-picker': ['pipette', 'violet'], 'image/favicon-gen': ['favicon-tab', 'pink'],
+    // PDF (성격별 컬러 구분)
+    'pdf/pdf-merge': ['files', 'rose'], 'pdf/pdf-split': ['split', 'orange'],
+    'pdf/pdf-edit': ['file-pen', 'blue'], 'pdf/pdf-stamp': ['stamp', 'violet'],
+    'pdf/img-to-pdf': ['file-image', 'sky'], 'pdf/pdf-to-image': ['file-output', 'cyan'],
+    'pdf/pdf-encrypt': ['lock', 'amber'], 'pdf/pdf-unlock': ['lock-open', 'emerald'],
+    'pdf/pdf-esign': ['signature', 'indigo'], 'pdf/pdf-annotate': ['highlighter', 'pink'],
+    // 텍스트 (기능 대변 픽토그램)
+    'text/counter': ['text-count', 'emerald'], 'text/kbd-convert': ['ko-en', 'blue'],
+    'text/sns-format': ['hash', 'pink'], 'text/symbols': ['symbols-stars', 'amber'],
+    'text/ascii-banner': ['case-upper', 'violet'],
+    // 동영상
+    'video/compress': ['shrink', 'amber'], 'video/trim': ['scissors', 'rose'],
+    'video/rotate': ['rotate-cw', 'blue'], 'video/to-gif': ['gif-badge', 'violet'],
+    'video/to-mp3': ['music', 'emerald'],
+  };
+  const CAT_DEFAULT_ICON = { tools: 'calculator', image: 'image', pdf: 'pdf-badge', text: 'text-count', video: 'video-play' };
+
+  function makeUseSvg(id) {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="/common/icons.svg?v=3#${id}"/></svg>`;
+  }
+
+  function upgradePageIcons() {
+    document.querySelectorAll('.tool-card, .featured-card').forEach((card) => {
+      const iconEl = card.querySelector('.icon');
+      if (!iconEl || iconEl.querySelector('svg')) return;
+      try {
+        const u = new URL(card.getAttribute('href') || '', location.href);
+        const clean = u.pathname.replace(/^\/en\//, '/').replace(/^\/|\/$/g, '');
+        const cat = clean.split('/')[0];
+        const entry = ICON_MAP[clean];
+        const sym = entry ? entry[0] : CAT_DEFAULT_ICON[cat];
+        // 허브 내부는 카테고리 단일 브랜드 톤(ic-tools / ic-image / ic-pdf / ic-text / ic-video)으로 통일
+        const tone = CAT_DEFAULT_ICON[cat] ? cat : (entry ? entry[1] : 'tools');
+        if (sym) {
+          iconEl.innerHTML = makeUseSvg(sym);
+          if (tone) iconEl.classList.add('ic-' + tone);
+        }
+      } catch (_) {}
+    });
+    // 2) 허브 검색 아이콘
+    document.querySelectorAll('.tool-search .ts-icon').forEach((el) => {
+      if (!el.querySelector('svg')) el.innerHTML = makeUseSvg('search');
+    });
+    // 3) 프라이버시 안내 자물쇠 아이콘
+    document.querySelectorAll('.privacy-box .icon').forEach((el) => {
+      if (!el.querySelector('svg')) el.innerHTML = makeUseSvg('shield-check');
+    });
+    // 4) 파일 드롭존 아이콘
+    document.querySelectorAll('.file-drop-zone .drop-icon').forEach((el) => {
+      if (!el.querySelector('svg')) el.innerHTML = makeUseSvg('upload');
+    });
+    // 5) 시즌 배너 아이콘
+    document.querySelectorAll('.season-banner .icon').forEach((el) => {
+      if (!el.querySelector('svg')) el.innerHTML = makeUseSvg('calendar-days');
+    });
+  }
+
+  window.TayStudio = window.TayStudio || {};
+  window.TayStudio.openSearch = openSearch;
+  window.TayStudio.getRecentTools = getRecentTools;
+  window.TayStudio.clearRecentTools = clearRecentTools;
+  window.TayStudio.loadCatalog = loadCatalog;
+
+  function onReady() { recordCurrentTool(); attachResultCopyButtons(); upgradePageIcons(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady);
+  else onReady();
 })();
 
 class SiteFooter extends HTMLElement {
@@ -897,19 +1332,24 @@ class SiteFooter extends HTMLElement {
     const termsHref = LANG === 'en' ? `${BASE}/en/terms/` : `${BASE}/terms/`;
     const sitemapHref = LANG === 'en' ? `${BASE}/en/sitemap/` : `${BASE}/sitemap/`;
     const sitemapLabel = LANG === 'en' ? 'Site Map' : '사이트맵';
+    const blogHref = LANG === 'en' ? `${BASE}/blog/en/` : `${BASE}/blog/ko/`;
+    const blogLabel = LANG === 'en' ? 'Blog' : '블로그';
     this.innerHTML = `
-      <footer style="margin-top:48px;padding:32px 20px;border-top:1px solid var(--border);text-align:center;color:var(--muted)">
-        <div style="font-size:13px;margin-bottom:18px">
-          <a href="${aboutHref}" style="color:var(--muted);text-decoration:none;margin:0 8px">${T.about}</a>
-          ·
-          <a href="${privacyHref}" style="color:var(--muted);text-decoration:none;margin:0 8px">${T.privacy}</a>
-          ·
-          <a href="${termsHref}" style="color:var(--muted);text-decoration:none;margin:0 8px">${T.terms}</a>
-          ·
-          <a href="${sitemapHref}" style="color:var(--muted);text-decoration:none;margin:0 8px">${sitemapLabel}</a>
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <div class="site-footer-links">
+            <a href="${aboutHref}">${T.about}</a>
+            <a href="${blogHref}">${blogLabel}</a>
+            <a href="${privacyHref}">${T.privacy}</a>
+            <a href="${termsHref}">${T.terms}</a>
+            <a href="${sitemapHref}">${sitemapLabel}</a>
+          </div>
+          <div class="site-footer-meta">
+            <span>${T.footerNote}</span>
+            <span>|</span>
+            <span>© 2026 TAYSTUDIO</span>
+          </div>
         </div>
-        <div style="font-size:13px">${T.footerNote}</div>
-        <div style="font-size:12px;margin-top:10px;opacity:.7">© 2026 TAYSTUDIO. All Rights Reserved.</div>
       </footer>
     `;
   }
@@ -1194,4 +1634,180 @@ if (document.readyState === 'loading') {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initToolAd);
   else initToolAd();
+})();
+
+/* ── 도구 하단 줄글 가이드(.tool-article) & 출처(.sources) 자동 카드·아코디언 정리 ──
+   SEO/AdSense용 DOM·<h2> 구조는 100% 유지하면서, 긴 줄글 나열을 깔끔한 카드형 아코디언으로 정돈.
+   - 연속된 에디토리얼 .tool-article 2개 이상: 1개 통합 카드로 묶고 첫 항목만 기본 펼침 + 모두 펼치기 버튼
+   - 단독 .tool-article 1개: 깔끔한 카드 스타일(.ts-guide-solo)
+   - 관련 도구(.related-calc) 및 제휴(.aff-grid/.partner-disclosure) 섹션은 제외(항상 노출)
+   - 도구 페이지 하단 .sources(출처)는 검증일을 헤더에 노출한 컴팩트 접힘 카드로 정리 ── */
+(function enhanceToolGuides() {
+  function run() {
+    try {
+      const main = document.querySelector('main');
+      if (!main) return;
+      // 허브·홈·블로그·법적 페이지는 제외하고 개별 도구 페이지에만 적용
+      const p = location.pathname;
+      if (p === '/' || p === '/en/' || p.indexOf('/blog') === 0) return;
+      if (main.querySelector('.hub-grid, .tool-grid')) return;
+
+      const isEn = LANG === 'en';
+      const isGuideSection = (el) => {
+        if (!el || el.tagName !== 'SECTION' || !el.classList.contains('tool-article')) return false;
+        if (el.dataset.tsGuideDone) return false;
+        if (el.querySelector('.related-calc, .aff-grid, .partner-disclosure')) return false;
+        const h2 = el.querySelector(':scope > h2');
+        if (!h2) return false;
+        return true;
+      };
+
+      // 연속된 가이드 섹션 묶기 (중간에 <style>이 끼어 있어도 같은 묶음으로 허용)
+      const runs = [];
+      let cur = [];
+      for (const child of Array.from(main.children)) {
+        if (isGuideSection(child)) {
+          cur.push(child);
+        } else if (child.tagName === 'STYLE' && cur.length) {
+          continue;
+        } else {
+          if (cur.length) { runs.push(cur); cur = []; }
+        }
+      }
+      if (cur.length) runs.push(cur);
+
+      const openItem = (sec, open) => {
+        const btn = sec.querySelector(':scope > .ts-guide-h2 > .ts-guide-btn');
+        const panel = sec.querySelector(':scope > .ts-guide-panel');
+        if (!btn || !panel) return;
+        sec.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.hidden = !open;
+      };
+
+      runs.forEach((group) => {
+        if (group.length === 1) {
+          group[0].classList.add('ts-guide-solo');
+          group[0].dataset.tsGuideDone = '1';
+          return;
+        }
+
+        const wrap = document.createElement('div');
+        wrap.className = 'ts-guide-group';
+
+        const head = document.createElement('div');
+        head.className = 'ts-guide-group-head';
+        head.innerHTML =
+          `<span class="ts-guide-group-title">${isEn ? 'Guide & Reference' : '이용 가이드 & 참고 자료'}` +
+          `<span class="ts-guide-group-count">${isEn ? group.length : group.length + '개'}</span></span>` +
+          `<button type="button" class="ts-guide-toggle-all">${isEn ? 'Expand all' : '모두 펼치기'}</button>`;
+        wrap.appendChild(head);
+
+        const first = group[0];
+        first.parentNode.insertBefore(wrap, first);
+
+        const toggleAllBtn = head.querySelector('.ts-guide-toggle-all');
+        const syncToggleAllLabel = () => {
+          const allOpen = group.every(s => s.classList.contains('is-open'));
+          toggleAllBtn.textContent = allOpen
+            ? (isEn ? 'Collapse all' : '모두 접기')
+            : (isEn ? 'Expand all' : '모두 펼치기');
+        };
+
+        group.forEach((sec, idx) => {
+          sec.dataset.tsGuideDone = '1';
+          sec.classList.add('ts-guide-item');
+          const h2 = sec.querySelector(':scope > h2');
+          const isWarn = sec.classList.contains('callout-warn');
+
+          const panel = document.createElement('div');
+          panel.className = 'ts-guide-panel';
+          while (h2.nextSibling) panel.appendChild(h2.nextSibling);
+
+          const titleHtml = h2.innerHTML;
+          h2.className = 'ts-guide-h2';
+          h2.innerHTML = '';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ts-guide-btn';
+          btn.innerHTML =
+            `<span class="ts-guide-title-wrap">` +
+            (isWarn ? `<span class="ts-guide-warn-pill">${isEn ? 'Note' : '주의'}</span>` : '') +
+            `<span>${titleHtml}</span></span>` +
+            `<span class="ts-guide-icon" aria-hidden="true"></span>`;
+          h2.appendChild(btn);
+          sec.appendChild(panel);
+          wrap.appendChild(sec);
+
+          openItem(sec, idx === 0);
+          btn.addEventListener('click', () => {
+            openItem(sec, !sec.classList.contains('is-open'));
+            syncToggleAllLabel();
+          });
+        });
+
+        toggleAllBtn.addEventListener('click', () => {
+          const allOpen = group.every(s => s.classList.contains('is-open'));
+          group.forEach((sec, idx) => openItem(sec, allOpen ? idx === 0 : true));
+          syncToggleAllLabel();
+        });
+        syncToggleAllLabel();
+      });
+
+      // 출처(.sources) 컴팩트 접힘 카드 (항목 2개 이상일 때만 접어 깔끔하게)
+      const src = main.querySelector('section.sources');
+      if (src && !src.dataset.tsSrcDone) {
+        const items = src.querySelectorAll('li');
+        const h2 = src.querySelector(':scope > h2');
+        if (h2 && items.length >= 2) {
+          src.dataset.tsSrcDone = '1';
+          src.classList.add('ts-src-collapsible');
+          const updated = src.querySelector(':scope > .updated');
+          const metaText = updated ? updated.textContent.trim().replace(/\s*·\s*/g, ' | ') : '';
+
+          const panel = document.createElement('div');
+          panel.className = 'ts-src-panel';
+          while (h2.nextSibling) panel.appendChild(h2.nextSibling);
+          if (updated) updated.remove();
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ts-src-btn';
+          btn.setAttribute('aria-expanded', 'false');
+          btn.innerHTML =
+            `<span class="ts-src-head-left">` +
+            `<span class="ts-src-title">${h2.textContent.trim()}</span>` +
+            (metaText ? `<span class="ts-src-meta">${metaText}</span>` : '') +
+            `</span><span class="ts-guide-icon" aria-hidden="true"></span>`;
+
+          h2.className = 'ts-guide-h2';
+          h2.innerHTML = '';
+          h2.appendChild(btn);
+          src.appendChild(panel);
+          panel.hidden = true;
+
+          btn.addEventListener('click', () => {
+            const open = !src.classList.contains('is-open');
+            src.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            panel.hidden = !open;
+          });
+        }
+      }
+
+      // 해시 링크(#id)가 접힌 가이드 안에 있으면 자동으로 펼쳐주기
+      const openHashTarget = () => {
+        if (!location.hash) return;
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target) return;
+        const item = target.closest('.ts-guide-item');
+        if (item && !item.classList.contains('is-open')) openItem(item, true);
+      };
+      openHashTarget();
+      window.addEventListener('hashchange', openHashTarget);
+    } catch (_) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
 })();
