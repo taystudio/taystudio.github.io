@@ -1,24 +1,13 @@
 /**
  * Background Remover — 2 modes:
- *   1. Photo / People: @imgly/background-removal v1.7 ISNet ML model (AGPL/Commercial).
- *      - Model quality choice: quint8 (44MB) / fp16 (88MB) / fp32 (176MB)
+ *   1. Photo / People: MediaPipe Selfie Segmenter (Apache-2.0, runs locally in browser).
  *   2. Logo / Graphic: canvas chroma key — pixel-level background color removal.
  *      - tolerance slider + auto-detect / manual background color
  *      - Accurate on white background + gray/black text/logos. Preserves anti-aliasing soft alpha.
  *
- * Last verified: 2026-06-01 (chroma key mode added)
+ * Last verified: 2026-12-21 (MediaPipe-only engine)
  */
 
-/* ===================== Background-removal AI engine adapter =====================
- * Abstracts the AI cutout engine for Photo/People mode so it can be swapped.
- * Switch by changing the single ACTIVE_AI_ENGINE line below.
- *
- *   'mediapipe' — MediaPipe Selfie Segmenter (Apache-2.0, people-focused). Default.
- *   'imgly'     — @imgly/background-removal (AGPL-3.0/Commercial, general). Legacy.
- *
- * Both engines load lazily — only the selected engine's code/model is downloaded.
- * (Logo/Graphic uses a separate chroma-key path, unrelated to this adapter.)
- * ================================================================================ */
 const ACTIVE_AI_ENGINE = 'mediapipe';
 
 // --- MediaPipe Selfie Segmenter (Apache-2.0 code + weights, people-focused) ---
@@ -73,18 +62,6 @@ const AI_ENGINES = {
       bitmap.close && bitmap.close();
       progress && progress('compute:mediapipe', 100, 100);
       return await new Promise(r => canvas.toBlob(r, 'image/png'));
-    }
-  },
-  imgly: {
-    label: '@imgly/background-removal (AGPL)',
-    async remove(file, { quality, progress } = {}) {
-      const { removeBackground } = await import('/image/vendor/imgly-bg-remove.mjs?v=2026-05-22b');
-      return await removeBackground(file, {
-        model: quality || 'isnet_fp16',
-        output: { format: 'image/png', quality: 0.9 },
-        publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
-        progress
-      });
     }
   }
 };

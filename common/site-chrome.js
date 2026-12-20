@@ -16,7 +16,6 @@
   const hosts = [
     'https://www.googletagmanager.com',
     'https://static.cloudflareinsights.com',
-    'https://cdn.staticimgly.com',
     'https://esm.sh',
   ];
   hosts.forEach(host => {

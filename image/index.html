@@ -267,7 +267,7 @@
             <li><b>QR 생성</b>: qrcode-generator</li>
             <li><b>QR 인식</b>: jsQR (카메라 스캔 + 이미지 디코드)</li>
             <li><b>OCR (한국어, 영어, 한자, 중국어, 일본어)</b>: Tesseract.js v5 WASM</li>
-            <li><b>배경 제거 (AI)</b>: img.ly Background Removal (ONNX Runtime Web)</li>
+            <li><b>배경 제거 (AI)</b>: Google MediaPipe Selfie Segmenter (Apache-2.0)</li>
             <li><b>WebP/AVIF 변환</b>: Canvas toBlob (브라우저 기본 인코더)</li>
             <li><b>EXIF 제거</b>: piexifjs 분석 + Canvas 재인코딩</li>
           </ul>
@@ -301,7 +301,7 @@
         <li><b>Tesseract.js</b> (Apache 2.0) / <a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noopener">tesseract.projectnaptha.com</a></li>
         <li><b>heic2any</b> (Mozilla libheif 기반) / <a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">github.com/alexcorvi/heic2any</a></li>
         <li><b>jsQR</b> (Apache 2.0) / <a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/cozmo/jsQR</a></li>
-        <li><b>img.ly Background Removal</b> (AGPL/Commercial) / <a href="https://img.ly/showcases/cesdk/web/background-removal/web" target="_blank" rel="noopener">img.ly</a></li>
+        <li><b>MediaPipe (tasks-vision)</b> (Apache 2.0) / <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter" target="_blank" rel="noopener">Google MediaPipe</a></li>
         <li><b>piexifjs (EXIF 처리)</b> (MIT) / <a href="https://github.com/hMatoba/piexifjs" target="_blank" rel="noopener">github.com/hMatoba/piexifjs</a></li>
         <li><b>WebP/AVIF 스펙</b> / <a href="https://www.w3.org/TR/png/" target="_blank" rel="noopener">W3C</a>, <a href="https://aomediacodec.github.io/av1-avif/" target="_blank" rel="noopener">AOMedia AV1</a></li>
       </ul>
@@ -311,7 +311,7 @@
       <h2>자주 묻는 질문</h2>
       <details>
         <summary>업로드한 파일이 정말 외부로 안 가나요?</summary>
-        <div class="answer">네. 모든 처리는 브라우저 안의 JavaScript와 WebAssembly로만 돌아갑니다. 이미지 압축은 Canvas API, OCR은 Tesseract.js, 배경 제거는 ONNX Runtime Web으로 동작해 운영자도 파일 내용을 볼 수 없습니다. 첫 실행 시 OCR 언어 파일과 배경 제거 모델만 CDN에서 내려받습니다.</div>
+        <div class="answer">네. 모든 처리는 브라우저 안의 JavaScript와 WebAssembly로만 돌아갑니다. 이미지 압축은 Canvas API, OCR은 Tesseract.js, 배경 제거는 MediaPipe WASM으로 동작해 운영자도 파일 내용을 볼 수 없습니다. 첫 실행 시 OCR 언어 파일과 배경 제거 모델만 CDN에서 내려받습니다.</div>
       </details>
       <details>
         <summary>한국어 OCR 정확도는 어느 정도인가요?</summary>

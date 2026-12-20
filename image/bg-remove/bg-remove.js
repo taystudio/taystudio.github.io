@@ -1,24 +1,13 @@
 /**
  * 배경 제거 (누끼) — 2 모드:
- *   1. 사진·인물 (Photo): @imgly/background-removal v1.7 ISNet ML 모델 (AGPL/Commercial).
- *      - 모델 품질 선택: quint8 (44MB) / fp16 (88MB) / fp32 (176MB)
+ *   1. 사진·인물 (Photo): MediaPipe Selfie Segmenter (Apache-2.0, 브라우저 로컬 실행).
  *   2. 로고·그래픽 (Logo): canvas chroma key — 픽셀 단위 배경 색 제거.
  *      - tolerance 슬라이더 + 배경 색상 자동 감지 / 수동 선택
  *      - 흰 배경 + 회색·검은 텍스트·로고에 정확. 안티에일리어싱 점진적 알파 보존.
  *
- * 최종 검증: 2026-06-01 (chroma key 모드 추가)
+ * 최종 검증: 2026-12-21 (MediaPipe 단독 엔진으로 정리)
  */
 
-/* ===================== 배경 제거 AI 엔진 어댑터 =====================
- * 사진·인물 모드의 AI 누끼 엔진을 교체 가능하게 추상화.
- * 전환은 아래 ACTIVE_AI_ENGINE 한 줄만 바꾸면 됨.
- *
- *   'mediapipe' — MediaPipe Selfie Segmenter (Apache-2.0, 인물 전용). 기본.
- *   'imgly'     — @imgly/background-removal (AGPL-3.0/Commercial, 범용). 레거시.
- *
- * 두 엔진 모두 lazy 로드 — 선택된 엔진의 코드·모델만 내려받음.
- * (로고·그래픽은 별도 chroma key 경로라 이 어댑터와 무관)
- * ================================================================= */
 const ACTIVE_AI_ENGINE = 'mediapipe';
 
 // --- MediaPipe Selfie Segmenter (Apache-2.0 코드+가중치, 인물 전용) ---
@@ -73,18 +62,6 @@ const AI_ENGINES = {
       bitmap.close && bitmap.close();
       progress && progress('compute:mediapipe', 100, 100);
       return await new Promise(r => canvas.toBlob(r, 'image/png'));
-    }
-  },
-  imgly: {
-    label: '@imgly/background-removal (AGPL)',
-    async remove(file, { quality, progress } = {}) {
-      const { removeBackground } = await import('/image/vendor/imgly-bg-remove.mjs?v=2026-05-22b');
-      return await removeBackground(file, {
-        model: quality || 'isnet_fp16',
-        output: { format: 'image/png', quality: 0.9 },
-        publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
-        progress
-      });
     }
   }
 };

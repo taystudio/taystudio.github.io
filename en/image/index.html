@@ -267,7 +267,7 @@
             <li><b>QR generation</b>: qrcode-generator</li>
             <li><b>QR scanning</b>: jsQR (camera and image decode)</li>
             <li><b>OCR (EN/KO/ZH/JA)</b>: Tesseract.js v5 WASM</li>
-            <li><b>Background removal (AI)</b>: img.ly Background Removal (ONNX Runtime Web)</li>
+            <li><b>Background removal (AI)</b>: Google MediaPipe Selfie Segmenter (Apache-2.0)</li>
             <li><b>WebP/AVIF</b>: Canvas toBlob (browser-native encoder)</li>
             <li><b>EXIF removal</b>: piexifjs analysis + canvas re-encode (strips all metadata)</li>
           </ul>
@@ -301,7 +301,7 @@
         <li><b>Tesseract.js</b>: Apache 2.0 / <a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noopener">tesseract.projectnaptha.com</a></li>
         <li><b>heic2any</b>: Mozilla libheif / <a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">github.com/alexcorvi/heic2any</a></li>
         <li><b>jsQR</b>: Apache 2.0 / <a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/cozmo/jsQR</a></li>
-        <li><b>img.ly Background Removal</b>: AGPL/Commercial / <a href="https://img.ly/" target="_blank" rel="noopener">img.ly</a></li>
+        <li><b>MediaPipe (tasks-vision)</b>: Apache 2.0 / <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter" target="_blank" rel="noopener">Google MediaPipe</a></li>
         <li><b>piexifjs (EXIF)</b>: MIT / <a href="https://github.com/hMatoba/piexifjs" target="_blank" rel="noopener">github.com/hMatoba/piexifjs</a></li>
       </ul>
     </section>
@@ -310,7 +310,7 @@
       <h2>Frequently Asked Questions</h2>
       <details>
         <summary>Are uploaded files really not sent to any server?</summary>
-        <div class="answer">Correct. All processing happens with JavaScript and WebAssembly in your browser. Image compression uses the canvas API, OCR uses Tesseract.js (WASM), and background removal uses ONNX Runtime Web (WASM). Even the site operator cannot see your files. Only the OCR training data and background-removal AI model are downloaded on first use.</div>
+        <div class="answer">Correct. All processing happens with JavaScript and WebAssembly in your browser. Image compression uses the canvas API, OCR uses Tesseract.js (WASM), and background removal uses MediaPipe (WASM). Even the site operator cannot see your files. Only the OCR training data and background-removal model are downloaded on first use.</div>
       </details>
       <details>
         <summary>How accurate is OCR?</summary>

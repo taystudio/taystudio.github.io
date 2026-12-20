@@ -176,7 +176,7 @@
 ## Tech Stack
 
 - 100% 정적 사이트 (GitHub Pages)
-- 모든 파일 처리 브라우저 내부 (Canvas API + WebAssembly: pdf-lib, ffmpeg.wasm, Tesseract.js, ONNX Runtime Web)
+- 모든 파일 처리 브라우저 내부 (Canvas API + WebAssembly: pdf-lib, ffmpeg.wasm, Tesseract.js, MediaPipe)
 - 외부 서버 파일 전송 0
 - IndexNow ping (Bing·Yandex·Naver·Seznam)
 - AdSense 적용 검토 중 (현재 광고 비표시)
