@@ -11,7 +11,7 @@
  * 이전 = `/tools/sw.js` (scope `./tools/`)만 동작. 사이트 4 카테고리 확장 후 root scope로 통합.
  */
 
-const CACHE_VERSION = 'taystudio-v29';  // v27: 전수 아이콘 점검(?v=3) + 다크 대비 보정 + #what-is 폭 통일. v26: 커스텀 플랫 아이콘.
+const CACHE_VERSION = 'taystudio-v30';  // v27: 전수 아이콘 점검(?v=3) + 다크 대비 보정 + #what-is 폭 통일. v26: 커스텀 플랫 아이콘.
 
 // install 시 즉시 캐시 — 루트 + 5 카테고리 hub + about + 공용 자산. 도구별 페이지·vendor는 navigate 시 자연 캐싱
 const STATIC_ASSETS = [
@@ -59,6 +59,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
+  // 로컬 개발 서버(localhost/127.0.0.1)에서는 캐싱 우회 — 수정 즉시 반영
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return;
 
   // 외부 도메인은 캐싱 제외 (광고·jsdelivr·esm.sh 등)
   const url = new URL(req.url);

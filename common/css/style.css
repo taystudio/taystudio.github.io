@@ -123,7 +123,7 @@ site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  min-height: 58px;
+  min-height: 66px;
   background: var(--header-bg);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
@@ -138,7 +138,7 @@ site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 24px;
+  padding: 16px 28px;
   background: transparent;
   border-bottom: none;
   gap: 12px;
@@ -151,27 +151,27 @@ site-header {
 }
 
 .site-header .logo {
-  font-size: 16.5px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.025em;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .site-nav {
   display: flex;
-  gap: 2px;
+  gap: 4px;
   align-items: center;
   flex-wrap: nowrap;
 }
 
 .site-nav .nav-link {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--muted);
-  padding: 6px 11px;
+  padding: 7px 12px;
   border-radius: 8px;
   transition: color .15s, background .15s;
   white-space: nowrap;
@@ -191,12 +191,12 @@ site-header {
 /* 헤더 글로벌 검색 버튼 */
 .nav-search-btn {
   width: auto;
-  height: 30px;
-  padding: 0 9px 0 10px;
+  height: 34px;
+  padding: 0 10px 0 11px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted);
   background: var(--surface-2);
@@ -211,28 +211,28 @@ site-header {
   border-color: var(--border-strong);
   background: var(--card);
 }
-.nav-search-btn svg { width: 13.5px; height: 13.5px; flex-shrink: 0; opacity: .75; }
+.nav-search-btn svg { width: 14.5px; height: 14.5px; flex-shrink: 0; opacity: .75; }
 .nav-search-kbd {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--muted);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 1px 4px;
+  padding: 1px 5px;
   line-height: 1.3;
 }
 
 /* lang-toggle + theme-toggle 공통 base */
 .site-nav .lang-toggle,
 .site-nav .theme-toggle {
-  height: 30px;
-  padding: 0 9px;
+  height: 34px;
+  padding: 0 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1;
   color: var(--muted);
@@ -246,8 +246,8 @@ site-header {
   margin-left: 0;
   transition: color .15s, border-color .15s, background .15s;
 }
-.site-nav .theme-toggle { width: 30px; padding: 0; }
-.site-nav .theme-toggle svg { width: 14.5px; height: 14.5px; display: block; }
+.site-nav .theme-toggle { width: 34px; padding: 0; }
+.site-nav .theme-toggle svg { width: 15.5px; height: 15.5px; display: block; }
 .site-nav .lang-toggle:hover,
 .site-nav .theme-toggle:hover {
   color: var(--text);
@@ -2332,9 +2332,9 @@ h1, h2 { letter-spacing: -0.03em; font-weight: 800; }
 
 .r-logomark {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; border-radius: 8px; flex: none;
+  width: 32px; height: 32px; border-radius: 9px; flex: none;
   background: linear-gradient(135deg, #2563eb 0%, #3b82f6 60%, #60a5fa 100%);
-  color: #fff; font-weight: 800; font-size: 15px; line-height: 1; letter-spacing: -0.02em;
+  color: #fff; font-weight: 800; font-size: 17px; line-height: 1; letter-spacing: -0.02em;
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
 }
 
@@ -2463,7 +2463,9 @@ button[type="submit"], form > button {
   background: transparent; border: none; border-top: 1px solid var(--border);
   border-radius: 0; padding: 14px 2px 0; margin-top: 24px; color: var(--muted); font-size: 12.5px;
 }
-.site-nav .nav-studios-trigger { height: 30px; border-radius: 8px; padding: 0 9px; font-size: 12px; }
+@media (min-width: 601px) {
+  .site-nav .nav-studios-trigger { height: 34px; border-radius: 8px; padding: 0 10px; font-size: 12.5px; }
+}
 .site-nav .nav-studios-trigger:hover, .site-nav .nav-studios.open .nav-studios-trigger { transform: none; }
 
 /* 허브 상황별 추천 2열 그리드 */
