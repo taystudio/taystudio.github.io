@@ -11,7 +11,7 @@
  * 이전 = `/tools/sw.js` (scope `./tools/`)만 동작. 사이트 4 카테고리 확장 후 root scope로 통합.
  */
 
-const CACHE_VERSION = 'taystudio-v30';  // v27: 전수 아이콘 점검(?v=3) + 다크 대비 보정 + #what-is 폭 통일. v26: 커스텀 플랫 아이콘.
+const CACHE_VERSION = 'taystudio-v31';  // v31: sw.js url 선언 순서 수정 + /_stats/ 캐시 우회 명시.
 
 // install 시 즉시 캐시 — 루트 + 5 카테고리 hub + about + 공용 자산. 도구별 페이지·vendor는 navigate 시 자연 캐싱
 const STATIC_ASSETS = [
@@ -60,12 +60,13 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // 로컬 개발 서버(localhost/127.0.0.1)에서는 캐싱 우회 — 수정 즉시 반영
-  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return;
-
-  // 외부 도메인은 캐싱 제외 (광고·jsdelivr·esm.sh 등)
+  // URL 파싱 먼저 수행 (외부 도메인·로컬 개발 서버·동적 API 우회)
   const url = new URL(req.url);
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return;
   if (url.origin !== location.origin) return;
+
+  // /_stats/ 는 Worker 동적 통계 API — SW 가 절대 캐시하면 안 됨
+  if (url.pathname.indexOf('/_stats/') === 0) return;
 
   // /blog/ 는 SW 가 가로채지 않음 — dev 중 blog HTML/JS/CSS 가 SW 캐시에 묶여 옛 버전 제공되는 문제 방지.
   // (blog 는 자체 dev-server no-store + ?v=mtime 으로 캐시 관리. 배포 안정화 후 PWA 캐시 재고려)
