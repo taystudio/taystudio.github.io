@@ -11,7 +11,7 @@
  * 이전 = `/tools/sw.js` (scope `./tools/`)만 동작. 사이트 4 카테고리 확장 후 root scope로 통합.
  */
 
-const CACHE_VERSION = 'taystudio-v33';  // v33: tool-agent.js 즉시 async 로드 + SW 프리캐시.
+const CACHE_VERSION = 'taystudio-v34';  // v34: HTML/JS/CSS/JSON network-first + ETag(no-cache) 재검증으로 배포 즉시 최신 반영.
 
 // install 시 즉시 캐시 — 루트 + 5 카테고리 hub + about + 공용 자산. 도구별 페이지·vendor는 navigate 시 자연 캐싱
 const STATIC_ASSETS = [
@@ -78,31 +78,26 @@ self.addEventListener('fetch', (event) => {
   // SW(JS=stale-while-revalidate)에 묶이면 옛 버전이 뜬다. HTTP 헤더가 직접 캐시 관리하게 통과.
   if (url.pathname.indexOf('/dashboard') === 0) return;
 
-  // HTML: network-first
-  if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
+  // HTML · CSS · JS · JSON: network-first + ETag 재검증(cache: 'no-cache')
+  // 변경 없으면 304로 빠르게 통과, 새 배포 시 강력 새로고침 없이 첫 방문에 바로 최신본 반영 (오프라인 시 캐시 폴백)
+  const isFreshAsset =
+    req.mode === 'navigate' ||
+    req.headers.get('accept')?.includes('text/html') ||
+    req.destination === 'style' ||
+    req.destination === 'script' ||
+    url.pathname.endsWith('.json');
+
+  if (isFreshAsset) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(req, clone));
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_VERSION).then((cache) => cache.put(req, clone));
+          }
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('/')))
-    );
-    return;
-  }
-
-  // CSS·JS: stale-while-revalidate
-  if (req.destination === 'style' || req.destination === 'script') {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const fresh = fetch(req).then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(req, clone));
-          return res;
-        }).catch(() => cached);
-        return cached || fresh;
-      })
+        .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('/') : undefined)))
     );
     return;
   }

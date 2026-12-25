@@ -1293,14 +1293,18 @@ Catalog:\n${catalogLines}`
   }
 
   function mount() {
-    if (!document.body || document.querySelector('.ts-agent-fab')) return;
+    if (!document.body || document.querySelector('.ts-agent-panel')) return;
     injectStyles();
 
-    const fab = document.createElement('button');
-    fab.type = 'button';
-    fab.className = 'ts-agent-fab';
-    fab.setAttribute('aria-label', IS_EN ? 'Open TayStudio AI Agent' : 'TayStudio AI 에이전트 열기');
-    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${IS_EN ? 'AI Agent' : 'AI 에이전트'}</span>`;
+    let fab = document.querySelector('.ts-agent-fab');
+    if (!fab) {
+      fab = document.createElement('button');
+      fab.type = 'button';
+      fab.className = 'ts-agent-fab';
+      fab.setAttribute('aria-label', IS_EN ? 'Open TayStudio AI Agent' : 'TayStudio AI 에이전트 열기');
+      fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${IS_EN ? 'AI Agent' : 'AI 에이전트'}</span>`;
+      document.body.appendChild(fab);
+    }
 
     const panel = document.createElement('div');
     panel.className = 'ts-agent-panel';
@@ -1414,7 +1418,6 @@ Catalog:\n${catalogLines}`
       </form>
     `;
 
-    document.body.appendChild(fab);
     document.body.appendChild(panel);
 
     const body = panel.querySelector('#tsAgentBody');
@@ -1574,6 +1577,11 @@ Catalog:\n${catalogLines}`
       open: (showGuide = false) => toggle(true, showGuide),
       close: () => toggle(false),
     };
+    if (window.__tsPendingAgentOpen) {
+      const pending = window.__tsPendingAgentOpen;
+      window.__tsPendingAgentOpen = null;
+      toggle(true, Boolean(pending.showGuide));
+    }
     document.addEventListener('click', (e) => {
       const a = e.target && e.target.closest ? e.target.closest('a[href="#ai-agent"]') : null;
       if (a) { e.preventDefault(); toggle(true, false); }

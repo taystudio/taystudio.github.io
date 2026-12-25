@@ -779,6 +779,7 @@
           <span class="home-search-kbd">⌘K</span>
         </button>
       </div>
+      <script>if(!/Mac|iPhone|iPad|iPod/i.test(navigator.platform||navigator.userAgent||'')){document.querySelectorAll('.home-search-kbd').forEach(function(e){e.textContent='Ctrl K';});}</script>
 
       <div class="hero-install" hidden role="region" aria-label="Install app">
         <button type="button" class="install-cta" data-install-cta hidden title="Install from your browser to add to home screen or taskbar">

@@ -847,6 +847,7 @@
           <span class="home-search-kbd">⌘K</span>
         </button>
       </div>
+      <script>if(!/Mac|iPhone|iPad|iPod/i.test(navigator.platform||navigator.userAgent||'')){document.querySelectorAll('.home-search-kbd').forEach(function(e){e.textContent='Ctrl K';});}</script>
 
       <div class="hero-install" hidden role="region" aria-label="앱 설치">
         <button type="button" class="install-cta" data-install-cta hidden title="브라우저에서 바로 설치 — 홈 화면·작업표시줄에 앱처럼 추가됩니다">

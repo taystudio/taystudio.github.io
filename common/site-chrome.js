@@ -726,6 +726,7 @@ class SiteHeader extends HTMLElement {
     const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
     const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
     const kbdHint = isMac ? '⌘K' : 'Ctrl K';
+    const searchTitleText = T.searchTitle.replace('⌘K', kbdHint);
     const toolsHref = LANG === 'en' ? BASE + '/en/' : BASE + '/';
     const blogHref = LANG === 'en' ? BASE + '/blog/en/' : BASE + '/blog/ko/';
     const skipLinkHTML = `<a href="#main-content" class="skip-link">${T.skipToMain}</a>`;
@@ -739,7 +740,7 @@ class SiteHeader extends HTMLElement {
           <a href="${LANG === 'en' ? BASE + '/en/pdf/' : BASE + '/pdf/'}" class="${cls('pdf')}">${T.navPdf}</a>
           <a href="${LANG === 'en' ? BASE + '/en/video/' : BASE + '/video/'}" class="${cls('video')}">${T.navVideo}</a>
           <span class="header-actions">
-            <button type="button" class="nav-search-btn" data-open-search title="${T.searchTitle}" aria-label="${T.searchTitle}">
+            <button type="button" class="nav-search-btn" data-open-search title="${searchTitleText}" aria-label="${searchTitleText}">
               ${ICON_SEARCH}<span class="nav-search-label">${T.searchLabel}</span><span class="nav-search-kbd">${kbdHint}</span>
             </button>
             <span class="nav-studios" data-studios>
@@ -1557,6 +1558,19 @@ if (document.readyState === 'loading') {
   const ALLOWED = ['taystudios.com', 'www.taystudios.com', 'taystudio.github.io', 'localhost', '127.0.0.1'];
   if (!ALLOWED.includes(location.hostname)) return;
 
+  const hadController = !!navigator.serviceWorker.controller;
+  let swReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || swReloaded) return;
+    swReloaded = true;
+    try {
+      const last = Number(sessionStorage.getItem('ts_sw_reload_ts') || '0');
+      if (Date.now() - last < 10000) return;
+      sessionStorage.setItem('ts_sw_reload_ts', String(Date.now()));
+    } catch (_) {}
+    location.reload();
+  });
+
   window.addEventListener('load', async () => {
     try {
       const regs = await navigator.serviceWorker.getRegistrations();
@@ -1566,7 +1580,8 @@ if (document.readyState === 'loading') {
           try { await reg.unregister(); } catch (_) {}
         }
       }
-      await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+      try { reg.update(); } catch (_) {}
     } catch (_) {
       // SW 등록 실패해도 페이지 동작에는 영향 없음
     }
@@ -1811,12 +1826,75 @@ if (document.readyState === 'loading') {
   else run();
 })();
 
-// TayStudio AI Agent (floating assistant — non-blocking async load as early as possible)
+// TayStudio AI Agent — render FAB button immediately (zero pop-in) + async load full engine
 (function () {
-  if (document.getElementById('ts-tool-agent-script')) return;
-  const s = document.createElement('script');
-  s.id = 'ts-tool-agent-script';
-  s.src = '/common/tool-agent.js';
-  s.async = true;
-  (document.head || document.documentElement).appendChild(s);
+  const path = location.pathname;
+  if (/^\/(dashboard|privacy|terms|licenses|en\/privacy|en\/terms|en\/licenses)(\/|$)/.test(path)) return;
+  const isEn = path.startsWith('/en/') || (document.documentElement.lang || '').toLowerCase().startsWith('en');
+
+  // Ensure Windows/Linux shows "Ctrl K" on any .home-search-kbd as well
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+  function syncKbdHints() {
+    if (isMac) return;
+    document.querySelectorAll('.home-search-kbd').forEach((el) => { el.textContent = 'Ctrl K'; });
+  }
+
+  // Paint the floating AI Agent pill immediately (same timing as static HTML buttons)
+  function ensureAgentFab() {
+    syncKbdHints();
+    if (!document.body || document.querySelector('.ts-agent-fab')) return;
+    if (!document.getElementById('ts-agent-fab-boot-css')) {
+      const st = document.createElement('style');
+      st.id = 'ts-agent-fab-boot-css';
+      st.textContent = `
+        button.ts-agent-fab {
+          position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom, 20px));
+          z-index: 9990; width: auto !important; min-width: 0 !important; margin: 0 !important;
+          display: inline-flex !important; align-items: center; justify-content: center; gap: 8px;
+          height: 46px; padding: 0 18px !important; border-radius: 999px !important;
+          border: 1px solid rgba(59, 130, 246, 0.35) !important;
+          background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+          color: #fff !important; font-family: inherit; font-size: 13.5px !important; font-weight: 700;
+          line-height: 1 !important; white-space: nowrap; cursor: pointer;
+          box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+          transition: transform .15s ease, box-shadow .15s ease;
+        }
+        button.ts-agent-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45); }
+        button.ts-agent-fab svg { width: 17px; height: 17px; flex-shrink: 0; }
+        @media (max-width: 520px) {
+          button.ts-agent-fab { right: 14px; bottom: max(14px, env(safe-area-inset-bottom, 14px)); height: 42px; padding: 0 14px !important; font-size: 13px !important; }
+        }
+      `;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'ts-agent-fab';
+    fab.setAttribute('aria-label', isEn ? 'Open TayStudio AI Agent' : 'TayStudio AI 에이전트 열기');
+    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${isEn ? 'AI Agent' : 'AI 에이전트'}</span>`;
+    fab.addEventListener('click', () => {
+      if (window.TayStudioAgent && !window.TayStudioAgent._stub) return;
+      window.__tsPendingAgentOpen = { showGuide: false };
+    });
+    document.body.appendChild(fab);
+  }
+
+  if (!window.TayStudioAgent) {
+    window.TayStudioAgent = {
+      _stub: true,
+      open: (showGuide = false) => { window.__tsPendingAgentOpen = { showGuide: Boolean(showGuide) }; },
+      close: () => { window.__tsPendingAgentOpen = null; },
+    };
+  }
+
+  if (document.body) ensureAgentFab();
+  else document.addEventListener('DOMContentLoaded', ensureAgentFab, { once: true });
+
+  if (!document.getElementById('ts-tool-agent-script')) {
+    const s = document.createElement('script');
+    s.id = 'ts-tool-agent-script';
+    s.src = '/common/tool-agent.js';
+    s.async = true;
+    (document.head || document.documentElement).appendChild(s);
+  }
 })();
