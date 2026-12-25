@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3553250610781349">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3553250610781349" crossorigin="anonymous"></script>
+<base href="../../">
+<link rel="icon" type="image/svg+xml" href="assets/blog-favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/blog-favicon-96.png">
+<link rel="apple-touch-icon" href="assets/blog-favicon-180.png">
+<title>Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano · TayLee Tech &amp; Career Blog</title>
+<meta name="description" content="As a utility site grows to dozens of tools, users struggle to remember tool names and want quick conversions without switching pages. Here is how I built the TayStudio AI Agent entirely inside the browser, combining multi-step tool routing, direct image-to-PDF and PDF merging, instant calculators, and optional on-device Gemini Nano verified with 55 Playwright browser tests.">
+<link rel="canonical" href="https://taystudios.com/blog/en/browser-local-tool-concierge-agent/">
+
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano · TayLee Tech &amp; Career Blog">
+<meta property="og:description" content="As a utility site grows to dozens of tools, users struggle to remember tool names and want quick conversions without switching pages. Here is how I built the TayStudio AI Agent entirely inside the browser, combining multi-step tool routing, direct image-to-PDF and PDF merging, instant calculators, and optional on-device Gemini Nano verified with 55 Playwright browser tests.">
+<meta property="og:url" content="https://taystudios.com/blog/en/browser-local-tool-concierge-agent/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TayLee Tech &amp; Career Blog">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://taystudios.com/blog/assets/posts/browser-local-tool-concierge-agent/cover.svg"><meta name="twitter:image" content="https://taystudios.com/blog/assets/posts/browser-local-tool-concierge-agent/cover.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano", "description": "As a utility site grows to dozens of tools, users struggle to remember tool names and want quick conversions without switching pages. Here is how I built the TayStudio AI Agent entirely inside the browser, combining multi-step tool routing, direct image-to-PDF and PDF merging, instant calculators, and optional on-device Gemini Nano verified with 55 Playwright browser tests.", "datePublished": "2026-12-25T00:00:00+09:00", "dateModified": "2026-12-25T00:00:00+09:00", "author": {"@type": "Person", "name": "TayLee"}, "publisher": {"@type": "Organization", "name": "TayLee Tech & Career Blog", "logo": {"@type": "ImageObject", "url": "https://taystudios.com/og-image.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://taystudios.com/blog/en/browser-local-tool-concierge-agent/"}, "image": ["https://taystudios.com/blog/assets/posts/browser-local-tool-concierge-agent/cover.svg"], "keywords": "JavaScript, Browser AI, AI Agent, Intent Routing, Canvas, pdf-lib, Gemini Nano, Privacy, Playwright, QA, TayStudio"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TayLee Tech & Career Blog", "item": "https://taystudios.com/blog/en/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://taystudios.com/blog/en/category/web-dev/"}, {"@type": "ListItem", "position": 3, "name": "Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano", "item": "https://taystudios.com/blog/en/browser-local-tool-concierge-agent/"}]}</script><meta property="article:published_time" content="2026-12-25T00:00:00+09:00"><meta property="article:modified_time" content="2026-12-25T00:00:00+09:00"><meta property="article:tag" content="JavaScript"><meta property="article:tag" content="Browser AI"><meta property="article:tag" content="AI Agent"><meta property="article:tag" content="Intent Routing"><meta property="article:tag" content="Canvas"><meta property="article:tag" content="pdf-lib"><meta property="article:tag" content="Gemini Nano"><meta property="article:tag" content="Privacy"><meta property="article:tag" content="Playwright"><meta property="article:tag" content="QA"><meta property="article:tag" content="TayStudio">
+<link rel="stylesheet" href="assets/style.css?v=1798162071">
+<style>:root { --accent: #3f6f54; }</style>
+<script>(function(){try{var t=localStorage.getItem("taystudio.theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.classList.add("dark");var s=JSON.parse(localStorage.getItem("tayblog_settings")||"null");if(s&&s.themeAccent)document.documentElement.style.setProperty("--accent",s.themeAccent);}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-79C40NJRYT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-79C40NJRYT');</script>
+<script data-goatcounter="https://taystudios.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="tb-header">
+  <div class="tb-header-inner">
+    <a class="tb-logo" href="/blog/en/"><span class="tb-logomark" aria-hidden="true">T</span>TayLee Tech &amp; Career Blog</a>
+    <nav class="tb-nav">
+      <a class="tb-nav-hide-sm" href="/blog/en/">Home</a><a class="tb-nav-hide-sm" href="/blog/en/tags/">Tags</a><a class="tb-nav-hide-sm tb-nav-ic-link" href="/blog/admin/" title="관리자 (외부 접근 시 403)"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
+      <div class="tb-search" data-tb-search data-lang="en"><input type="search" class="tb-search-input" placeholder="Search posts" autocomplete="off" aria-label="Search posts"><div class="tb-search-results" role="listbox" hidden></div></div>
+      <span class="tb-studios" data-tb-studios><button type="button" class="tb-studios-trigger" aria-haspopup="true" aria-expanded="false">Studios<span class="tb-studios-caret" aria-hidden="true">▾</span></button><span class="tb-studios-menu" role="menu"><a class="tb-studios-item is-current" href="/blog/en/" role="menuitem" aria-current="page"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6"/><path d="M9 16.5h4"/></svg></span><span class="tsi-tx"><b>Blog</b><small>Tech notes · guides</small></span><span class="tsi-cur">current</span></a><a class="tb-studios-item" href="/en/" role="menuitem"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg></span><span class="tsi-tx"><b>Tools</b><small>Calculators · Image · PDF · Video</small></span></a><span class="tb-studios-more">+ more coming</span></span></span>
+      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="한국어"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg><span>KO</span></a>
+      <button class="tb-theme-toggle" aria-label="toggle theme"><span class="ti-dark">☾</span><span class="ti-light">☀</span></button>
+    </nav>
+  </div>
+  <script>(function(){var a=document.querySelector('[data-lang-toggle]');if(!a)return;var isEn=/^\/blog\/en(\/|$)/.test(location.pathname);var opp=isEn?'ko':'en';var alt=document.querySelector('link[rel="alternate"][hreflang="'+opp+'"]');var target;if(alt){try{target=new URL(alt.getAttribute('href')||'',location.origin).pathname;}catch(e){target=alt.getAttribute('href');}}if(!target){target=isEn?'/blog/ko/':'/blog/en/';}a.setAttribute('href',target);})();</script>
+  <script>(function(){var s=document.querySelector('[data-tb-studios]');if(!s)return;var b=s.querySelector('.tb-studios-trigger');function o(on){s.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');}b.addEventListener('click',function(e){e.stopPropagation();o(!s.classList.contains('open'));});document.addEventListener('click',function(e){if(!s.contains(e.target))o(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')o(false);});})();</script>
+  <script src="assets/search.js" defer></script>
+</header>
+
+<main class="tb-main">
+  <div class="tb-container">
+    <article class="tb-content">
+
+      <header class="tb-article-header">
+        <nav class="tb-breadcrumb" aria-label="breadcrumb"><a href="/blog/en/">TayLee Tech &amp; Career Blog</a><span class="tb-bc-sep" aria-hidden="true">›</span><a href="/blog/en/category/web-dev/">Web Development</a><span class="tb-bc-sep" aria-hidden="true">›</span><span aria-current="page">Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano</span></nav>
+        <h1 class="tb-article-title">Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano</h1>
+        <div class="tb-article-meta">
+          <time>2026.12.25</time>
+          <span>·</span><span>#JavaScript #Browser AI #AI Agent #Intent Routing #Canvas #pdf-lib #Gemini Nano #Privacy #Playwright #QA #TayStudio</span>
+        </div>
+      </header>
+
+      <nav class="tb-toc" aria-label="Contents"><div class="tb-toc-title">Contents</div><ul><li class="tb-toc-h2"><a href="#why-a-browser-local-ai-agent-instead-of-a-cloud-llm-api">Why a Browser-Local AI Agent Instead of a Cloud LLM API</a></li><li class="tb-toc-h2"><a href="#the-4-layer-browser-processing-pipeline">The 4-Layer Browser Processing Pipeline</a></li><li class="tb-toc-h2"><a href="#1-single-shared-catalog-and-zero-initial-load-impact">1. Single Shared Catalog and Zero Initial Load Impact</a></li><li class="tb-toc-h2"><a href="#2-real-file-execution-inside-chat-canvas-local-pdf-lib">2. Real File Execution Inside Chat (Canvas + Local pdf-lib)</a></li><li class="tb-toc-h2"><a href="#3-ordering-multi-step-workflows-automatically">3. Ordering Multi-Step Workflows Automatically</a></li><li class="tb-toc-h2"><a href="#4-on-device-chrome-ai-gemini-nano-with-strict-hallucination-filtering">4. On-Device Chrome AI (Gemini Nano) With Strict Hallucination Filtering</a></li><li class="tb-toc-h2"><a href="#5-six-real-bugs-caught-across-55-playwright-browser-tests">5. Six Real Bugs Caught Across 55 Playwright Browser Tests</a></li></ul></nav>
+
+      <div class="tb-adfit tb-adfit-post-top" data-ad-pos="post_top"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-80LnKknEiRptaI3r" data-ad-width="300" data-ad-height="250"></ins></div>
+
+      <div class="tb-prose" data-table-style="classic">
+<style>
+.tb-content p { line-height:1.95; letter-spacing:-0.005em; margin:30px 0; }
+.tb-content li { line-height:1.9; letter-spacing:-0.005em; margin:10px 0; }
+.tb-content ul, .tb-content ol { margin:20px 0; }
+.tb-content h2 { margin:64px 0 22px; letter-spacing:-0.02em; }
+.tb-content h3 { margin:44px 0 16px; letter-spacing:-0.015em; }
+.tb-content blockquote { letter-spacing:-0.005em; line-height:1.85; margin:30px 0; padding:12px 18px; }
+.tb-content blockquote p { margin:6px 0; line-height:1.85; }
+.tb-content blockquote p:first-child { margin-top:0; }
+.tb-content blockquote p:last-child { margin-bottom:0; }
+.tb-content hr { margin:48px 0; }
+.tb-content .callout { background:#eef2f7; border-left:3px solid #2563eb; border-radius:6px; padding:14px 18px 14px 16px; margin:24px 0; line-height:1.85; letter-spacing:-0.005em; color:#2d2d2d; }
+.tb-content .callout p { margin:6px 0; line-height:1.85; }
+.tb-content .callout p:first-child { margin-top:0; }
+.tb-content .callout p:last-child { margin-bottom:0; }
+</style>
+
+<blockquote>
+<p><strong>Summary</strong>: Once TayStudio grew to 77 Korean and 44 English browser tools, two friction points kept coming up: visitors could not always guess the exact tool name, and many just wanted to drop images or PDFs into a chat box and get a converted file immediately. Instead of wiring up a cloud LLM API, I built <strong>TayStudio AI Agent (<code>tool-agent.js</code>)</strong> to run 100% inside the browser. It combines fast tool discovery, instant math, direct in-chat file conversion, and optional Chrome on-device Gemini Nano assistance, verified across <strong>55 real-browser Playwright test cases</strong>.</p>
+</blockquote>
+<h2 id="why-a-browser-local-ai-agent-instead-of-a-cloud-llm-api">Why a Browser-Local AI Agent Instead of a Cloud LLM API</h2>
+<p>Dropping a general-purpose cloud chatbot onto a privacy-first utility site runs into three immediate problems:</p>
+<ol>
+<li><strong>Hallucination risk</strong>: When someone asks <em>"Can you translate my PDF and export it to Word docx?"</em>, a generic LLM can easily invent tools that do not exist or output broken URLs.</li>
+<li><strong>Privacy conflict</strong>: TayStudio's core promise is that user files and calculator inputs never leave the browser. Sending personal photos, contracts, or salary numbers to a third-party chat API breaks that promise immediately.</li>
+<li><strong>Link-only friction and latency</strong>: Returning only links still forces users to switch pages and re-upload files, while routing every simple greeting or calculation through an LLM adds 1 to 3 seconds of unnecessary wait time.</li>
+</ol>
+<p>The goal became clear: build a <strong>4-layer local browser agent</strong> that finds tools in milliseconds, computes common math inline, executes real image and PDF transformations right inside the chat drawer, and uses on-device AI only when a question is genuinely open-ended.</p>
+<h2 id="the-4-layer-browser-processing-pipeline">The 4-Layer Browser Processing Pipeline</h2>
+<p>Every prompt or dropped file moves through four local layers with zero external network calls:</p>
+<div style="max-width:740px;margin:30px auto;">
+<svg viewBox="0 0 760 236" style="width:100%;height:auto;display:block" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="4-layer browser-local AI Agent flow from user input or file drop through direct file execution, fast tool routing and inline math, optional Chrome on-device Gemini Nano, and cross-browser fallback">
+  <rect x="12" y="20" width="142" height="68" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="83" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Prompt / File Drop</text>
+  <text x="83" y="69" text-anchor="middle" font-size="11" fill="#475569">Chat, Attach, Drag</text>
+
+  <text x="169" y="58" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+  <rect x="184" y="20" width="164" height="68" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="266" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">1. Direct File Run</text>
+  <text x="266" y="69" text-anchor="middle" font-size="11" fill="#475569">Canvas &amp; local pdf-lib</text>
+
+  <text x="363" y="58" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+  <rect x="378" y="20" width="174" height="68" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="465" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">2. Fast Router &amp; Math</text>
+  <text x="465" y="69" text-anchor="middle" font-size="11" fill="#475569">Ordered steps, BMI/Loan</text>
+
+  <text x="567" y="58" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+  <rect x="582" y="20" width="166" height="68" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="665" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">3. Chrome AI Assist</text>
+  <text x="665" y="69" text-anchor="middle" font-size="11" fill="#475569">Gemini Nano + Guard</text>
+
+  <rect x="184" y="132" width="564" height="74" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="466" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">0ms Guards &amp; Cross-Browser Fallback</text>
+  <text x="466" y="179" text-anchor="middle" font-size="11.5" fill="#64748b">Instant greeting/typo guard | Honest unsupported refusal | Dedicated editor handoff</text>
+  <text x="466" y="196" text-anchor="middle" font-size="11" fill="#64748b">Safari, Edge, Firefox, and mobile run Layers 1 and 2 locally with zero errors</text>
+  <path d="M83 88 L83 169 L178 169" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+</svg>
+</div>
+
+<h2 id="1-single-shared-catalog-and-zero-initial-load-impact">1. Single Shared Catalog and Zero Initial Load Impact</h2>
+<p>Hardcoding tool lists inside a widget guarantees drift every time a new utility ships. Instead, the agent reads <code>/common/tool-titles.json</code>, the same index already powering the header search bar (<code>Ctrl+K</code> / <code>⌘K</code>).</p>
+<p>The agent script itself is injected with <code>defer</code> after <code>window.load</code>, keeping initial Core Web Vitals (LCP and INP) untouched. Even <code>pdf-lib</code> is never downloaded up front: the vendored local bundle (<code>/pdf/vendor/pdf-lib.min.js</code>) loads lazily only when a user actually runs a PDF conversion or merge inside the chat.</p>
+<h2 id="2-real-file-execution-inside-chat-canvas-local-pdf-lib">2. Real File Execution Inside Chat (Canvas + Local <code>pdf-lib</code>)</h2><div class="tb-adfit tb-adfit-post-middle" data-ad-pos="post_middle"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-1gvCOnOVRyjVso72" data-ad-width="300" data-ad-height="250"></ins></div>
+<p>When a user attaches or drops files into the drawer, the agent first inspects only the leading 64KB via <code>file.slice(0, 65536)</code> to detect JPEG <code>Exif\0\0</code> headers or PDF <code>/Encrypt</code> dictionaries and offers one-click action chips. Submitting a command produces a real downloadable Blob right inside the conversation:</p>
+<ul>
+<li><strong>Images to PDF (<code>"turn into PDF"</code>)</strong>: Normalizes photos through Canvas (automatically stripping EXIF), preserves portrait or landscape orientation on A4 pages, and outputs a downloadable <code>.pdf</code>.</li>
+<li><strong>Merge PDFs (<code>"merge"</code>)</strong>: Combines two or more attached PDFs locally with <code>pdf-lib</code> into <code>taystudio-merged.pdf</code> and reports the total page count.</li>
+<li><strong>Chained image cleanup (<code>"strip GPS and resize to 600px WebP"</code>)</strong>: Runs EXIF/GPS removal, width resizing, WebP/PNG/JPG encoding, compression, and optional grayscale in one Canvas pass with an inline preview and size-savings badge.</li>
+<li><strong>Stitch images (<code>"stitch vertically"</code> / <code>"horizontally"</code>)</strong>: Joins two or more images cleanly into a single PNG.</li>
+</ul>
+<p>Because chat is ideal for quick jobs while complex edits need visual controls, every completed file action also displays direct handoff links to the dedicated full page (such as Merge PDF, Edit PDF for page deletion/rotation, EXIF Remover, Image Resize, or Merge Images).</p>
+<h2 id="3-ordering-multi-step-workflows-automatically">3. Ordering Multi-Step Workflows Automatically</h2>
+<p>Real visitors rarely search by exact tool name. They describe multi-step problems in a single sentence:</p>
+<ul>
+<li><em>"My iPhone photo won't open on Windows, convert to JPG with GPS removed and compress under 1MB"</em></li>
+<li><em>"How do I unlock a PDF, split out pages 2 to 5, and turn them into JPG images?"</em></li>
+<li><em>"Trim first 10 seconds of my MP4, rotate it upright, and convert to GIF for Discord"</em></li>
+</ul>
+<p>Plain keyword scoring tends to let one high-scoring tool drown out the other steps or display them out of order. Separating <strong>explicit multi-intent matchers (<code>EXPLICIT_INTENTS</code>)</strong> from an <strong>execution priority table (<code>PIPELINE_ORDER</code>)</strong> ensures the agent consistently outputs logical workflows such as <code>STEP 1 Unlock PDF</code>, <code>STEP 2 Split PDF</code>, <code>STEP 3 PDF to Image</code>.</p>
+<h2 id="4-on-device-chrome-ai-gemini-nano-with-strict-hallucination-filtering">4. On-Device Chrome AI (<code>Gemini Nano</code>) With Strict Hallucination Filtering</h2>
+<p>The local rule and calculation layer responds in roughly 30 to 50ms with zero hallucinations, but open-ended conversational queries fall outside predefined patterns.</p>
+<p>When Layers 1 and 2 find no direct match, the agent checks for Chrome's built-in on-device AI (<code>window.LanguageModel</code>). If available, it shows a live thinking indicator (<code>Chrome AI (Gemini Nano) is thinking...</code>) and asks the local model for a brief reply plus matching catalog paths.</p>
+<ul>
+<li><strong>0ms guards before the LLM</strong>: Greetings (<code>hi</code>, <code>hello</code>) and obvious keyboard-smash typos return immediately without spending seconds on the model.</li>
+<li><strong>Strict URL verification</strong>: Every path returned by Gemini Nano is cross-checked against <code>/common/tool-titles.json</code>. Any invented or broken URL is stripped before rendering.</li>
+<li><strong>Cross-browser parity</strong>: On Safari, Edge, Firefox, and mobile devices without <code>window.LanguageModel</code>, the agent skips Layer 3 cleanly and falls back to local tool guidance with zero console errors.</li>
+</ul>
+<h2 id="5-six-real-bugs-caught-across-55-playwright-browser-tests">5. Six Real Bugs Caught Across 55 Playwright Browser Tests</h2>
+<p>Testing in real Chromium via Playwright across Korean and English multi-step prompts, real binary file generation, mocked Gemini Nano hallucination injection, and a dedicated <strong>24-case Pure Local JS suite with Chrome AI completely disabled</strong> caught six subtle bugs before launch:</p>
+<ol>
+<li><strong>Global <code>button</code> CSS stretch</strong>: Broad button rules on the homepage stretched the floating action button and submit controls to full width until isolated under explicit <code>button.ts-agent-*</code> rules.</li>
+<li><strong>Decimal interest rates broken by sentence splitting</strong>: Rates like <code>4.5%</code> and <code>6.5%</code> were split on <code>.</code> when parsing dual-calculation prompts. To stay compatible with older iOS Safari (avoiding regex lookbehind), numeric decimals are temporarily swapped (<code>(\d)\.(\d)</code> to <code>$1__DOT__$2</code>) before splitting sentences.</li>
+<li><strong>Word-order miss on Korean compound interest</strong>: When the keyword <code>복리</code> appeared at the end of a sentence after the monthly amount (<code>50만원</code>), a forward-only slice missed the amount. Switching to full-sentence extraction fixed it cleanly.</li>
+<li><strong>English substring false positive (<code>"eat"</code> matching <code>"create"</code>)</strong>: Asking <em>"What should I eat for dinner tonight?"</em> matched <code>create</code> inside the QR generator's keyword list. Enforcing <code>\b</code> word boundaries on ASCII tokens eliminated the false match immediately.</li>
+<li><strong>Reverse <code>PDF to Image</code> vs <code>Image to PDF</code> confusion</strong>: English queries containing both <code>PDF</code> and <code>images</code> triggered <code>Image to PDF</code> in reverse until the directional regex required image terms strictly before <code>to/into pdf</code>.</li>
+<li><strong>Truncated input <code>placeholder</code> quotes</strong>: Unescaped double quotes inside the HTML <code>placeholder</code> attribute silently cut off the prompt hint; caught immediately during screenshot inspection.</li>
+</ol>
+<p>You can try it right now on <a href="/en/">TayStudio EN</a> via the <strong>AI Agent</strong> button in the bottom-right corner (or <strong>AI 에이전트</strong> on <a href="/">TayStudio KO</a>), and click <strong>? Guide</strong> inside the header anytime to see all supported actions and one-click examples.</p>
+      </div>
+
+      
+
+      <section class="tb-related"><h2>Related posts</h2><ul><li><a href="/blog/en/web-performance-measure-curl-sips/">Measuring Web Performance — TTFB, Page Weight, Image Audit with curl, sips, and Python</a></li><li><a href="/blog/en/fastapi-getting-started/">Getting Started with Python FastAPI — Concepts, Install &amp; Running on PyCharm (feat. uvicorn)</a></li><li><a href="/blog/en/command-not-found-linux-path/">Fixing Linux &#39;command not found&#39; (ls·vi·vim) — Restoring the PATH</a></li><li><a href="/blog/en/cmd-change-drive-windows/">How to Switch to the D Drive in Windows CMD (When cd Doesn&#39;t Work)</a></li></ul></section>
+
+      <div class="tb-share"><span class="tb-share-label">Share</span><button type="button" class="tb-share-btn" data-share-copy>🔗 Copy link</button><a class="tb-share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaystudios.com%2Fblog%2Fen%2Fbrowser-local-tool-concierge-agent%2F&amp;text=Building%20a%20Browser-Local%20AI%20Agent%20Without%20External%20LLM%20APIs%3A%20Tool%20Discovery%2C%20Direct%20File%20Conversion%2C%20and%20Gemini%20Nano" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a><a class="tb-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftaystudios.com%2Fblog%2Fen%2Fbrowser-local-tool-concierge-agent%2F" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><button type="button" class="tb-share-btn" data-share-native hidden>⋯ More</button></div>
+
+      <section class="tb-comments"><h2 class="tb-comments-title">Comments</h2><script src="https://giscus.app/client.js" data-repo="taystudio/taystudio-discussion" data-repo-id="R_kgDOSrCeQw" data-category="Announcements" data-category-id="DIC_kwDOSrCeQ84C-EGK" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script></section>
+
+    </article>
+
+    <aside class="tb-sidebar">
+  <div class="tb-sidebar-sticky">
+    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3>
+          <ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/web-dev/"><span>Web Development</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/career/"><span>Career</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/grad-school/"><span>Grad School</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/conferences/"><span>Conferences</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/growth/"><span>Operations·SEO·Ads</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/seo/"><span>SEO·Search Engines</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/analytics/"><span>Analytics</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/ads/"><span>Ads·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed_en")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/en/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script>
+        </section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">Recent posts</h3><ul class="tb-side-recent"><li><a href="/blog/en/browser-local-tool-concierge-agent/">Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano</a></li><li><a href="/blog/en/cloudflare-self-hosted-analytics-dashboard/">Build Self-Hosted Web Analytics on Cloudflare Workers + D1 — No Server, Setup to Dashboard</a></li><li><a href="/blog/en/cloudflare-worker-d1-analytics/">When to Use Cloudflare Workers — Zero-Backend Server Logic and a CORS Proxy</a></li><li><a href="/blog/en/career-samsung-dx-gcs-2026/">[Career] Samsung Electronics DX G-CS Experienced Hire Interview (AI Vision &amp; Data Optimization)</a></li><li><a href="/blog/en/kaist-grad-mech-interview/">[Admissions] KAIST Grad School Interview (Mechanical Engineering) - Oral Exam Questions &amp; Final Rejection</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">Tags</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/en/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#statistics">#statistics <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#coding-test">#coding-test <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#fluid mechanics">#fluid mechanics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#grad school">#grad school <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#thermodynamics">#thermodynamics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#aptitude">#aptitude <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#networking">#networking <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#new-grad">#new-grad <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#review">#review <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#solid mechanics">#solid mechanics <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/en/tags/">All tags (274) →</a></div></section>
+  </div>
+</aside>
+  </div>
+</main>
+
+<footer class="tb-footer">
+  <div class="tb-footer-inner">
+    <span>© 2026 TayLee</span>
+    <div class="tb-footer-links">
+      <a href="/blog/about/">About</a><a href="/blog/privacy/">Privacy</a>
+      <a href="mailto:thlee991@gmail.com" rel="nofollow">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js?v=1780059846"></script>
+<script src="assets/sidebar.js?v=1798162219"></script>
+<script src="assets/nav.js?v=1779678971"></script>
+<script src="assets/anchors.js?v=1779960701"></script>
+<script src="assets/copy-code.js?v=1784405090"></script>
+<script src="assets/new-badge.js?v=1784462493"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>(function(){var c=document.querySelector('[data-share-copy]');if(c)c.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){var o=c.textContent;c.textContent='✓ Copied';setTimeout(function(){c.textContent=o;},1500);});});var n=document.querySelector('[data-share-native]');if(n&&navigator.share){n.hidden=false;n.addEventListener('click',function(){navigator.share({title:document.title,url:location.href}).catch(function(){});});}})();</script>
+<script>(function(){function th(){return document.documentElement.classList.contains('dark')?'dark':'light';}function send(t){var f=document.querySelector('iframe.giscus-frame');if(f&&f.contentWindow)f.contentWindow.postMessage({giscus:{setConfig:{theme:t}}},'https://giscus.app');}addEventListener('message',function(e){if(e.origin==='https://giscus.app'&&e.data&&e.data.giscus)send(th());});new MutationObserver(function(){send(th());}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});})();</script>
+<script async src="//t1.kakaocdn.net/kas/static/ba.min.js"></script>
+</body>
+</html>

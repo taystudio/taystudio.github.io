@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://taystudios.com/blog/assets/posts/web-performance-measure-curl-sips/cover.svg"><meta name="twitter:image" content="https://taystudios.com/blog/assets/posts/web-performance-measure-curl-sips/cover.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Measuring Web Performance — TTFB, Page Weight, Image Audit with curl, sips, and Python", "description": "You don't need Lighthouse to diagnose page speed — curl -w gives TTFB and total time, sips reads image bytes, and Python sums per-page weight in a CI script.", "datePublished": "2026-05-31T00:00:00+09:00", "dateModified": "2026-05-31T00:00:00+09:00", "author": {"@type": "Person", "name": "TayLee"}, "publisher": {"@type": "Organization", "name": "TayLee Tech & Career Blog", "logo": {"@type": "ImageObject", "url": "https://taystudios.com/og-image.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://taystudios.com/blog/en/web-performance-measure-curl-sips/"}, "image": ["https://taystudios.com/blog/assets/posts/web-performance-measure-curl-sips/cover.svg"], "keywords": "performance, curl, web-perf, CWV, LCP, TTFB, page-speed, sips, audit, measurement"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TayLee Tech & Career Blog", "item": "https://taystudios.com/blog/en/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://taystudios.com/blog/en/category/web-dev/"}, {"@type": "ListItem", "position": 3, "name": "Measuring Web Performance — TTFB, Page Weight, Image Audit with curl, sips, and Python", "item": "https://taystudios.com/blog/en/web-performance-measure-curl-sips/"}]}</script><meta property="article:published_time" content="2026-05-31T00:00:00+09:00"><meta property="article:modified_time" content="2026-05-31T00:00:00+09:00"><meta property="article:tag" content="performance"><meta property="article:tag" content="curl"><meta property="article:tag" content="web-perf"><meta property="article:tag" content="CWV"><meta property="article:tag" content="LCP"><meta property="article:tag" content="TTFB"><meta property="article:tag" content="page-speed"><meta property="article:tag" content="sips"><meta property="article:tag" content="audit"><meta property="article:tag" content="measurement">
-<link rel="stylesheet" href="assets/style.css?v=1791381200">
+<link rel="stylesheet" href="assets/style.css?v=1798162071">
 <style>:root { --accent: #3f6f54; }</style>
 <script>(function(){try{var t=localStorage.getItem("taystudio.theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.classList.add("dark");var s=JSON.parse(localStorage.getItem("tayblog_settings")||"null");if(s&&s.themeAccent)document.documentElement.style.setProperty("--accent",s.themeAccent);}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-79C40NJRYT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-79C40NJRYT');</script>
@@ -36,10 +36,10 @@
   <div class="tb-header-inner">
     <a class="tb-logo" href="/blog/en/"><span class="tb-logomark" aria-hidden="true">T</span>TayLee Tech &amp; Career Blog</a>
     <nav class="tb-nav">
-      <a class="tb-nav-hide-sm" href="/blog/en/">Home</a><a class="tb-nav-hide-sm" href="/blog/en/tags/">Tags</a><a class="tb-nav-hide-sm" href="/blog/admin/" title="관리자 (외부 접근 시 403)">🔒 Admin</a>
+      <a class="tb-nav-hide-sm" href="/blog/en/">Home</a><a class="tb-nav-hide-sm" href="/blog/en/tags/">Tags</a><a class="tb-nav-hide-sm tb-nav-ic-link" href="/blog/admin/" title="관리자 (외부 접근 시 403)"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
       <div class="tb-search" data-tb-search data-lang="en"><input type="search" class="tb-search-input" placeholder="Search posts" autocomplete="off" aria-label="Search posts"><div class="tb-search-results" role="listbox" hidden></div></div>
       <span class="tb-studios" data-tb-studios><button type="button" class="tb-studios-trigger" aria-haspopup="true" aria-expanded="false">Studios<span class="tb-studios-caret" aria-hidden="true">▾</span></button><span class="tb-studios-menu" role="menu"><a class="tb-studios-item is-current" href="/blog/en/" role="menuitem" aria-current="page"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6"/><path d="M9 16.5h4"/></svg></span><span class="tsi-tx"><b>Blog</b><small>Tech notes · guides</small></span><span class="tsi-cur">current</span></a><a class="tb-studios-item" href="/en/" role="menuitem"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg></span><span class="tsi-tx"><b>Tools</b><small>Calculators · Image · PDF · Video</small></span></a><span class="tb-studios-more">+ more coming</span></span></span>
-      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="한국어">🌐 KO</a>
+      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="한국어"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg><span>KO</span></a>
       <button class="tb-theme-toggle" aria-label="toggle theme"><span class="ti-dark">☾</span><span class="ti-light">☀</span></button>
     </nav>
   </div>
@@ -127,16 +127,16 @@
 <h2 id="part-1-curl-w-for-ttfb-total-size">Part 1 — <code>curl -w</code> for TTFB, total, size</h2>
 <h3 id="the-key-w-write-out-format-string">The key: <code>-w</code> (write-out) format string</h3>
 <p><code>curl -w</code> prints templated timing and response info after the request finishes. Seven variables matter:</p>
-<pre class="codehilite"><code class="language-bash">curl -w &quot;
-  DNS:        %{time_namelookup}s
-  Connect:    %{time_connect}s
-  TLS:        %{time_appconnect}s
-  TTFB:       %{time_starttransfer}s
-  Total:      %{time_total}s
-  Size:       %{size_download} bytes
-  Speed:      %{speed_download} bytes/s
-&quot; -o /tmp/out.html -s &quot;https://taystudios.com/blog/en/&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code>curl<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;</span>
+<span class="s2">  DNS:        %{time_namelookup}s</span>
+<span class="s2">  Connect:    %{time_connect}s</span>
+<span class="s2">  TLS:        %{time_appconnect}s</span>
+<span class="s2">  TTFB:       %{time_starttransfer}s</span>
+<span class="s2">  Total:      %{time_total}s</span>
+<span class="s2">  Size:       %{size_download} bytes</span>
+<span class="s2">  Speed:      %{speed_download} bytes/s</span>
+<span class="s2">&quot;</span><span class="w"> </span>-o<span class="w"> </span>/tmp/out.html<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;https://taystudios.com/blog/en/&quot;</span>
+</code></pre></div>
 
 <p><code>-o /tmp/out.html</code> writes the body to file. <code>-s</code> silences the progress bar.</p>
 <h3 id="what-each-variable-means">What each variable means</h3>
@@ -183,95 +183,95 @@
 </tbody>
 </table></div>
 <p>Each value is cumulative, so <strong>per-phase = next − previous</strong>:</p>
-<pre class="codehilite"><code>DNS:      time_namelookup
+<div class="codehilite"><pre><span></span><code>DNS:      time_namelookup
 TCP:      time_connect      - time_namelookup
 TLS:      time_appconnect   - time_connect
 Server:   time_starttransfer - time_appconnect   ← actual server processing + response start
 Transfer: time_total        - time_starttransfer  ← body transfer
-</code></pre>
+</code></pre></div>
 
 <h3 id="real-measurement-taystudioscomblogen">Real measurement (taystudios.com/blog/en/)</h3>
-<pre class="codehilite"><code>  DNS:        0.014286s     ← 14 ms DNS
+<div class="codehilite"><pre><span></span><code>  DNS:        0.014286s     ← 14 ms DNS
   Connect:    0.048982s     ← 35 ms TCP
   TLS:        0.089744s     ← 41 ms TLS
   TTFB:       0.337152s     ← 247 ms server response (GitHub Pages CDN)
   Total:      0.337994s     ← 0.8 ms body transfer
   Size:       21702 bytes   ← HTML 22 KB
-</code></pre>
+</code></pre></div>
 
 <p><strong>Reading</strong>: TTFB at 247 ms is 73% of total time — CDN edge response. Improvement path: same-edge cache warming. The 22 KB HTML body transferred in 0.8 ms — negligible.</p>
 <h3 id="cache-busting-force-fresh-every-time">Cache-busting — force fresh every time</h3>
 <p>Both CDN and browser caches kick in on second request. For baselining, <strong>force a cache miss</strong>:</p>
-<pre class="codehilite"><code class="language-bash"># Cache busting: timestamp query string
-curl -s &quot;https://taystudios.com/blog/en/?ts=$(date +%s)&quot;
+<div class="codehilite"><pre><span></span><code><span class="c1"># Cache busting: timestamp query string</span>
+curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;https://taystudios.com/blog/en/?ts=</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">&quot;</span>
 
-# Or via Cache-Control header
-curl -s -H &quot;Cache-Control: no-cache&quot; &quot;https://taystudios.com/blog/en/&quot;
+<span class="c1"># Or via Cache-Control header</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Cache-Control: no-cache&quot;</span><span class="w"> </span><span class="s2">&quot;https://taystudios.com/blog/en/&quot;</span>
 
-# Both — safest
-curl -s -H &quot;Cache-Control: no-cache&quot; &quot;https://taystudios.com/blog/en/?ts=$(date +%s)&quot;
-</code></pre>
+<span class="c1"># Both — safest</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Cache-Control: no-cache&quot;</span><span class="w"> </span><span class="s2">&quot;https://taystudios.com/blog/en/?ts=</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">&quot;</span>
+</code></pre></div>
 
 <p>A dummy <code>?ts=</code> query changes the CDN cache key → forces a fresh response. The Cache-Control header signals upstream proxies.</p>
 <hr />
 <h2 id="part-2-sips-for-image-dimensions-and-bytes">Part 2 — <code>sips</code> for image dimensions and bytes</h2>
 <p><code>sips</code> is macOS's built-in image tool. One-liner for dimensions:</p>
-<pre class="codehilite"><code class="language-bash">sips -g pixelWidth -g pixelHeight cover.jpg
+<div class="codehilite"><pre><span></span><code>sips<span class="w"> </span>-g<span class="w"> </span>pixelWidth<span class="w"> </span>-g<span class="w"> </span>pixelHeight<span class="w"> </span>cover.jpg
 
-# Output:
-#   /path/cover.jpg
-#     pixelWidth: 1024
-#     pixelHeight: 1024
-</code></pre>
+<span class="c1"># Output:</span>
+<span class="c1">#   /path/cover.jpg</span>
+<span class="c1">#     pixelWidth: 1024</span>
+<span class="c1">#     pixelHeight: 1024</span>
+</code></pre></div>
 
 <p>Bytes from <code>stat</code>:</p>
-<pre class="codehilite"><code class="language-bash">stat -f %z cover.jpg          # macOS
-stat -c %s cover.jpg          # Linux
-</code></pre>
+<div class="codehilite"><pre><span></span><code>stat<span class="w"> </span>-f<span class="w"> </span>%z<span class="w"> </span>cover.jpg<span class="w">          </span><span class="c1"># macOS</span>
+stat<span class="w"> </span>-c<span class="w"> </span>%s<span class="w"> </span>cover.jpg<span class="w">          </span><span class="c1"># Linux</span>
+</code></pre></div>
 
 <h3 id="audit-a-whole-folder-python">Audit a whole folder (Python)</h3>
-<pre class="codehilite"><code class="language-python">import subprocess
-from pathlib import Path
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">subprocess</span>
+<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
 
-for f in sorted(Path('blog/assets/posts').rglob('cover.*')):
-    sz = f.stat().st_size
-    out = subprocess.check_output(
-        ['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', str(f)],
-        stderr=subprocess.DEVNULL
-    ).decode()
-    dims = [l.split(':')[1].strip() for l in out.split('\n') if 'pixel' in l]
-    w, h = dims[0], dims[1]
-    flag = '🔴' if sz &gt; 200_000 else '🟡' if sz &gt; 50_000 else '✓'
-    print(f'{sz/1024:&gt;7.1f}KB  {w}x{h}  {flag}  {f}')
-</code></pre>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;blog/assets/posts&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s1">&#39;cover.*&#39;</span><span class="p">)):</span>
+    <span class="n">sz</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">(</span>
+        <span class="p">[</span><span class="s1">&#39;sips&#39;</span><span class="p">,</span> <span class="s1">&#39;-g&#39;</span><span class="p">,</span> <span class="s1">&#39;pixelWidth&#39;</span><span class="p">,</span> <span class="s1">&#39;-g&#39;</span><span class="p">,</span> <span class="s1">&#39;pixelHeight&#39;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">)],</span>
+        <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+    <span class="n">dims</span> <span class="o">=</span> <span class="p">[</span><span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;:&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span> <span class="k">if</span> <span class="s1">&#39;pixel&#39;</span> <span class="ow">in</span> <span class="n">l</span><span class="p">]</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">dims</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dims</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">flag</span> <span class="o">=</span> <span class="s1">&#39;🔴&#39;</span> <span class="k">if</span> <span class="n">sz</span> <span class="o">&gt;</span> <span class="mi">200_000</span> <span class="k">else</span> <span class="s1">&#39;🟡&#39;</span> <span class="k">if</span> <span class="n">sz</span> <span class="o">&gt;</span> <span class="mi">50_000</span> <span class="k">else</span> <span class="s1">&#39;✓&#39;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">sz</span><span class="o">/</span><span class="mi">1024</span><span class="si">:</span><span class="s1">&gt;7.1f</span><span class="si">}</span><span class="s1">KB  </span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s1">x</span><span class="si">{</span><span class="n">h</span><span class="si">}</span><span class="s1">  </span><span class="si">{</span><span class="n">flag</span><span class="si">}</span><span class="s1">  </span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</code></pre></div>
 
 <h3 id="real-output-this-blogs-audit-partial">Real output (this blog's audit, partial)</h3>
-<pre class="codehilite"><code>416.5KB  1332x2088  🔴  aws-summit-2024/cover.jpg     ← weird aspect, og:image
+<div class="codehilite"><pre><span></span><code>416.5KB  1332x2088  🔴  aws-summit-2024/cover.jpg     ← weird aspect, og:image
 375.0KB  1024x1024  🔴  hypothesis-testing/cover.jpg
 375.0KB  1024x1024  🔴  uncertainty-variance/cover.jpg
 375.0KB  1024x1024  🔴  t-test/cover.jpg
   4.5KB   200x200   ✓  career-ktds-newgrad-2021/cover.jpg    ← company logo
   4.1KB   225x225   ✓  kaist-grad-mech-written-set1/cover.png
-</code></pre>
+</code></pre></div>
 
 <p><strong>Diagnosis</strong>: 7 statistics-series covers are all <strong>1024×1024 / 375 KB</strong> — but the card thumbnail only renders at 200×200. 25× more data downloaded than needed. <strong>Immediate fix candidate</strong>.</p>
 <hr />
 <h2 id="part-3-per-page-image-weight-html-parsing-aggregation">Part 3 — Per-page image weight (HTML parsing + aggregation)</h2>
 <p>Pull all <code>&lt;img src&gt;</code> from a fetched HTML and sum the sizes:</p>
-<pre class="codehilite"><code class="language-python">import re
-from pathlib import Path
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">re</span>
+<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
 
-# Per-page cover weight from built HTML
-for page in ['blog/en/index.html', 'blog/en/category/data/index.html']:
-    h = open(page).read()
-    imgs = re.findall(r'src=&quot;([^&quot;]*cover\.[a-z]+)&quot;', h)
-    total = 0
-    for src in imgs:
-        f = Path('blog') / src
-        if f.exists():
-            total += f.stat().st_size
-    print(f'{page}: {len(imgs)} covers · {total/1024:.1f} KB')
-</code></pre>
+<span class="c1"># Per-page cover weight from built HTML</span>
+<span class="k">for</span> <span class="n">page</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;blog/en/index.html&#39;</span><span class="p">,</span> <span class="s1">&#39;blog/en/category/data/index.html&#39;</span><span class="p">]:</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="n">imgs</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;src=&quot;([^&quot;]*cover\.[a-z]+)&quot;&#39;</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">src</span> <span class="ow">in</span> <span class="n">imgs</span><span class="p">:</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;blog&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">src</span>
+        <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="n">f</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">page</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">imgs</span><span class="p">)</span><span class="si">}</span><span class="s1"> covers · </span><span class="si">{</span><span class="n">total</span><span class="o">/</span><span class="mi">1024</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> KB&#39;</span><span class="p">)</span>
+</code></pre></div>
 
 <h3 id="real-output-this-blog">Real output (this blog)</h3>
 <div class="tb-table-wrap"><table>
@@ -307,45 +307,45 @@ for page in ['blog/en/index.html', 'blog/en/category/data/index.html']:
 <hr />
 <h2 id="part-4-full-page-asset-weight-live-urls">Part 4 — Full-page asset weight (live URLs)</h2><div class="tb-adfit tb-adfit-post-middle" data-ad-pos="post_middle"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-1gvCOnOVRyjVso72" data-ad-width="300" data-ad-height="250"></ins></div>
 <p>When you don't have the built HTML locally (auditing a live URL), curl down the page and pull asset URLs, then size each:</p>
-<pre class="codehilite"><code class="language-bash">#!/bin/bash
-URL=&quot;https://taystudios.com/blog/en/&quot;
-TMPDIR=$(mktemp -d)
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="nv">URL</span><span class="o">=</span><span class="s2">&quot;https://taystudios.com/blog/en/&quot;</span>
+<span class="nv">TMPDIR</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
 
-# 1. Fetch HTML
-curl -s &quot;$URL?ts=$(date +%s)&quot; -o &quot;$TMPDIR/page.html&quot;
-HTML_SIZE=$(stat -f %z &quot;$TMPDIR/page.html&quot;)
+<span class="c1"># 1. Fetch HTML</span>
+curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$URL</span><span class="s2">?ts=</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TMPDIR</span><span class="s2">/page.html&quot;</span>
+<span class="nv">HTML_SIZE</span><span class="o">=</span><span class="k">$(</span>stat<span class="w"> </span>-f<span class="w"> </span>%z<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TMPDIR</span><span class="s2">/page.html&quot;</span><span class="k">)</span>
 
-# 2. Extract image, JS, CSS URLs (resolve to absolute)
-python3 -c &quot;
-import re, sys
-from urllib.parse import urljoin
-base = '$URL'
-html = open('$TMPDIR/page.html').read()
-patterns = [
-    r'&lt;img[^&gt;]+src=[\&quot;\']([^\&quot;\']+)[\&quot;\']',
-    r'&lt;script[^&gt;]+src=[\&quot;\']([^\&quot;\']+)[\&quot;\']',
-    r'&lt;link[^&gt;]+href=[\&quot;\']([^\&quot;\']+)[\&quot;\'][^&gt;]+rel=[\&quot;\']stylesheet[\&quot;\']',
-]
-for p in patterns:
-    for m in re.findall(p, html):
-        if m.startswith(('http','//')):
-            print(m if not m.startswith('//') else 'https:'+m)
-        else:
-            print(urljoin(base, m))
-&quot; &gt; &quot;$TMPDIR/urls.txt&quot;
+<span class="c1"># 2. Extract image, JS, CSS URLs (resolve to absolute)</span>
+python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<span class="s2">import re, sys</span>
+<span class="s2">from urllib.parse import urljoin</span>
+<span class="s2">base = &#39;</span><span class="nv">$URL</span><span class="s2">&#39;</span>
+<span class="s2">html = open(&#39;</span><span class="nv">$TMPDIR</span><span class="s2">/page.html&#39;).read()</span>
+<span class="s2">patterns = [</span>
+<span class="s2">    r&#39;&lt;img[^&gt;]+src=[\&quot;\&#39;]([^\&quot;\&#39;]+)[\&quot;\&#39;]&#39;,</span>
+<span class="s2">    r&#39;&lt;script[^&gt;]+src=[\&quot;\&#39;]([^\&quot;\&#39;]+)[\&quot;\&#39;]&#39;,</span>
+<span class="s2">    r&#39;&lt;link[^&gt;]+href=[\&quot;\&#39;]([^\&quot;\&#39;]+)[\&quot;\&#39;][^&gt;]+rel=[\&quot;\&#39;]stylesheet[\&quot;\&#39;]&#39;,</span>
+<span class="s2">]</span>
+<span class="s2">for p in patterns:</span>
+<span class="s2">    for m in re.findall(p, html):</span>
+<span class="s2">        if m.startswith((&#39;http&#39;,&#39;//&#39;)):</span>
+<span class="s2">            print(m if not m.startswith(&#39;//&#39;) else &#39;https:&#39;+m)</span>
+<span class="s2">        else:</span>
+<span class="s2">            print(urljoin(base, m))</span>
+<span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TMPDIR</span><span class="s2">/urls.txt&quot;</span>
 
-# 3. Measure each asset
-TOTAL=$HTML_SIZE
-while read u; do
-  sz=$(curl -o /dev/null -s -w &quot;%{size_download}&quot; &quot;$u&quot;)
-  echo &quot;$sz $u&quot;
-  TOTAL=$((TOTAL + sz))
-done &lt; &quot;$TMPDIR/urls.txt&quot;
+<span class="c1"># 3. Measure each asset</span>
+<span class="nv">TOTAL</span><span class="o">=</span><span class="nv">$HTML_SIZE</span>
+<span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>u<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">sz</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-s<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;%{size_download}&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$u</span><span class="s2">&quot;</span><span class="k">)</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$sz</span><span class="s2"> </span><span class="nv">$u</span><span class="s2">&quot;</span>
+<span class="w">  </span><span class="nv">TOTAL</span><span class="o">=</span><span class="k">$((</span><span class="nv">TOTAL</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">sz</span><span class="k">))</span>
+<span class="k">done</span><span class="w"> </span>&lt;<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TMPDIR</span><span class="s2">/urls.txt&quot;</span>
 
-echo
-echo &quot;HTML:  $((HTML_SIZE / 1024)) KB&quot;
-echo &quot;Total: $((TOTAL / 1024)) KB ($(echo &quot;scale=2; $TOTAL/1048576&quot; | bc) MB)&quot;
-</code></pre>
+<span class="nb">echo</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;HTML:  </span><span class="k">$((</span><span class="nv">HTML_SIZE</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">1024</span><span class="k">))</span><span class="s2"> KB&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Total: </span><span class="k">$((</span><span class="nv">TOTAL</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">1024</span><span class="k">))</span><span class="s2"> KB (</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;scale=2; </span><span class="nv">$TOTAL</span><span class="s2">/1048576&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>bc<span class="k">)</span><span class="s2"> MB)&quot;</span>
+</code></pre></div>
 
 <p>Drop this into CI per PR for quantitative regression detection.</p>
 <hr />
@@ -423,19 +423,19 @@ echo &quot;Total: $((TOTAL / 1024)) KB ($(echo &quot;scale=2; $TOTAL/1048576&quo
 - Quarterly deep-dive — Lighthouse + PageSpeed Insights</p>
 <hr />
 <h2 id="ci-automation-one-liner">CI automation — one-liner</h2>
-<pre class="codehilite"><code class="language-yaml"># .github/workflows/perf-check.yml
-- name: Cover image size guard
-  run: |
-    fail=0
-    for f in blog/assets/posts/*/cover.*; do
-      sz=$(stat -c %s &quot;$f&quot;)
-      if [ &quot;$sz&quot; -gt 100000 ]; then
-        echo &quot;::error::$f is $((sz/1024))KB (&gt;100KB) — optimize&quot;
-        fail=1
-      fi
-    done
-    exit $fail
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="c1"># .github/workflows/perf-check.yml</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cover image size guard</span>
+<span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">fail=0</span>
+<span class="w">    </span><span class="no">for f in blog/assets/posts/*/cover.*; do</span>
+<span class="w">      </span><span class="no">sz=$(stat -c %s &quot;$f&quot;)</span>
+<span class="w">      </span><span class="no">if [ &quot;$sz&quot; -gt 100000 ]; then</span>
+<span class="w">        </span><span class="no">echo &quot;::error::$f is $((sz/1024))KB (&gt;100KB) — optimize&quot;</span>
+<span class="w">        </span><span class="no">fail=1</span>
+<span class="w">      </span><span class="no">fi</span>
+<span class="w">    </span><span class="no">done</span>
+<span class="w">    </span><span class="no">exit $fail</span>
+</code></pre></div>
 
 <p>PR turns red when a cover exceeds 100 KB. Regression caught without manual review.</p>
 <hr />
@@ -480,7 +480,7 @@ echo &quot;Total: $((TOTAL / 1024)) KB ($(echo &quot;scale=2; $TOTAL/1048576&quo
 
       
 
-      <section class="tb-related"><h2>Related posts</h2><ul><li><a href="/blog/en/fastapi-getting-started/">Getting Started with Python FastAPI — Concepts, Install &amp; Running on PyCharm (feat. uvicorn)</a></li><li><a href="/blog/en/command-not-found-linux-path/">Fixing Linux &#39;command not found&#39; (ls·vi·vim) — Restoring the PATH</a></li><li><a href="/blog/en/cmd-change-drive-windows/">How to Switch to the D Drive in Windows CMD (When cd Doesn&#39;t Work)</a></li><li><a href="/blog/en/python-windows-install-path/">Installing Python on Windows + Setting the PATH — When &#39;python&#39; Is Not Recognized</a></li></ul></section>
+      <section class="tb-related"><h2>Related posts</h2><ul><li><a href="/blog/en/browser-local-tool-concierge-agent/">Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano</a></li><li><a href="/blog/en/fastapi-getting-started/">Getting Started with Python FastAPI — Concepts, Install &amp; Running on PyCharm (feat. uvicorn)</a></li><li><a href="/blog/en/command-not-found-linux-path/">Fixing Linux &#39;command not found&#39; (ls·vi·vim) — Restoring the PATH</a></li><li><a href="/blog/en/cmd-change-drive-windows/">How to Switch to the D Drive in Windows CMD (When cd Doesn&#39;t Work)</a></li></ul></section>
 
       <div class="tb-share"><span class="tb-share-label">Share</span><button type="button" class="tb-share-btn" data-share-copy>🔗 Copy link</button><a class="tb-share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaystudios.com%2Fblog%2Fen%2Fweb-performance-measure-curl-sips%2F&amp;text=Measuring%20Web%20Performance%20%E2%80%94%20TTFB%2C%20Page%20Weight%2C%20Image%20Audit%20with%20curl%2C%20sips%2C%20and%20Python" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a><a class="tb-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftaystudios.com%2Fblog%2Fen%2Fweb-performance-measure-curl-sips%2F" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><button type="button" class="tb-share-btn" data-share-native hidden>⋯ More</button></div>
 
@@ -490,7 +490,9 @@ echo &quot;Total: $((TOTAL / 1024)) KB ($(echo &quot;scale=2; $TOTAL/1048576&quo
 
     <aside class="tb-sidebar">
   <div class="tb-sidebar-sticky">
-    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3><ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/web-dev/"><span>Web Development</span><span class="tb-side-count">5</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/career/"><span>Career</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/grad-school/"><span>Grad School</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/conferences/"><span>Conferences</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/growth/"><span>Operations·SEO·Ads</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/seo/"><span>SEO·Search Engines</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/analytics/"><span>Analytics</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/ads/"><span>Ads·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed_en")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/en/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script></section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">Recent posts</h3><ul class="tb-side-recent"><li><a href="/blog/en/cloudflare-self-hosted-analytics-dashboard/">Build Self-Hosted Web Analytics on Cloudflare Workers + D1 — No Server, Setup to Dashboard</a></li><li><a href="/blog/en/cloudflare-worker-d1-analytics/">When to Use Cloudflare Workers — Zero-Backend Server Logic and a CORS Proxy</a></li><li><a href="/blog/en/career-samsung-dx-gcs-2026/">[Career] Samsung Electronics DX G-CS Experienced Hire Interview (AI Vision &amp; Data Optimization)</a></li><li><a href="/blog/en/kaist-grad-mech-interview/">[Admissions] KAIST Grad School Interview (Mechanical Engineering) - Oral Exam Questions &amp; Final Rejection</a></li><li><a href="/blog/en/yonsei-grad-mech-interview/">[Admissions] Yonsei Grad School Interview (Mechanical Engineering) - Oral Exam Questions &amp; Timeline</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">Tags</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/en/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#statistics">#statistics <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#coding-test">#coding-test <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#fluid mechanics">#fluid mechanics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#grad school">#grad school <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#thermodynamics">#thermodynamics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#aptitude">#aptitude <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#networking">#networking <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#new-grad">#new-grad <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#review">#review <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#solid mechanics">#solid mechanics <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/en/tags/">All tags (263) →</a></div></section>
+    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3>
+          <ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/web-dev/"><span>Web Development</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/career/"><span>Career</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/grad-school/"><span>Grad School</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/conferences/"><span>Conferences</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/growth/"><span>Operations·SEO·Ads</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/seo/"><span>SEO·Search Engines</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/analytics/"><span>Analytics</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/ads/"><span>Ads·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed_en")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/en/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script>
+        </section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">Recent posts</h3><ul class="tb-side-recent"><li><a href="/blog/en/browser-local-tool-concierge-agent/">Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano</a></li><li><a href="/blog/en/cloudflare-self-hosted-analytics-dashboard/">Build Self-Hosted Web Analytics on Cloudflare Workers + D1 — No Server, Setup to Dashboard</a></li><li><a href="/blog/en/cloudflare-worker-d1-analytics/">When to Use Cloudflare Workers — Zero-Backend Server Logic and a CORS Proxy</a></li><li><a href="/blog/en/career-samsung-dx-gcs-2026/">[Career] Samsung Electronics DX G-CS Experienced Hire Interview (AI Vision &amp; Data Optimization)</a></li><li><a href="/blog/en/kaist-grad-mech-interview/">[Admissions] KAIST Grad School Interview (Mechanical Engineering) - Oral Exam Questions &amp; Final Rejection</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">Tags</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/en/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#statistics">#statistics <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#coding-test">#coding-test <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#fluid mechanics">#fluid mechanics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#grad school">#grad school <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#thermodynamics">#thermodynamics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#aptitude">#aptitude <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#networking">#networking <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#new-grad">#new-grad <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#review">#review <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#solid mechanics">#solid mechanics <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/en/tags/">All tags (274) →</a></div></section>
   </div>
 </aside>
   </div>
@@ -507,7 +509,7 @@ echo &quot;Total: $((TOTAL / 1024)) KB ($(echo &quot;scale=2; $TOTAL/1048576&quo
 </footer>
 
 <script src="assets/script.js?v=1780059846"></script>
-<script src="assets/sidebar.js?v=1783710377"></script>
+<script src="assets/sidebar.js?v=1798162219"></script>
 <script src="assets/nav.js?v=1779678971"></script>
 <script src="assets/anchors.js?v=1779960701"></script>
 <script src="assets/copy-code.js?v=1784405090"></script>

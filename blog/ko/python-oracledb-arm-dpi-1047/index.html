@@ -13,7 +13,7 @@
 <meta name="description" content="x86_64에서 잘 되던 Python–Oracle 연동이 AWS Graviton(ARM)에서 DPI-1047(libclntsh.so 못 찾음) 에러로 실패하는 원인과, Instant Client 없이 순수 Python으로 동작하는 python-oracledb Thin 모드 해결법(SQLAlchemy·native 예제).">
 <link rel="canonical" href="https://taystudios.com/blog/ko/python-oracledb-arm-dpi-1047/">
 
-<meta name="googlebot" content="noindex, follow">
+<meta name="robots" content="noindex, follow">
 <meta property="og:title" content="[SQLAlchemy] AWS Graviton(ARM)에서 Python Oracle DB 연결 오류 DPI-1047 해결 | SQLAlchemy, oracledb · TayLee Tech &amp; Career Blog">
 <meta property="og:description" content="x86_64에서 잘 되던 Python–Oracle 연동이 AWS Graviton(ARM)에서 DPI-1047(libclntsh.so 못 찾음) 에러로 실패하는 원인과, Instant Client 없이 순수 Python으로 동작하는 python-oracledb Thin 모드 해결법(SQLAlchemy·native 예제).">
 <meta property="og:url" content="https://taystudios.com/blog/ko/python-oracledb-arm-dpi-1047/">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://taystudios.com/blog/assets/posts/python-oracledb-arm-dpi-1047/cover.webp"><meta name="twitter:image" content="https://taystudios.com/blog/assets/posts/python-oracledb-arm-dpi-1047/cover.webp">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "[SQLAlchemy] AWS Graviton(ARM)에서 Python Oracle DB 연결 오류 DPI-1047 해결 | SQLAlchemy, oracledb", "description": "x86_64에서 잘 되던 Python–Oracle 연동이 AWS Graviton(ARM)에서 DPI-1047(libclntsh.so 못 찾음) 에러로 실패하는 원인과, Instant Client 없이 순수 Python으로 동작하는 python-oracledb Thin 모드 해결법(SQLAlchemy·native 예제).", "datePublished": "2026-02-10T00:00:00+09:00", "dateModified": "2026-02-10T00:00:00+09:00", "author": {"@type": "Person", "name": "TayLee"}, "publisher": {"@type": "Organization", "name": "TayLee Tech & Career Blog", "logo": {"@type": "ImageObject", "url": "https://taystudios.com/og-image.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://taystudios.com/blog/ko/python-oracledb-arm-dpi-1047/"}, "image": ["https://taystudios.com/blog/assets/posts/python-oracledb-arm-dpi-1047/cover.webp"], "keywords": "python-oracledb, cx_Oracle, DPI-1047, AWS Graviton, ARM, SQLAlchemy"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TayLee Tech & Career Blog", "item": "https://taystudios.com/blog/ko/"}, {"@type": "ListItem", "position": 2, "name": "Error Docs", "item": "https://taystudios.com/blog/ko/category/errors/"}, {"@type": "ListItem", "position": 3, "name": "[SQLAlchemy] AWS Graviton(ARM)에서 Python Oracle DB 연결 오류 DPI-1047 해결 | SQLAlchemy, oracledb", "item": "https://taystudios.com/blog/ko/python-oracledb-arm-dpi-1047/"}]}</script><meta property="article:published_time" content="2026-02-10T00:00:00+09:00"><meta property="article:modified_time" content="2026-02-10T00:00:00+09:00"><meta property="article:tag" content="python-oracledb"><meta property="article:tag" content="cx_Oracle"><meta property="article:tag" content="DPI-1047"><meta property="article:tag" content="AWS Graviton"><meta property="article:tag" content="ARM"><meta property="article:tag" content="SQLAlchemy">
-<link rel="stylesheet" href="assets/style.css?v=1791381200">
+<link rel="stylesheet" href="assets/style.css?v=1798162071">
 <style>:root { --accent: #3f6f54; }</style>
 <script>(function(){try{var t=localStorage.getItem("taystudio.theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.classList.add("dark");var s=JSON.parse(localStorage.getItem("tayblog_settings")||"null");if(s&&s.themeAccent)document.documentElement.style.setProperty("--accent",s.themeAccent);}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-79C40NJRYT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-79C40NJRYT');</script>
@@ -36,10 +36,10 @@
   <div class="tb-header-inner">
     <a class="tb-logo" href="/blog/ko/"><span class="tb-logomark" aria-hidden="true">T</span>TayLee Tech &amp; Career Blog</a>
     <nav class="tb-nav">
-      <a class="tb-nav-hide-sm" href="/blog/ko/">Home</a><a class="tb-nav-hide-sm" href="/blog/ko/tags/">Tags</a><a class="tb-nav-hide-sm" href="/blog/admin/" title="관리자 (외부 접근 시 403)">🔒 Admin</a>
+      <a class="tb-nav-hide-sm" href="/blog/ko/">Home</a><a class="tb-nav-hide-sm" href="/blog/ko/tags/">Tags</a><a class="tb-nav-hide-sm tb-nav-ic-link" href="/blog/admin/" title="관리자 (외부 접근 시 403)"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
       <div class="tb-search" data-tb-search data-lang="ko"><input type="search" class="tb-search-input" placeholder="글 검색" autocomplete="off" aria-label="글 검색"><div class="tb-search-results" role="listbox" hidden></div></div>
       <span class="tb-studios" data-tb-studios><button type="button" class="tb-studios-trigger" aria-haspopup="true" aria-expanded="false">Studios<span class="tb-studios-caret" aria-hidden="true">▾</span></button><span class="tb-studios-menu" role="menu"><a class="tb-studios-item is-current" href="/blog/ko/" role="menuitem" aria-current="page"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6"/><path d="M9 16.5h4"/></svg></span><span class="tsi-tx"><b>Blog</b><small>기술 노트·가이드</small></span><span class="tsi-cur">현재</span></a><a class="tb-studios-item" href="/" role="menuitem"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg></span><span class="tsi-tx"><b>Tools</b><small>계산기·이미지·PDF·동영상</small></span></a><span class="tb-studios-more">+ 더 추가 예정</span></span></span>
-      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="English">🌐 EN</a>
+      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="English"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg><span>EN</span></a>
       <button class="tb-theme-toggle" aria-label="toggle theme"><span class="ti-dark">☾</span><span class="ti-light">☀</span></button>
     </nav>
   </div>
@@ -91,9 +91,9 @@
 <p>이 에러가 발생하는 근본적인 원인과 최신 드라이버인 python-oracledb를 통한 완벽한 해결책을 정리하고자 합니다.</p>
 <h2 id="2-dpi-1047">2. DPI-1047 에러란?</h2>
 <p>SQLAlchemy나 cx_Oracle을 통해 연결 시 발생하는 이 에러는 "Oracle Client 라이브러리를 찾을 수 없음"을 의미합니다.</p>
-<pre class="codehilite"><code class="language-text">sqlalchemy.exc.DatabaseError: (cx_Oracle.DatabaseError) DPI-1047: Cannot locate a 64-bit Oracle Client library:
+<div class="codehilite"><pre><span></span><code>sqlalchemy.exc.DatabaseError: (cx_Oracle.DatabaseError) DPI-1047: Cannot locate a 64-bit Oracle Client library:
 &quot;libclntsh.so: cannot open shared object file: No such file or directory&quot;.
-</code></pre>
+</code></pre></div>
 
 <h2 id="3-arm">3. (이유) 왜 ARM 서버에서만 발생할까?</h2><div class="tb-adfit tb-adfit-post-middle" data-ad-pos="post_middle"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-1gvCOnOVRyjVso72" data-ad-width="300" data-ad-height="250"></ins></div>
 <p>이 문제는 서버 CPU 아키텍처와 라이브러리 간의 불일치 때문에 발생합니다.</p>
@@ -137,36 +137,36 @@
 </table></div>
 <h3 id="41-sqlalchemy">4.1 SQLAlchemy 예제 및 설정</h3>
 <p><strong>1. 라이브러리 설치</strong></p>
-<pre class="codehilite"><code class="language-bash">pip install oracledb
-</code></pre>
+<div class="codehilite"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>oracledb
+</code></pre></div>
 
 <p><strong>2. 코드 구현 예제</strong></p>
 <p><strong>2.1 SQLAlchemy URL 연동</strong></p>
 <p>cx_Oracle사용시 아래와 같이 oracle+cx_oracle:// 로 시작하는 것을 확인할 수 있습니다.</p>
-<pre class="codehilite"><code class="language-python"># [x86_64 전용 / ARM에서는 에러 발생 확률 높음]
-# 시스템의 libclntsh.so 파일을 찾아 헤매는 방식
-SQLALCHEMY_DATABASE_URL = f&quot;oracle+cx_oracle://{user}:{password}@{host}:{port}/?service_name={service_name}&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="c1"># [x86_64 전용 / ARM에서는 에러 발생 확률 높음]</span>
+<span class="c1"># 시스템의 libclntsh.so 파일을 찾아 헤매는 방식</span>
+<span class="n">SQLALCHEMY_DATABASE_URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;oracle+cx_oracle://</span><span class="si">{</span><span class="n">user</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">password</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">port</span><span class="si">}</span><span class="s2">/?service_name=</span><span class="si">{</span><span class="n">service_name</span><span class="si">}</span><span class="s2">&quot;</span>
+</code></pre></div>
 
 <p>oracledb방식 (권장 방식 SQLAlchemy URL로 연동시)</p>
-<pre class="codehilite"><code class="language-python">from sqlalchemy import create_engine
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">sqlalchemy</span> <span class="kn">import</span> <span class="n">create_engine</span>
 
-# JSON/환경변수 로드 시 보이지 않는 공백 제거는 필수입니다.
-user = db.get(&quot;user&quot;).strip()
-password = db.get(&quot;password&quot;).strip()
-host = db.get(&quot;host&quot;).strip()
-port = db.get(&quot;port&quot;)
-service_name = db.get(&quot;service_name&quot;).strip()
+<span class="c1"># JSON/환경변수 로드 시 보이지 않는 공백 제거는 필수입니다.</span>
+<span class="n">user</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;user&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">password</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;password&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">host</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;host&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">port</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;port&quot;</span><span class="p">)</span>
+<span class="n">service_name</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;service_name&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
-# python-oracledb Thin 모드용 URL 스키마 사용
-SQLALCHEMY_DATABASE_URL = f&quot;oracle+oracledb://{user}:{password}@{host}:{port}/?service_name={service_name}&quot;
+<span class="c1"># python-oracledb Thin 모드용 URL 스키마 사용</span>
+<span class="n">SQLALCHEMY_DATABASE_URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;oracle+oracledb://</span><span class="si">{</span><span class="n">user</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">password</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">port</span><span class="si">}</span><span class="s2">/?service_name=</span><span class="si">{</span><span class="n">service_name</span><span class="si">}</span><span class="s2">&quot;</span>
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+<span class="n">engine</span> <span class="o">=</span> <span class="n">create_engine</span><span class="p">(</span><span class="n">SQLALCHEMY_DATABASE_URL</span><span class="p">)</span>
 
-# 연결 테스트
-with engine.connect() as conn:
-    print(&quot;Connected to Oracle DB successfully on ARM(aarch64) server!&quot;)
-</code></pre>
+<span class="c1"># 연결 테스트</span>
+<span class="k">with</span> <span class="n">engine</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Connected to Oracle DB successfully on ARM(aarch64) server!&quot;</span><span class="p">)</span>
+</code></pre></div>
 
 <div class="callout">
 💡 <strong>Tip:</strong> JSON이나 .env 파일에서 정보를 불러올 때 눈에 보이지 않는 공백이나 줄바꿈(\n)이 포함되면 접속에 실패한 경우가 있었습니다. 예를 들어 비밀번호 마지막이 !와 같은 특수문자로 끝나는 경우. 따라서 마지막에 strip() 처리를 해주었습니다.
@@ -175,40 +175,40 @@ with engine.connect() as conn:
 <p><strong>2.2 Native 연동 (Driver Library 호출)</strong></p>
 <p><strong>1. cx_Oracle 방식 (전통적인 Thick 모드 방식)</strong></p>
 <p>C 라이브러리에 의존하기 때문에, 코드 레벨에서 라이브러리 경로를 초기화해주는 과정이 필요하며 아키텍처가 맞지 않으면 여기서 바로 에러가 터집니다. (cx_Oracle 방식: 복잡한 초기화)</p>
-<pre class="codehilite"><code class="language-python">import cx_Oracle
-import os
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">cx_Oracle</span>
+<span class="kn">import</span> <span class="nn">os</span>
 
-# instantclinet를 불러와야 함
-lib_dir = &quot;/opt/oracle/instantclient_21_10&quot;
+<span class="c1"># instantclinet를 불러와야 함</span>
+<span class="n">lib_dir</span> <span class="o">=</span> <span class="s2">&quot;/opt/oracle/instantclient_21_10&quot;</span>
 
-try:
-    # 라이브러리 수동 초기화 (Thick 모드 필수 과정)
-    cx_Oracle.init_oracle_client(lib_dir=lib_dir)
-except Exception as e:
-    print(f&quot;라이브러리 로드 실패 (DPI-1047 발생): {e}&quot;)
+<span class="k">try</span><span class="p">:</span>
+    <span class="c1"># 라이브러리 수동 초기화 (Thick 모드 필수 과정)</span>
+    <span class="n">cx_Oracle</span><span class="o">.</span><span class="n">init_oracle_client</span><span class="p">(</span><span class="n">lib_dir</span><span class="o">=</span><span class="n">lib_dir</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;라이브러리 로드 실패 (DPI-1047 발생): </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-# 접속 정보
-dsn = cx_Oracle.makedsn(&quot;host&quot;, 1521, service_name=&quot;sn&quot;)
-conn = cx_Oracle.connect(user=&quot;user&quot;, password=&quot;password&quot;, dsn=dsn)
-</code></pre>
+<span class="c1"># 접속 정보</span>
+<span class="n">dsn</span> <span class="o">=</span> <span class="n">cx_Oracle</span><span class="o">.</span><span class="n">makedsn</span><span class="p">(</span><span class="s2">&quot;host&quot;</span><span class="p">,</span> <span class="mi">1521</span><span class="p">,</span> <span class="n">service_name</span><span class="o">=</span><span class="s2">&quot;sn&quot;</span><span class="p">)</span>
+<span class="n">conn</span> <span class="o">=</span> <span class="n">cx_Oracle</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="n">dsn</span><span class="o">=</span><span class="n">dsn</span><span class="p">)</span>
+</code></pre></div>
 
 <p><strong>2. python-oracledb (최신 Thin 모드 방식) - (권장 방식)</strong></p>
 <p>라이브러리 경로 지정 자체가 필요 없습니다. 아키텍처와 상관없이 순수 파이썬 코드로만 동작합니다.</p>
-<pre class="codehilite"><code class="language-python">import oracledb
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">oracledb</span>
 
-try:
-    # 별도의 설정 없이 바로 연결 (기본이 Thin 모드)
-    conn = oracledb.connect(
-        user=&quot;user&quot;,
-        password=&quot;password&quot;,
-        host=&quot;host&quot;,
-        port=1521,
-        service_name=&quot;sn&quot;
-    )
-    print(&quot;Thin 모드로 접속 성공!&quot;)
-except Exception as e:
-    print(f&quot;접속 실패: {e}&quot;)
-</code></pre>
+<span class="k">try</span><span class="p">:</span>
+    <span class="c1"># 별도의 설정 없이 바로 연결 (기본이 Thin 모드)</span>
+    <span class="n">conn</span> <span class="o">=</span> <span class="n">oracledb</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+        <span class="n">user</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span>
+        <span class="n">password</span><span class="o">=</span><span class="s2">&quot;password&quot;</span><span class="p">,</span>
+        <span class="n">host</span><span class="o">=</span><span class="s2">&quot;host&quot;</span><span class="p">,</span>
+        <span class="n">port</span><span class="o">=</span><span class="mi">1521</span><span class="p">,</span>
+        <span class="n">service_name</span><span class="o">=</span><span class="s2">&quot;sn&quot;</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Thin 모드로 접속 성공!&quot;</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;접속 실패: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
 
 <p>보시다시피 cx_Oracle은 시스템에 설치된 Oracle Client 라이브러리를 직접 호출해야 하는 번거로움이 있지만, python-oracledb는 그런 과정이 완전히 생략됩니다. oracledb드라이버를 사용시 별도의 라이브러리 초기화 과정(init_oracle_client)이 전혀 필요 없으며 x86, ARM 아키텍처 상관없이 즉시 실행 가능합니다.</p>
 <p>AWS EC2를 ARM 아키텍처로 사용시, Python-Oracle DB연동에 있어 python-oracledb 드라이버는 필수적인 요소입니다.</p>
@@ -230,7 +230,9 @@ except Exception as e:
 
     <aside class="tb-sidebar">
   <div class="tb-sidebar-sticky">
-    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3><ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/web-dev/"><span>Web Development</span><span class="tb-side-count">5</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/career/"><span>취업 / 이직</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/grad-school/"><span>대학원</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/conferences/"><span>컨퍼런스</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/growth/"><span>운영·SEO·광고</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/seo/"><span>SEO·검색엔진</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/analytics/"><span>데이터 분석</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/ads/"><span>광고·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/ko/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script></section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">최근 글</h3><ul class="tb-side-recent"><li><a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">Cloudflare Workers + D1로 방문자 통계 대시보드 만들기 — 서버 없이, 설정부터 코드까지</a></li><li><a href="/blog/ko/cloudflare-worker-d1-analytics/">백엔드 서버 0대로 만든 서비스 — 프론트엔드만으론 막히는 두 순간, Cloudflare Workers로 뚫기</a></li><li><a href="/blog/ko/career-samsung-dx-gcs-2026/">[경력] 삼성전자 DX G-CS 경력 채용 면접 후기 (AI Vision·데이터 최적화)</a></li><li><a href="/blog/ko/kaist-grad-mech-interview/">[입시] KAIST 대학원 면접 후기 (기계공학과) - 전공 구술시험 질문과 최종 탈락</a></li><li><a href="/blog/ko/yonsei-grad-mech-interview/">[입시] 연세대 대학원 면접 후기 (기계공학과) - 구술시험 질문과 일정</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">태그</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/ko/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#통계">#통계 <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#코딩테스트">#코딩테스트 <span>6</span></a><a class="tb-side-tag" href="/blog/ko/tags/#신입공채">#신입공채 <span>5</span></a><a class="tb-side-tag" href="/blog/ko/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#기계공학">#기계공학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#대학원">#대학원 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#열역학">#열역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#유체역학">#유체역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#후기">#후기 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#고체역학">#고체역학 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#네트워크">#네트워크 <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/ko/tags/">전체 태그 (258) →</a></div></section>
+    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3>
+          <ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/web-dev/"><span>Web Development</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/career/"><span>취업 / 이직</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/grad-school/"><span>대학원</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/conferences/"><span>컨퍼런스</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/growth/"><span>운영·SEO·광고</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/seo/"><span>SEO·검색엔진</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/analytics/"><span>데이터 분석</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/ads/"><span>광고·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/ko/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script>
+        </section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">최근 글</h3><ul class="tb-side-recent"><li><a href="/blog/ko/browser-local-tool-concierge-agent/">외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록</a></li><li><a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">Cloudflare Workers + D1로 방문자 통계 대시보드 만들기 — 서버 없이, 설정부터 코드까지</a></li><li><a href="/blog/ko/cloudflare-worker-d1-analytics/">백엔드 서버 0대로 만든 서비스 — 프론트엔드만으론 막히는 두 순간, Cloudflare Workers로 뚫기</a></li><li><a href="/blog/ko/career-samsung-dx-gcs-2026/">[경력] 삼성전자 DX G-CS 경력 채용 면접 후기 (AI Vision·데이터 최적화)</a></li><li><a href="/blog/ko/kaist-grad-mech-interview/">[입시] KAIST 대학원 면접 후기 (기계공학과) - 전공 구술시험 질문과 최종 탈락</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">태그</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/ko/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#통계">#통계 <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#코딩테스트">#코딩테스트 <span>6</span></a><a class="tb-side-tag" href="/blog/ko/tags/#신입공채">#신입공채 <span>5</span></a><a class="tb-side-tag" href="/blog/ko/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#기계공학">#기계공학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#대학원">#대학원 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#열역학">#열역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#유체역학">#유체역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#후기">#후기 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#고체역학">#고체역학 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#네트워크">#네트워크 <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/ko/tags/">전체 태그 (269) →</a></div></section>
   </div>
 </aside>
   </div>
@@ -247,7 +249,7 @@ except Exception as e:
 </footer>
 
 <script src="assets/script.js?v=1780059846"></script>
-<script src="assets/sidebar.js?v=1783710377"></script>
+<script src="assets/sidebar.js?v=1798162219"></script>
 <script src="assets/nav.js?v=1779678971"></script>
 <script src="assets/anchors.js?v=1779960701"></script>
 <script src="assets/copy-code.js?v=1784405090"></script>

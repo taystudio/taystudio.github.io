@@ -13,7 +13,7 @@
 <meta name="description" content="리눅스/macOS에서 PATH를 잘못 덮어써 ls·vi·vim 같은 기본 명령어가 &#39;command not found&#39;로 안 먹을 때, echo $PATH로 확인하고 export PATH로 기본 경로(/bin·/usr/bin 등)를 복구하는 방법. :$PATH로 기존 경로를 유지하는 원리까지.">
 <link rel="canonical" href="https://taystudios.com/blog/ko/command-not-found-linux-path/">
 
-<meta name="googlebot" content="noindex, follow">
+<meta name="robots" content="noindex, follow">
 <meta property="og:title" content="Linux &#39;command not found&#39; (ls·vi·vim) 해결 — PATH 환경변수 복구 · TayLee Tech &amp; Career Blog">
 <meta property="og:description" content="리눅스/macOS에서 PATH를 잘못 덮어써 ls·vi·vim 같은 기본 명령어가 &#39;command not found&#39;로 안 먹을 때, echo $PATH로 확인하고 export PATH로 기본 경로(/bin·/usr/bin 등)를 복구하는 방법. :$PATH로 기존 경로를 유지하는 원리까지.">
 <meta property="og:url" content="https://taystudios.com/blog/ko/command-not-found-linux-path/">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://taystudios.com/blog/assets/posts/command-not-found-linux-path/cover.webp"><meta name="twitter:image" content="https://taystudios.com/blog/assets/posts/command-not-found-linux-path/cover.webp">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Linux 'command not found' (ls·vi·vim) 해결 — PATH 환경변수 복구", "description": "리눅스/macOS에서 PATH를 잘못 덮어써 ls·vi·vim 같은 기본 명령어가 'command not found'로 안 먹을 때, echo $PATH로 확인하고 export PATH로 기본 경로(/bin·/usr/bin 등)를 복구하는 방법. :$PATH로 기존 경로를 유지하는 원리까지.", "datePublished": "2024-10-19T00:00:00+09:00", "dateModified": "2024-10-19T00:00:00+09:00", "author": {"@type": "Person", "name": "TayLee"}, "publisher": {"@type": "Organization", "name": "TayLee Tech & Career Blog", "logo": {"@type": "ImageObject", "url": "https://taystudios.com/og-image.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://taystudios.com/blog/ko/command-not-found-linux-path/"}, "image": ["https://taystudios.com/blog/assets/posts/command-not-found-linux-path/cover.webp"], "keywords": "Linux, macOS, PATH, 환경변수, zsh, command not found"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TayLee Tech & Career Blog", "item": "https://taystudios.com/blog/ko/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://taystudios.com/blog/ko/category/web-dev/"}, {"@type": "ListItem", "position": 3, "name": "Linux 'command not found' (ls·vi·vim) 해결 — PATH 환경변수 복구", "item": "https://taystudios.com/blog/ko/command-not-found-linux-path/"}]}</script><meta property="article:published_time" content="2024-10-19T00:00:00+09:00"><meta property="article:modified_time" content="2024-10-19T00:00:00+09:00"><meta property="article:tag" content="Linux"><meta property="article:tag" content="macOS"><meta property="article:tag" content="PATH"><meta property="article:tag" content="환경변수"><meta property="article:tag" content="zsh"><meta property="article:tag" content="command not found">
-<link rel="stylesheet" href="assets/style.css?v=1791381200">
+<link rel="stylesheet" href="assets/style.css?v=1798162071">
 <style>:root { --accent: #3f6f54; }</style>
 <script>(function(){try{var t=localStorage.getItem("taystudio.theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.classList.add("dark");var s=JSON.parse(localStorage.getItem("tayblog_settings")||"null");if(s&&s.themeAccent)document.documentElement.style.setProperty("--accent",s.themeAccent);}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-79C40NJRYT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-79C40NJRYT');</script>
@@ -36,10 +36,10 @@
   <div class="tb-header-inner">
     <a class="tb-logo" href="/blog/ko/"><span class="tb-logomark" aria-hidden="true">T</span>TayLee Tech &amp; Career Blog</a>
     <nav class="tb-nav">
-      <a class="tb-nav-hide-sm" href="/blog/ko/">Home</a><a class="tb-nav-hide-sm" href="/blog/ko/tags/">Tags</a><a class="tb-nav-hide-sm" href="/blog/admin/" title="관리자 (외부 접근 시 403)">🔒 Admin</a>
+      <a class="tb-nav-hide-sm" href="/blog/ko/">Home</a><a class="tb-nav-hide-sm" href="/blog/ko/tags/">Tags</a><a class="tb-nav-hide-sm tb-nav-ic-link" href="/blog/admin/" title="관리자 (외부 접근 시 403)"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
       <div class="tb-search" data-tb-search data-lang="ko"><input type="search" class="tb-search-input" placeholder="글 검색" autocomplete="off" aria-label="글 검색"><div class="tb-search-results" role="listbox" hidden></div></div>
       <span class="tb-studios" data-tb-studios><button type="button" class="tb-studios-trigger" aria-haspopup="true" aria-expanded="false">Studios<span class="tb-studios-caret" aria-hidden="true">▾</span></button><span class="tb-studios-menu" role="menu"><a class="tb-studios-item is-current" href="/blog/ko/" role="menuitem" aria-current="page"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6"/><path d="M9 16.5h4"/></svg></span><span class="tsi-tx"><b>Blog</b><small>기술 노트·가이드</small></span><span class="tsi-cur">현재</span></a><a class="tb-studios-item" href="/" role="menuitem"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg></span><span class="tsi-tx"><b>Tools</b><small>계산기·이미지·PDF·동영상</small></span></a><span class="tb-studios-more">+ 더 추가 예정</span></span></span>
-      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="English">🌐 EN</a>
+      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="English"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg><span>EN</span></a>
       <button class="tb-theme-toggle" aria-label="toggle theme"><span class="ti-dark">☾</span><span class="ti-light">☀</span></button>
     </nav>
   </div>
@@ -86,12 +86,12 @@
 </style>
 <h2 id="_1">문제 발생</h2>
 <p>리눅스 계열 OS에서 환경변수 설정을 하다 잘못 건드리면, <code>ls</code>·<code>vi</code> 같은 기본 명령어를 인식하지 못할 때가 있다.</p>
-<pre class="codehilite"><code class="language-text"># macOS의 경우 (zsh)
+<div class="codehilite"><pre><span></span><code># macOS의 경우 (zsh)
 zsh: command not found: ls
 
 # Ubuntu의 경우 (bash)
 bash: ls: command not found
-</code></pre>
+</code></pre></div>
 
 <p>이 글에서는 어쩌다 이 문제가 발생했는지, 그리고 어떻게 해결하는지를 살펴본다. (환경변수(PATH) 개념이 처음이라면, Windows에서의 PATH 설정을 다룬 아래 글도 함께 참고하면 좋다.)</p>
 <a class="tb-embed-card" href="/blog/ko/python-windows-install-path/"><div class="tb-embed-thumb"><img src="assets/posts/python-windows-install-path/cover.webp" alt="윈도우 Python 설치 + 환경변수(PATH) 설정 — &#39;python&#39; 명령어 인식 안 될 때" loading="lazy" width="512" height="179"></div><div class="tb-embed-body"><div class="tb-embed-title">윈도우 Python 설치 + 환경변수(PATH) 설정 — &#39;python&#39; 명령어 인식 안 될 때</div><div class="tb-embed-excerpt">윈도우에서 Python을 설치하고 시스템 환경변수(PATH)에 설치 경로와 Scripts(pip) 경로를 등록해, cmd에서 &#39;python&#39;·&#39;pip&#39;만 입력해도 실행되게 하는 과정. USER/SYSTEM 변수 차이와 pip로 설치한 라이브러리의 site-packages 구조까지 정리.</div><div class="tb-embed-src">taystudios.com/blog</div></div></a>
@@ -99,42 +99,42 @@ bash: ls: command not found
 <p>macOS도 리눅스 계열의 일종이므로, 다른 리눅스(Ubuntu·CentOS)에서도 거의 똑같이 적용된다. 여기서는 macOS(zsh) 기준으로 설명한다.</p>
 </blockquote>
 <h2 id="1">1. 환경변수 설정 — 문제가 발생한 원인</h2>
-<pre class="codehilite"><code class="language-bash"># Home Directory (프롬프트에 ~ 로 시작)
-thlee@MacBookAir ~ % ls -ial
+<div class="codehilite"><pre><span></span><code><span class="c1"># Home Directory (프롬프트에 ~ 로 시작)</span>
+thlee@MacBookAir<span class="w"> </span>~<span class="w"> </span>%<span class="w"> </span>ls<span class="w"> </span>-ial
 
-# 결과 (일부)
--rw-------  1 thlee  staff  25246 .zsh_history
-drwx------ 27 thlee  staff    864 .zsh_sessions
--rw-r--r--  1 thlee  staff    314 .zshrc
-</code></pre>
+<span class="c1"># 결과 (일부)</span>
+-rw-------<span class="w">  </span><span class="m">1</span><span class="w"> </span>thlee<span class="w">  </span>staff<span class="w">  </span><span class="m">25246</span><span class="w"> </span>.zsh_history
+drwx------<span class="w"> </span><span class="m">27</span><span class="w"> </span>thlee<span class="w">  </span>staff<span class="w">    </span><span class="m">864</span><span class="w"> </span>.zsh_sessions
+-rw-r--r--<span class="w">  </span><span class="m">1</span><span class="w"> </span>thlee<span class="w">  </span>staff<span class="w">    </span><span class="m">314</span><span class="w"> </span>.zshrc
+</code></pre></div>
 
 <p>리눅스 계열의 환경변수 설정은 각 셸의 <strong>rc 파일(run commands)</strong>에 작성한다. 이 파일은 숨김 파일(맨 앞 <code>.</code>)이다. zsh는 <code>.zshrc</code>, bash는 <code>.bashrc</code>.</p>
-<pre class="codehilite"><code class="language-bash">thlee@MacBookAir ~ % vim ~/.zshrc
-</code></pre>
+<div class="codehilite"><pre><span></span><code>thlee@MacBookAir<span class="w"> </span>~<span class="w"> </span>%<span class="w"> </span>vim<span class="w"> </span>~/.zshrc
+</code></pre></div>
 
 <p>vim으로 홈 디렉터리(<code>~</code>)의 <code>.zshrc</code>를 연다.</p>
 <p><img alt=".zshrc에 export PATH로 Python 경로를 설정한 화면" src="assets/posts/command-not-found-linux-path/img1.webp" width="1128" height="736" loading="lazy">
 <em>그림 1. 환경 변수 설정</em></p>
-<pre class="codehilite"><code class="language-bash">export PATH=&quot;/Library/Frameworks/Python.framework/Versions/3.11/bin&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;/Library/Frameworks/Python.framework/Versions/3.11/bin&quot;</span>
+</code></pre></div>
 
 <p>그림 1처럼 Python 환경변수를 설정하고 싶어 위와 같이 <code>PATH</code>를 설정했다. 그리고 적용을 위해 <code>source</code> 명령을 입력했다.</p>
-<pre class="codehilite"><code class="language-bash">thlee@MacBookAir ~ % source ~/.zshrc
-</code></pre>
+<div class="codehilite"><pre><span></span><code>thlee@MacBookAir<span class="w"> </span>~<span class="w"> </span>%<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/.zshrc
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-bash">thlee@MacBookAir ~ % python3
-Python 3.11.6 (...) on darwin
+<div class="codehilite"><pre><span></span><code>thlee@MacBookAir<span class="w"> </span>~<span class="w"> </span>%<span class="w"> </span>python3
+Python<span class="w"> </span><span class="m">3</span>.11.6<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span>on<span class="w"> </span>darwin
 &gt;&gt;&gt;
-</code></pre>
+</code></pre></div>
 
 <p><code>python3</code>를 치니 Python 인터프리터가 실행됐다. <code>/Library/Frameworks/Python.framework/Versions/3.11/bin</code> 경로의 python3 실행 파일이 작동한 것이다.</p>
 <h2 id="2-command-not-found">2. command not found 발생</h2><div class="tb-adfit tb-adfit-post-middle" data-ad-pos="post_middle"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-1gvCOnOVRyjVso72" data-ad-width="300" data-ad-height="250"></ins></div>
 <p>그런데 이때부터 <code>ls</code>·<code>vim</code>이 먹지 않기 시작했다.</p>
-<pre class="codehilite"><code class="language-text">thlee@MacBookAir ~ % ls
+<div class="codehilite"><pre><span></span><code>thlee@MacBookAir ~ % ls
 zsh: command not found: ls
 thlee@MacBookAir ~ % vim ~/.zshrc
 zsh: command not found: vim
-</code></pre>
+</code></pre></div>
 
 <p>이러면 <code>.zshrc</code>/<code>.bashrc</code>에서 환경변수를 다시 수정할 수조차 없다.</p>
 <h3 id="_2">왜 발생했나?</h3>
@@ -147,25 +147,25 @@ zsh: command not found: vim
 <p><code>.zshrc</code>에 못 들어가는데 어떻게 경로를 수정하지?</p>
 </blockquote>
 <p><code>echo</code>는 셸 내장 명령이라 PATH와 무관하게 동작한다. 현재 PATH를 확인해 보자.</p>
-<pre class="codehilite"><code class="language-bash">echo $PATH
+<div class="codehilite"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nv">$PATH</span>
 /Library/Frameworks/Python.framework/Versions/3.11/bin
-</code></pre>
+</code></pre></div>
 
 <p>예상대로 Python 경로만 남아 있다. <code>export</code>로 기본 경로를 다시 추가한다.</p>
-<pre class="codehilite"><code class="language-bash">export PATH=&quot;/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+</code></pre></div>
 
 <p><code>:</code>을 구분자로 <code>/usr/local/bin</code>·<code>/usr/bin</code>·<code>/bin</code>·<code>/usr/sbin</code>·<code>/sbin</code> 5개 경로를 추가해 기본 프로그램을 다시 쓸 수 있게 한다. (예: <code>/bin</code>에 <code>ls</code>, <code>/sbin</code>에 mount 관련 명령이 있다.)</p>
-<pre class="codehilite"><code class="language-bash">thlee@MacBookAir ~ % export PATH=&quot;/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH&quot;
-thlee@MacBookAir ~ % echo $PATH
+<div class="codehilite"><pre><span></span><code>thlee@MacBookAir<span class="w"> </span>~<span class="w"> </span>%<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+thlee@MacBookAir<span class="w"> </span>~<span class="w"> </span>%<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$PATH</span>
 /usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Frameworks/Python.framework/Versions/3.11/bin
-</code></pre>
+</code></pre></div>
 
 <p>그런데 뒤에 이전 Python 경로가 그대로 살아 있다. 여기서 맨 뒤 <code>:$PATH</code>의 역할이 드러난다.</p>
 <h3 id="path"><code>:$PATH</code>의 의미 (중요)</h3>
 <p>환경변수는 대부분 <strong>기존 경로를 유지하면서 새 경로를 추가</strong>하고 싶은 경우가 많다. 단일 경로만 설정해 기존 PATH가 사라지면 불편하므로, <code>:</code>로 경로를 구분해 이어붙인다. <code>$</code>는 현재 환경변수 값을 참조하는 기호로, <code>$PATH</code>는 기존 PATH 값을 가져온다.</p>
-<pre class="codehilite"><code class="language-text">&quot;{새 경로}:$PATH&quot;  =  &quot;{새 경로}:{기존 경로}&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code>&quot;{새 경로}:$PATH&quot;  =  &quot;{새 경로}:{기존 경로}&quot;
+</code></pre></div>
 
 <p>즉 기존 경로를 뒤에 유지하면서 새 경로를 앞에 추가한다는 의미다.</p>
 <p><img alt="PATH 복구 후 ls 명령이 다시 동작하는 화면" src="assets/posts/command-not-found-linux-path/img3.webp" width="1138" height="740" loading="lazy">
@@ -173,15 +173,15 @@ thlee@MacBookAir ~ % echo $PATH
 <p>이제 <code>ls</code>가 다시 동작한다. 단, 이건 현재 셸 세션에만 적용된 임시 복구다. <strong><code>.zshrc</code>/<code>.bashrc</code>에 들어가 설정을 제대로 고쳐야 한다.</strong> 안 고치고 다시 <code>source</code>하면 또 기본 경로가 사라진다.</p>
 <h2 id="_3">결론 요약</h2>
 <p>설명이 필요 없고 결과만 필요하다면, 셸에 아래를 입력하면 사라졌던 기본 명령어 경로가 맨 앞에 복구된다.</p>
-<pre class="codehilite"><code class="language-bash">export PATH=&quot;/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+</code></pre></div>
 
 <p>이후 <code>.zshrc</code>/<code>.bashrc</code>에서 추가하고 싶은 경로 뒤에 <code>:$PATH</code>를 붙이면 된다.</p>
 <p><img alt=".zshrc에 새 경로:$PATH 형태로 최종 설정한 화면" src="assets/posts/command-not-found-linux-path/img4.webp" width="1130" height="738" loading="lazy">
 <em>그림 4. 기존 경로 추가 (최종)</em></p>
 <p>앞으로 어떤 경로를 환경변수로 추가하든 꼭 <code>$PATH</code>를 함께 넣자. 꼭 뒤일 필요는 없다.</p>
-<pre class="codehilite"><code class="language-text">&quot;$PATH:{새 경로}&quot;  =  &quot;{기존 경로}:{새 경로}&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code>&quot;$PATH:{새 경로}&quot;  =  &quot;{기존 경로}:{새 경로}&quot;
+</code></pre></div>
 
 <p>앞에 넣어도 되며 탐색 순서만 달라진다. 다만 <strong>뒤에 붙이는 것을 권장</strong>한다. OS는 PATH의 경로를 순서대로 탐색하므로, 기본 명령어가 뒤로 밀릴수록 탐색이 느려질 수 있다.</p>
 <hr />
@@ -195,7 +195,7 @@ thlee@MacBookAir ~ % echo $PATH
 
       
 
-      <section class="tb-related"><h2>관련 글</h2><ul><li><a href="/blog/ko/cmd-change-drive-windows/">Windows CMD에서 D드라이브로 이동하는 방법 (cd가 안 될 때)</a></li><li><a href="/blog/ko/python-windows-install-path/">윈도우 Python 설치 + 환경변수(PATH) 설정 — &#39;python&#39; 명령어 인식 안 될 때</a></li><li><a href="/blog/ko/web-performance-measure-curl-sips/">웹 성능 측정 — curl·sips·Python 만으로 TTFB·페이지 무게·이미지 audit 다 잡기</a></li><li><a href="/blog/ko/fastapi-getting-started/">Python FastAPI 시작하기 — 개론·설치·Pycharm 실행 (feat. uvicorn)</a></li></ul></section>
+      <section class="tb-related"><h2>관련 글</h2><ul><li><a href="/blog/ko/cmd-change-drive-windows/">Windows CMD에서 D드라이브로 이동하는 방법 (cd가 안 될 때)</a></li><li><a href="/blog/ko/python-windows-install-path/">윈도우 Python 설치 + 환경변수(PATH) 설정 — &#39;python&#39; 명령어 인식 안 될 때</a></li><li><a href="/blog/ko/browser-local-tool-concierge-agent/">외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록</a></li><li><a href="/blog/ko/web-performance-measure-curl-sips/">웹 성능 측정 — curl·sips·Python 만으로 TTFB·페이지 무게·이미지 audit 다 잡기</a></li></ul></section>
 
       <div class="tb-share"><span class="tb-share-label">이 글 공유</span><button type="button" class="tb-share-btn" data-share-copy>🔗 링크 복사</button><a class="tb-share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaystudios.com%2Fblog%2Fko%2Fcommand-not-found-linux-path%2F&amp;text=Linux%20%27command%20not%20found%27%20%28ls%C2%B7vi%C2%B7vim%29%20%ED%95%B4%EA%B2%B0%20%E2%80%94%20PATH%20%ED%99%98%EA%B2%BD%EB%B3%80%EC%88%98%20%EB%B3%B5%EA%B5%AC" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a><a class="tb-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftaystudios.com%2Fblog%2Fko%2Fcommand-not-found-linux-path%2F" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><button type="button" class="tb-share-btn" data-share-native hidden>⋯ 더보기</button></div>
 
@@ -205,7 +205,9 @@ thlee@MacBookAir ~ % echo $PATH
 
     <aside class="tb-sidebar">
   <div class="tb-sidebar-sticky">
-    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3><ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/web-dev/"><span>Web Development</span><span class="tb-side-count">5</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/career/"><span>취업 / 이직</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/grad-school/"><span>대학원</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/conferences/"><span>컨퍼런스</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/growth/"><span>운영·SEO·광고</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/seo/"><span>SEO·검색엔진</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/analytics/"><span>데이터 분석</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/ads/"><span>광고·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/ko/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script></section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">최근 글</h3><ul class="tb-side-recent"><li><a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">Cloudflare Workers + D1로 방문자 통계 대시보드 만들기 — 서버 없이, 설정부터 코드까지</a></li><li><a href="/blog/ko/cloudflare-worker-d1-analytics/">백엔드 서버 0대로 만든 서비스 — 프론트엔드만으론 막히는 두 순간, Cloudflare Workers로 뚫기</a></li><li><a href="/blog/ko/career-samsung-dx-gcs-2026/">[경력] 삼성전자 DX G-CS 경력 채용 면접 후기 (AI Vision·데이터 최적화)</a></li><li><a href="/blog/ko/kaist-grad-mech-interview/">[입시] KAIST 대학원 면접 후기 (기계공학과) - 전공 구술시험 질문과 최종 탈락</a></li><li><a href="/blog/ko/yonsei-grad-mech-interview/">[입시] 연세대 대학원 면접 후기 (기계공학과) - 구술시험 질문과 일정</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">태그</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/ko/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#통계">#통계 <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#코딩테스트">#코딩테스트 <span>6</span></a><a class="tb-side-tag" href="/blog/ko/tags/#신입공채">#신입공채 <span>5</span></a><a class="tb-side-tag" href="/blog/ko/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#기계공학">#기계공학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#대학원">#대학원 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#열역학">#열역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#유체역학">#유체역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#후기">#후기 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#고체역학">#고체역학 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#네트워크">#네트워크 <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/ko/tags/">전체 태그 (258) →</a></div></section>
+    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3>
+          <ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/web-dev/"><span>Web Development</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/career/"><span>취업 / 이직</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/grad-school/"><span>대학원</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/conferences/"><span>컨퍼런스</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/growth/"><span>운영·SEO·광고</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/seo/"><span>SEO·검색엔진</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/analytics/"><span>데이터 분석</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/ads/"><span>광고·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/ko/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script>
+        </section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">최근 글</h3><ul class="tb-side-recent"><li><a href="/blog/ko/browser-local-tool-concierge-agent/">외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록</a></li><li><a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">Cloudflare Workers + D1로 방문자 통계 대시보드 만들기 — 서버 없이, 설정부터 코드까지</a></li><li><a href="/blog/ko/cloudflare-worker-d1-analytics/">백엔드 서버 0대로 만든 서비스 — 프론트엔드만으론 막히는 두 순간, Cloudflare Workers로 뚫기</a></li><li><a href="/blog/ko/career-samsung-dx-gcs-2026/">[경력] 삼성전자 DX G-CS 경력 채용 면접 후기 (AI Vision·데이터 최적화)</a></li><li><a href="/blog/ko/kaist-grad-mech-interview/">[입시] KAIST 대학원 면접 후기 (기계공학과) - 전공 구술시험 질문과 최종 탈락</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">태그</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/ko/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#통계">#통계 <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#코딩테스트">#코딩테스트 <span>6</span></a><a class="tb-side-tag" href="/blog/ko/tags/#신입공채">#신입공채 <span>5</span></a><a class="tb-side-tag" href="/blog/ko/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#기계공학">#기계공학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#대학원">#대학원 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#열역학">#열역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#유체역학">#유체역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#후기">#후기 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#고체역학">#고체역학 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#네트워크">#네트워크 <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/ko/tags/">전체 태그 (269) →</a></div></section>
   </div>
 </aside>
   </div>
@@ -222,7 +224,7 @@ thlee@MacBookAir ~ % echo $PATH
 </footer>
 
 <script src="assets/script.js?v=1780059846"></script>
-<script src="assets/sidebar.js?v=1783710377"></script>
+<script src="assets/sidebar.js?v=1798162219"></script>
 <script src="assets/nav.js?v=1779678971"></script>
 <script src="assets/anchors.js?v=1779960701"></script>
 <script src="assets/copy-code.js?v=1784405090"></script>

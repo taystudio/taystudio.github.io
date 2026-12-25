@@ -86,6 +86,30 @@
     "lang": "ko"
   },
   {
+    "slug": "browser-local-tool-concierge-agent",
+    "title": "외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록",
+    "date": "2026-12-25",
+    "excerpt": "도구가 수십 개로 늘어나면 사용자는 검색어조차 떠올리기 어렵습니다. 그렇다고 외부 LLM API를 붙이면 속도·환각·개인정보 문제가 따라옵니다. 브라우저 로컬 JS만으로 77개 도구 다중 의도 워크플로 라우팅, 채팅창 내 이미지→PDF·PDF 병합·EXIF 제거 직접 실행, 즉시 계산, Chrome 온디바이스 Gemini Nano 보조까지 통합하고 55건 실브라우저 테스트로 다듬은 기록입니다.",
+    "category": [
+      "web-dev"
+    ],
+    "tags": [
+      "JavaScript",
+      "브라우저 AI",
+      "AI 에이전트",
+      "의도 라우팅",
+      "Canvas",
+      "pdf-lib",
+      "Gemini Nano",
+      "프라이버시",
+      "Playwright",
+      "QA",
+      "TayStudio"
+    ],
+    "image": "assets/posts/browser-local-tool-concierge-agent/cover.svg",
+    "lang": "ko"
+  },
+  {
     "slug": "career-hyundai-carcloud-newgrad-2023",
     "title": "[신입 공채] 현대자동차 카클라우드 — 코테 + 1차 면접 (1차 탈락) 후기 (2023 상반기)",
     "date": "2023-05-12",

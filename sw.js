@@ -11,7 +11,7 @@
  * 이전 = `/tools/sw.js` (scope `./tools/`)만 동작. 사이트 4 카테고리 확장 후 root scope로 통합.
  */
 
-const CACHE_VERSION = 'taystudio-v31';  // v31: sw.js url 선언 순서 수정 + /_stats/ 캐시 우회 명시.
+const CACHE_VERSION = 'taystudio-v32';  // v32: TayStudio AI 에이전트 + 공지사항 + 블로그 한·영 글 & SVG 헤더 아이콘.
 
 // install 시 즉시 캐시 — 루트 + 5 카테고리 hub + about + 공용 자산. 도구별 페이지·vendor는 navigate 시 자연 캐싱
 const STATIC_ASSETS = [

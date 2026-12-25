@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-3553250610781349">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3553250610781349" crossorigin="anonymous"></script>
+<base href="../../">
+<link rel="icon" type="image/svg+xml" href="assets/blog-favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/blog-favicon-96.png">
+<link rel="apple-touch-icon" href="assets/blog-favicon-180.png">
+<title>외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록 · TayLee Tech &amp; Career Blog</title>
+<meta name="description" content="도구가 수십 개로 늘어나면 사용자는 검색어조차 떠올리기 어렵습니다. 그렇다고 외부 LLM API를 붙이면 속도·환각·개인정보 문제가 따라옵니다. 브라우저 로컬 JS만으로 77개 도구 다중 의도 워크플로 라우팅, 채팅창 내 이미지→PDF·PDF 병합·EXIF 제거 직접 실행, 즉시 계산, Chrome 온디바이스 Gemini Nano 보조까지 통합하고 55건 실브라우저 테스트로 다듬은 기록입니다.">
+<link rel="canonical" href="https://taystudios.com/blog/ko/browser-local-tool-concierge-agent/">
+
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록 · TayLee Tech &amp; Career Blog">
+<meta property="og:description" content="도구가 수십 개로 늘어나면 사용자는 검색어조차 떠올리기 어렵습니다. 그렇다고 외부 LLM API를 붙이면 속도·환각·개인정보 문제가 따라옵니다. 브라우저 로컬 JS만으로 77개 도구 다중 의도 워크플로 라우팅, 채팅창 내 이미지→PDF·PDF 병합·EXIF 제거 직접 실행, 즉시 계산, Chrome 온디바이스 Gemini Nano 보조까지 통합하고 55건 실브라우저 테스트로 다듬은 기록입니다.">
+<meta property="og:url" content="https://taystudios.com/blog/ko/browser-local-tool-concierge-agent/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TayLee Tech &amp; Career Blog">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://taystudios.com/blog/assets/posts/browser-local-tool-concierge-agent/cover.svg"><meta name="twitter:image" content="https://taystudios.com/blog/assets/posts/browser-local-tool-concierge-agent/cover.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록", "description": "도구가 수십 개로 늘어나면 사용자는 검색어조차 떠올리기 어렵습니다. 그렇다고 외부 LLM API를 붙이면 속도·환각·개인정보 문제가 따라옵니다. 브라우저 로컬 JS만으로 77개 도구 다중 의도 워크플로 라우팅, 채팅창 내 이미지→PDF·PDF 병합·EXIF 제거 직접 실행, 즉시 계산, Chrome 온디바이스 Gemini Nano 보조까지 통합하고 55건 실브라우저 테스트로 다듬은 기록입니다.", "datePublished": "2026-12-25T00:00:00+09:00", "dateModified": "2026-12-25T00:00:00+09:00", "author": {"@type": "Person", "name": "TayLee"}, "publisher": {"@type": "Organization", "name": "TayLee Tech & Career Blog", "logo": {"@type": "ImageObject", "url": "https://taystudios.com/og-image.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://taystudios.com/blog/ko/browser-local-tool-concierge-agent/"}, "image": ["https://taystudios.com/blog/assets/posts/browser-local-tool-concierge-agent/cover.svg"], "keywords": "JavaScript, 브라우저 AI, AI 에이전트, 의도 라우팅, Canvas, pdf-lib, Gemini Nano, 프라이버시, Playwright, QA, TayStudio"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TayLee Tech & Career Blog", "item": "https://taystudios.com/blog/ko/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://taystudios.com/blog/ko/category/web-dev/"}, {"@type": "ListItem", "position": 3, "name": "외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록", "item": "https://taystudios.com/blog/ko/browser-local-tool-concierge-agent/"}]}</script><meta property="article:published_time" content="2026-12-25T00:00:00+09:00"><meta property="article:modified_time" content="2026-12-25T00:00:00+09:00"><meta property="article:tag" content="JavaScript"><meta property="article:tag" content="브라우저 AI"><meta property="article:tag" content="AI 에이전트"><meta property="article:tag" content="의도 라우팅"><meta property="article:tag" content="Canvas"><meta property="article:tag" content="pdf-lib"><meta property="article:tag" content="Gemini Nano"><meta property="article:tag" content="프라이버시"><meta property="article:tag" content="Playwright"><meta property="article:tag" content="QA"><meta property="article:tag" content="TayStudio">
+<link rel="stylesheet" href="assets/style.css?v=1798162071">
+<style>:root { --accent: #3f6f54; }</style>
+<script>(function(){try{var t=localStorage.getItem("taystudio.theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.classList.add("dark");var s=JSON.parse(localStorage.getItem("tayblog_settings")||"null");if(s&&s.themeAccent)document.documentElement.style.setProperty("--accent",s.themeAccent);}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-79C40NJRYT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-79C40NJRYT');</script>
+<script data-goatcounter="https://taystudios.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="tb-header">
+  <div class="tb-header-inner">
+    <a class="tb-logo" href="/blog/ko/"><span class="tb-logomark" aria-hidden="true">T</span>TayLee Tech &amp; Career Blog</a>
+    <nav class="tb-nav">
+      <a class="tb-nav-hide-sm" href="/blog/ko/">Home</a><a class="tb-nav-hide-sm" href="/blog/ko/tags/">Tags</a><a class="tb-nav-hide-sm tb-nav-ic-link" href="/blog/admin/" title="관리자 (외부 접근 시 403)"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
+      <div class="tb-search" data-tb-search data-lang="ko"><input type="search" class="tb-search-input" placeholder="글 검색" autocomplete="off" aria-label="글 검색"><div class="tb-search-results" role="listbox" hidden></div></div>
+      <span class="tb-studios" data-tb-studios><button type="button" class="tb-studios-trigger" aria-haspopup="true" aria-expanded="false">Studios<span class="tb-studios-caret" aria-hidden="true">▾</span></button><span class="tb-studios-menu" role="menu"><a class="tb-studios-item is-current" href="/blog/ko/" role="menuitem" aria-current="page"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6"/><path d="M9 16.5h4"/></svg></span><span class="tsi-tx"><b>Blog</b><small>기술 노트·가이드</small></span><span class="tsi-cur">현재</span></a><a class="tb-studios-item" href="/" role="menuitem"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg></span><span class="tsi-tx"><b>Tools</b><small>계산기·이미지·PDF·동영상</small></span></a><span class="tb-studios-more">+ 더 추가 예정</span></span></span>
+      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="English"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg><span>EN</span></a>
+      <button class="tb-theme-toggle" aria-label="toggle theme"><span class="ti-dark">☾</span><span class="ti-light">☀</span></button>
+    </nav>
+  </div>
+  <script>(function(){var a=document.querySelector('[data-lang-toggle]');if(!a)return;var isEn=/^\/blog\/en(\/|$)/.test(location.pathname);var opp=isEn?'ko':'en';var alt=document.querySelector('link[rel="alternate"][hreflang="'+opp+'"]');var target;if(alt){try{target=new URL(alt.getAttribute('href')||'',location.origin).pathname;}catch(e){target=alt.getAttribute('href');}}if(!target){target=isEn?'/blog/ko/':'/blog/en/';}a.setAttribute('href',target);})();</script>
+  <script>(function(){var s=document.querySelector('[data-tb-studios]');if(!s)return;var b=s.querySelector('.tb-studios-trigger');function o(on){s.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');}b.addEventListener('click',function(e){e.stopPropagation();o(!s.classList.contains('open'));});document.addEventListener('click',function(e){if(!s.contains(e.target))o(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')o(false);});})();</script>
+  <script src="assets/search.js" defer></script>
+</header>
+
+<main class="tb-main">
+  <div class="tb-container">
+    <article class="tb-content">
+
+      <header class="tb-article-header">
+        <nav class="tb-breadcrumb" aria-label="breadcrumb"><a href="/blog/ko/">TayLee Tech &amp; Career Blog</a><span class="tb-bc-sep" aria-hidden="true">›</span><a href="/blog/ko/category/web-dev/">Web Development</a><span class="tb-bc-sep" aria-hidden="true">›</span><span aria-current="page">외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록</span></nav>
+        <h1 class="tb-article-title">외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록</h1>
+        <div class="tb-article-meta">
+          <time>2026.12.25</time>
+          <span>·</span><span>#JavaScript #브라우저 AI #AI 에이전트 #의도 라우팅 #Canvas #pdf-lib #Gemini Nano #프라이버시 #Playwright #QA #TayStudio</span>
+        </div>
+      </header>
+
+      <nav class="tb-toc" aria-label="목차"><div class="tb-toc-title">목차</div><ul><li class="tb-toc-h2"><a href="#llm-api-ai">왜 외부 LLM API 대신 브라우저 로컬 AI 에이전트를 선택했나</a></li><li class="tb-toc-h2"><a href="#4">4계층 하이브리드 처리 파이프라인</a></li><li class="tb-toc-h2"><a href="#1-0ms">1. 단일 카탈로그 동적 로드와 초기 렌더링 영향 0ms</a></li><li class="tb-toc-h2"><a href="#2-canvas-pdf-lib">2. 채팅창 안에서 실파일 바로 변환하기 (Canvas + 로컬 pdf-lib)</a></li><li class="tb-toc-h2"><a href="#3-3">3. 복잡한 3단계 질문을 실행 순서대로 정렬하기</a></li><li class="tb-toc-h2"><a href="#4-chrome-ai-gemini-nano-0">4. Chrome 내장 AI (Gemini Nano) 점진적 통합과 환각 0% 가드</a></li><li class="tb-toc-h2"><a href="#5-playwright-55-6">5. Playwright 55건 실브라우저 테스트에서 실제로 잡은 버그 6가지</a></li></ul></nav>
+
+      <div class="tb-adfit tb-adfit-post-top" data-ad-pos="post_top"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-80LnKknEiRptaI3r" data-ad-width="300" data-ad-height="250"></ins></div>
+
+      <div class="tb-prose" data-table-style="classic">
+<style>
+.tb-content p { line-height:1.95; letter-spacing:-0.01em; margin:30px 0; word-break:keep-all; }
+.tb-content li { line-height:1.9; letter-spacing:-0.01em; margin:10px 0; }
+.tb-content ul, .tb-content ol { margin:20px 0; }
+.tb-content h2 { margin:64px 0 22px; letter-spacing:-0.02em; }
+.tb-content h3 { margin:44px 0 16px; letter-spacing:-0.015em; }
+.tb-content blockquote { letter-spacing:-0.01em; line-height:1.85; margin:30px 0; padding:12px 18px; }
+.tb-content blockquote p { margin:6px 0; line-height:1.85; }
+.tb-content blockquote p:first-child { margin-top:0; }
+.tb-content blockquote p:last-child { margin-bottom:0; }
+.tb-content hr { margin:48px 0; }
+.tb-content .callout { background:#eef2f7; border-left:3px solid #2563eb; border-radius:6px; padding:14px 18px 14px 16px; margin:24px 0; line-height:1.85; letter-spacing:-0.005em; color:#2d2d2d; }
+.tb-content .callout p { margin:6px 0; line-height:1.85; }
+.tb-content .callout p:first-child { margin-top:0; }
+.tb-content .callout p:last-child { margin-bottom:0; }
+</style>
+
+<blockquote>
+<p><strong>결론 먼저</strong>: TayStudio의 도구가 한국어 77개, 영문 44개로 늘어나면서 <em>"원하는 도구가 어디 있는지 찾기 어렵다"</em>, <em>"이미지 올려서 바로 PDF로 만들어주면 좋겠다"</em>는 니즈가 겹쳤습니다. 외부 LLM API를 붙이는 대신 <strong>브라우저 안에서 100% 로컬로 동작하는 <code>TayStudio AI 에이전트</code>(<code>tool-agent.js</code>)</strong>를 직접 구현했습니다. 빠른 도구 찾기 + 즉시 계산 + 채팅 내 실파일 직접 변환·병합 + Chrome 온디바이스 AI(<code>Gemini Nano</code>) 보조를 하나로 통합하고, Playwright 실브라우저로 총 <strong>55건(한·영 복합 질문·실파일 바이너리·Gemini 비활성 로컬 폴백)</strong> 검증까지 마친 기록을 정리합니다.</p>
+</blockquote>
+<h2 id="llm-api-ai">왜 외부 LLM API 대신 브라우저 로컬 AI 에이전트를 선택했나</h2>
+<p>유틸리티 사이트에 범용 외부 LLM 챗봇을 붙이면 실무에서 세 가지 문제가 바로 드러납니다.</p>
+<ol>
+<li><strong>환각(Hallucination) 리스크</strong>: 사용자가 <em>"한글(HWP) 문서를 PDF로 바꿔줄 수 있어?"</em>라고 물었을 때, 범용 LLM은 사이트에 없는 기능을 있다고 안내하거나 존재하지 않는 URL을 만들어내기 쉽습니다.</li>
+<li><strong>프라이버시 원칙 충돌</strong>: TayStudio의 핵심 원칙은 <em>"사용자의 파일과 입력 데이터가 외부 서버로 나가지 않는다"</em>입니다. 사진이나 계약서 PDF, 연봉·체중 같은 민감한 수치를 외부 챗봇 API로 넘기는 순간 이 원칙이 무너집니다.</li>
+<li><strong>링크만 던져주는 한계와 응답 지연</strong>: 단순 링크 추천만 하면 사용자가 결국 페이지를 옮겨 다시 파일을 올려야 하고, 매 질문마다 LLM 왕복을 기다리면 <code>"안녕"</code>이나 간단한 계산조차 느려집니다.</li>
+</ol>
+<p>그래서 <strong>"말로 빠르게 도구를 찾아주고, 계산은 즉시 답하고, 이미지·PDF는 채팅창 안에서 바로 변환해 파일까지 만들어주며, 애매한 상황 질문만 온디바이스 AI가 보조하는 4계층 로컬 에이전트"</strong>로 설계했습니다.</p>
+<h2 id="4">4계층 하이브리드 처리 파이프라인</h2>
+<p>입력이 들어오면 외부 서버 요청 없이 브라우저 안에서 아래 4계층을 순서대로 통과합니다.</p>
+<div style="max-width:740px;margin:30px auto;">
+<svg viewBox="0 0 760 236" style="width:100%;height:auto;display:block" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" role="img" aria-label="자연어 입력과 파일 첨부가 1단계 즉시 응답 및 파일 실행, 2단계 로컬 도구 검색 및 계산, 3단계 Chrome 온디바이스 Gemini Nano 보조를 거쳐 응답되는 4계층 흐름도">
+  <rect x="12" y="20" width="142" height="68" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="83" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">입력 / 파일 첨부</text>
+  <text x="83" y="69" text-anchor="middle" font-size="11" fill="#475569">채팅 · 📎 · 드래그</text>
+
+  <text x="169" y="58" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+  <rect x="184" y="20" width="164" height="68" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="266" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">1. 실파일 즉시 실행</text>
+  <text x="266" y="69" text-anchor="middle" font-size="11" fill="#475569">Canvas · pdf-lib 직접 생성</text>
+
+  <text x="363" y="58" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+  <rect x="378" y="20" width="174" height="68" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="465" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">2. 로컬 검색·즉시 계산</text>
+  <text x="465" y="69" text-anchor="middle" font-size="11" fill="#475569">77개 도구 순서 · 연봉/BMI</text>
+
+  <text x="567" y="58" text-anchor="middle" font-size="18" fill="#64748b">→</text>
+
+  <rect x="582" y="20" width="166" height="68" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="665" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">3. Chrome AI 보조</text>
+  <text x="665" y="69" text-anchor="middle" font-size="11" fill="#475569">Gemini Nano + 환각 차단</text>
+
+  <rect x="184" y="132" width="564" height="74" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="466" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">0ms 가드 &amp; 크로스 브라우저 안전 폴백</text>
+  <text x="466" y="179" text-anchor="middle" font-size="11.5" fill="#64748b">인사·자음 오타 즉시 응답  |  HWP·자막 미지원 정직 거절  |  세부 편집 시 전용 도구 자동 연결</text>
+  <text x="466" y="196" text-anchor="middle" font-size="11" fill="#64748b">Safari · Edge · Firefox · 모바일은 1~2단계 로컬 엔진으로 100% 동일 동작</text>
+  <path d="M83 88 L83 169 L178 169" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+</svg>
+</div>
+
+<h2 id="1-0ms">1. 단일 카탈로그 동적 로드와 초기 렌더링 영향 0ms</h2>
+<p>도구 목록을 에이전트 코드 안에 하드코딩하면 새 도구가 추가될 때마다 목록이 어긋납니다. 기존 상단 글로벌 검색(<code>Ctrl+K</code> / <code>⌘K</code>)이 이미 사용하는 <code>/common/tool-titles.json</code>을 그대로 읽어오도록 통합했습니다.</p>
+<p>또한 에이전트 스크립트 자체는 <code>window.load</code> 이후 <code>defer</code>로 지연 주입해 첫 화면의 Core Web Vitals(LCP·INP)에는 영향을 주지 않습니다. PDF 처리에 필요한 <code>pdf-lib</code>도 미리 받지 않고 사용자가 실제로 PDF 변환·병합을 실행할 때만 로컬 번들(<code>/pdf/vendor/pdf-lib.min.js</code>)을 동적 로드합니다.</p>
+<h2 id="2-canvas-pdf-lib">2. 채팅창 안에서 실파일 바로 변환하기 (Canvas + 로컬 <code>pdf-lib</code>)</h2><div class="tb-adfit tb-adfit-post-middle" data-ad-pos="post_middle"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-1gvCOnOVRyjVso72" data-ad-width="300" data-ad-height="250"></ins></div>
+<p>사용자가 <code>📎</code> 버튼이나 드래그 앤 드롭으로 파일을 올리면 먼저 앞 64KB 바이너리 헤더만 로컬에서 검사해 JPEG EXIF(<code>Exif\0\0</code>)나 PDF 암호화(<code>/Encrypt</code>) 여부를 알려주고 원클릭 추천 칩을 띄웁니다. 그 뒤 명령을 입력하면 페이지 이동 없이 브라우저 메모리에서 즉시 결과 파일(Blob 다운로드 링크 + 이미지 미리보기 + 용량 절감률)을 생성합니다.</p>
+<ul>
+<li><strong>이미지 → PDF (<code>"PDF로 만들어줘"</code>)</strong>: Canvas로 EXIF를 정리한 뒤 비율과 방향을 맞춰 A4 PDF로 묶어 생성</li>
+<li><strong>PDF 병합 (<code>"하나로 합쳐줘"</code>)</strong>: 첨부한 PDF 2개 이상을 로컬 <code>pdf-lib</code>로 병합해 <code>taystudio-merged.pdf</code> 생성</li>
+<li><strong>사진 복합 처리 (<code>"집주소 지우고 가로 600px WebP로 줄여줘"</code>)</strong>: EXIF/GPS 삭제 + 리사이즈 + WebP/PNG/JPG 변환 + 압축 + 흑백 파이프라인을 한 번에 실행</li>
+<li><strong>이미지 이어붙이기 (<code>"세로로 이어붙여줘"</code>)</strong>: 2장 이상을 세로/가로로 이어붙여 PNG 출력</li>
+</ul>
+<p>간단한 작업은 채팅창에서 끝내되, 페이지 순서 변경·삭제·회전·여백·품질 슬라이더 같은 <strong>세부 편집</strong>이 필요한 경우를 위해 모든 실행 결과 하단에 해당 전용 도구 링크(<code>/pdf/pdf-merge/</code>, <code>/pdf/pdf-edit/</code>, <code>/image/exif-remove/</code>, <code>/image/resize/</code> 등)를 함께 연결했습니다.</p>
+<h2 id="3-3">3. 복잡한 3단계 질문을 실행 순서대로 정렬하기</h2>
+<p>실제 사용자는 도구 이름을 정확히 쳐주지 않습니다. 다음과 같은 일상 구어체로 여러 작업을 섞어 물어봅니다.</p>
+<ul>
+<li><em>"엄마가 아이폰으로 찍어보낸 사진이 윈도우에서 안 열리는데 JPG로 바꾸고 중고나라 올릴 거라 집주소랑 얼굴 모자이크도 하고 싶어"</em></li>
+<li><em>"이직 준비중인데 이력서랑 경력기술서 PDF 하나로 합치고 서명 넣은 다음 비밀번호 걸어서 보내고 싶어"</em></li>
+<li><em>"How do I unlock a PDF I know the password for, split out pages 2 to 5, and turn them into JPG images?"</em></li>
+</ul>
+<p>단순 토큰 점수 합산만 쓰면 한 가지 의도가 점수를 독식하거나 순서가 뒤죽박죽으로 나옵니다. 이를 해결하기 위해 <strong>① 명시적 다중 의도 추출(<code>EXPLICIT_INTENTS</code>)</strong>과 <strong>② 작업 실행 순서 테이블(<code>PIPELINE_ORDER</code>)</strong>을 분리해 항상 실제 작업 순서(<code>STEP 1 HEIC → JPG → STEP 2 모자이크/블러 → STEP 3 EXIF/GPS 제거</code>)로 출력하도록 만들었습니다.</p>
+<h2 id="4-chrome-ai-gemini-nano-0">4. Chrome 내장 AI (<code>Gemini Nano</code>) 점진적 통합과 환각 0% 가드</h2>
+<p>규칙 기반 엔진은 평균 30~50ms로 즉각 응답하고 환각이 없다는 장점이 뚜렷하지만, 사전에 정의하지 않은 일상적·상황형 질문(<em>"있잖아 집에서 중고물품 올리려는데 걱정되는 게 있어"</em>)에는 한계가 있습니다.</p>
+<p>그래서 1~2단계 로컬 엔진이 처리하지 못한 질문에 한해, <strong>Chrome 내장 온디바이스 AI(<code>window.LanguageModel</code> / Gemini Nano)</strong>를 지원하는 브라우저에서만 자동으로 3단계 자연어 보조가 작동하도록 붙였습니다.</p>
+<ul>
+<li>인사(<code>"안녕"</code>)와 자음 오타(<code>"ㅁ럼ㄷ헏ㅈㅁ"</code>)는 0ms 가드로 먼저 걸러내 불필요한 LLM 대기를 차단했습니다.</li>
+<li>Gemini Nano가 호출될 때는 실시간 진행 표시(<code>Chrome AI (Gemini Nano)가 답변을 준비 중...</code>)를 띄워 멈춘 것처럼 보이지 않게 했습니다.</li>
+<li><strong>환각 차단</strong>: LLM이 반환한 경로를 <code>/common/tool-titles.json</code> 실제 카탈로그와 100% 교차 검증해 존재하지 않는 URL은 즉시 제거합니다.</li>
+<li>Safari·Edge·Firefox·모바일에서는 1~2단계 로컬 엔진과 안전 폴백으로 에러 없이 동일하게 동작합니다.</li>
+</ul>
+<h2 id="5-playwright-55-6">5. Playwright 55건 실브라우저 테스트에서 실제로 잡은 버그 6가지</h2>
+<p>한·영 복합 질문, 실파일 바이너리 생성, Gemini Nano 모킹 환각 주입, 그리고 <strong>Chrome AI를 완전히 끈 순수 로컬 JS 24건(Safari/모바일 시뮬레이션)</strong>까지 실브라우저로 돌려보면서 눈으로만 봤으면 놓쳤을 버그 6가지를 바로 잡았습니다.</p>
+<ol>
+<li><strong>페이지 전역 <code>button</code> CSS 충돌</strong>: 홈페이지 전역 <code>button</code> 스타일이 플로팅 버튼과 전송 버튼을 가로 100%로 늘리던 문제 → <code>button.ts-agent-*</code> 명시적 크기 격리로 해결</li>
+<li><strong>소수점 금리 문장 분리 버그</strong>: <code>4.5%</code>·<code>6.5%</code> 소수점이 <code>.</code> 분리기에 잘리던 문제 → 구형 iOS Safari의 정규식 lookbehind 미지원 이슈까지 피하도록 숫자 사이 <code>.</code>만 임시 치환(<code>(\d)\.(\d) -&gt; $1__DOT__$2</code>)해 해결</li>
+<li><strong>한국어 복리 어순 버그</strong>: <code>"매달 50만원씩 연 7.5%로 20년 복리 굴리면 얼마야?"</code>처럼 <code>"복리"</code>가 문장 끝에 올 때 앞쪽의 <code>50만원</code>을 놓치던 문제 → 문장 단위 추출로 보완해 <code>27,860만원</code> 정확 계산</li>
+<li><strong>영문 부분문자열 오탐 버그</strong>: <code>"What should I eat for dinner tonight?"</code>에서 <code>"eat"</code>이 <code>"create"</code> 내부에 부분 일치해 <code>QR 생성기</code>를 오추천하던 문제 → 영문 ASCII 토큰에 단어 경계(<code>\b</code>) 매칭 적용</li>
+<li><strong><code>PDF to Image</code> vs <code>Image to PDF</code> 역방향 오탐</strong>: 영문 질문에 <code>PDF ... into JPG images</code>가 있을 때 <code>Image to PDF</code>가 오발동하던 패턴의 방향성을 엄격히 분리</li>
+<li><strong>입력창 <code>placeholder</code> 따옴표 잘림</strong>: HTML 속성 안 이중따옴표 충돌로 안내 문구가 중도 절단되던 현상을 스크린샷 검수에서 포착해 즉시 수정</li>
+</ol>
+<p>직접 써보고 싶으시다면 <a href="/">TayStudio 메인</a> 우측 하단의 <strong>AI 에이전트</strong> 버튼(영문은 <a href="/en/">TayStudio EN</a>의 <strong>AI Agent</strong>)을 눌러보세요. 헤더의 <strong><code>? 사용법</code></strong> 버튼에서 지원 범위와 원클릭 예시도 바로 확인할 수 있습니다.</p>
+      </div>
+
+      
+
+      <section class="tb-related"><h2>관련 글</h2><ul><li><a href="/blog/ko/web-performance-measure-curl-sips/">웹 성능 측정 — curl·sips·Python 만으로 TTFB·페이지 무게·이미지 audit 다 잡기</a></li><li><a href="/blog/ko/fastapi-getting-started/">Python FastAPI 시작하기 — 개론·설치·Pycharm 실행 (feat. uvicorn)</a></li><li><a href="/blog/ko/command-not-found-linux-path/">Linux &#39;command not found&#39; (ls·vi·vim) 해결 — PATH 환경변수 복구</a></li><li><a href="/blog/ko/cmd-change-drive-windows/">Windows CMD에서 D드라이브로 이동하는 방법 (cd가 안 될 때)</a></li></ul></section>
+
+      <div class="tb-share"><span class="tb-share-label">이 글 공유</span><button type="button" class="tb-share-btn" data-share-copy>🔗 링크 복사</button><a class="tb-share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaystudios.com%2Fblog%2Fko%2Fbrowser-local-tool-concierge-agent%2F&amp;text=%EC%99%B8%EB%B6%80%20LLM%20API%20%EC%97%86%EC%9D%B4%20%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%20%EB%A1%9C%EC%BB%AC%20AI%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EB%A7%8C%EB%93%A4%EA%B8%B0%20%E2%80%94%20%EB%8F%84%EA%B5%AC%20%EA%B2%80%EC%83%89%2C%20%EC%8B%A4%ED%8C%8C%EC%9D%BC%20%EC%A7%81%EC%A0%91%20%EB%B3%80%ED%99%98%2C%20Gemini%20Nano%20%ED%86%B5%ED%95%A9%20%EA%B8%B0%EB%A1%9D" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a><a class="tb-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftaystudios.com%2Fblog%2Fko%2Fbrowser-local-tool-concierge-agent%2F" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><button type="button" class="tb-share-btn" data-share-native hidden>⋯ 더보기</button></div>
+
+      <section class="tb-comments"><h2 class="tb-comments-title">댓글</h2><script src="https://giscus.app/client.js" data-repo="taystudio/taystudio-discussion" data-repo-id="R_kgDOSrCeQw" data-category="Announcements" data-category-id="DIC_kwDOSrCeQ84C-EGK" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="ko" crossorigin="anonymous" async></script></section>
+
+    </article>
+
+    <aside class="tb-sidebar">
+  <div class="tb-sidebar-sticky">
+    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3>
+          <ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/web-dev/"><span>Web Development</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/career/"><span>취업 / 이직</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/grad-school/"><span>대학원</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/conferences/"><span>컨퍼런스</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/growth/"><span>운영·SEO·광고</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/seo/"><span>SEO·검색엔진</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/analytics/"><span>데이터 분석</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/ads/"><span>광고·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/ko/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script>
+        </section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">최근 글</h3><ul class="tb-side-recent"><li><a href="/blog/ko/browser-local-tool-concierge-agent/">외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록</a></li><li><a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">Cloudflare Workers + D1로 방문자 통계 대시보드 만들기 — 서버 없이, 설정부터 코드까지</a></li><li><a href="/blog/ko/cloudflare-worker-d1-analytics/">백엔드 서버 0대로 만든 서비스 — 프론트엔드만으론 막히는 두 순간, Cloudflare Workers로 뚫기</a></li><li><a href="/blog/ko/career-samsung-dx-gcs-2026/">[경력] 삼성전자 DX G-CS 경력 채용 면접 후기 (AI Vision·데이터 최적화)</a></li><li><a href="/blog/ko/kaist-grad-mech-interview/">[입시] KAIST 대학원 면접 후기 (기계공학과) - 전공 구술시험 질문과 최종 탈락</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">태그</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/ko/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#통계">#통계 <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#코딩테스트">#코딩테스트 <span>6</span></a><a class="tb-side-tag" href="/blog/ko/tags/#신입공채">#신입공채 <span>5</span></a><a class="tb-side-tag" href="/blog/ko/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#기계공학">#기계공학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#대학원">#대학원 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#열역학">#열역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#유체역학">#유체역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#후기">#후기 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#고체역학">#고체역학 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#네트워크">#네트워크 <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/ko/tags/">전체 태그 (269) →</a></div></section>
+  </div>
+</aside>
+  </div>
+</main>
+
+<footer class="tb-footer">
+  <div class="tb-footer-inner">
+    <span>© 2026 TayLee</span>
+    <div class="tb-footer-links">
+      <a href="/blog/about/">About</a><a href="/blog/privacy/">Privacy</a>
+      <a href="mailto:thlee991@gmail.com" rel="nofollow">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js?v=1780059846"></script>
+<script src="assets/sidebar.js?v=1798162219"></script>
+<script src="assets/nav.js?v=1779678971"></script>
+<script src="assets/anchors.js?v=1779960701"></script>
+<script src="assets/copy-code.js?v=1784405090"></script>
+<script src="assets/new-badge.js?v=1784462493"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>(function(){var c=document.querySelector('[data-share-copy]');if(c)c.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){var o=c.textContent;c.textContent='✓ 복사됨';setTimeout(function(){c.textContent=o;},1500);});});var n=document.querySelector('[data-share-native]');if(n&&navigator.share){n.hidden=false;n.addEventListener('click',function(){navigator.share({title:document.title,url:location.href}).catch(function(){});});}})();</script>
+<script>(function(){function th(){return document.documentElement.classList.contains('dark')?'dark':'light';}function send(t){var f=document.querySelector('iframe.giscus-frame');if(f&&f.contentWindow)f.contentWindow.postMessage({giscus:{setConfig:{theme:t}}},'https://giscus.app');}addEventListener('message',function(e){if(e.origin==='https://giscus.app'&&e.data&&e.data.giscus)send(th());});new MutationObserver(function(){send(th());}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});})();</script>
+<script async src="//t1.kakaocdn.net/kas/static/ba.min.js"></script>
+</body>
+</html>

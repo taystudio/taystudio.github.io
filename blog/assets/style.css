@@ -84,9 +84,11 @@ a:hover { color: var(--accent); }
 @media (min-width: 768px) { .tb-nav { gap: 16px; } }
 .tb-nav a { color: var(--fg); }
 .tb-nav-hide-sm { display: none; }
-@media (min-width: 640px) { .tb-nav-hide-sm { display: inline; } }
+@media (min-width: 640px) { .tb-nav-hide-sm { display: inline; } .tb-nav-hide-sm.tb-nav-ic-link { display: inline-flex; } }
 .tb-nav-hide-md { display: none; }
-@media (min-width: 768px) { .tb-nav-hide-md { display: inline; } }
+@media (min-width: 768px) { .tb-nav-hide-md { display: inline; } .tb-nav-hide-md.tb-nav-ic-link { display: inline-flex; } }
+.tb-nav-ic-link { align-items: center; gap: 5px; }
+.tb-nav-ic { flex-shrink: 0; display: block; opacity: .82; }
 .tb-theme-toggle {
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -98,11 +100,14 @@ a:hover { color: var(--accent); }
 }
 .tb-theme-toggle:hover { background: rgba(0,0,0,.05); }
 .dark .tb-theme-toggle:hover { background: rgba(255,255,255,.05); }
-/* 언어 토글 (🌐 KO/EN) — 작은 칩, 항상 보임 */
+/* 언어 토글 (SVG 지구본 + KO/EN) — OS 무관 통일 UI */
 .tb-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 4px 8px;
+  padding: 4px 9px;
   font-size: 13px;
   font-weight: 600;
   color: var(--fg);

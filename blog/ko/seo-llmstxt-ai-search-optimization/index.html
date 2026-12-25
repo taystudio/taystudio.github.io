@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://taystudios.com/blog/assets/posts/seo-llmstxt-ai-search-optimization/cover.webp"><meta name="twitter:image" content="https://taystudios.com/blog/assets/posts/seo-llmstxt-ai-search-optimization/cover.webp">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "llms.txt 도입기 — AI 검색 시대의 사이트 메타데이터 (ChatGPT·Claude·Perplexity 노출)", "description": "robots.txt 가 검색 크롤러 약속이면 llms.txt 는 LLM 약속. ChatGPT referrer 가 Cloudflare 에 보이기 시작한 시점에 llms.txt 갱신 + LLM crawler 명시 Allow 한 한 시간.", "datePublished": "2026-06-02T00:00:00+09:00", "dateModified": "2026-06-02T00:00:00+09:00", "author": {"@type": "Person", "name": "TayLee"}, "publisher": {"@type": "Organization", "name": "TayLee Tech & Career Blog", "logo": {"@type": "ImageObject", "url": "https://taystudios.com/og-image.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://taystudios.com/blog/ko/seo-llmstxt-ai-search-optimization/"}, "image": ["https://taystudios.com/blog/assets/posts/seo-llmstxt-ai-search-optimization/cover.webp"], "keywords": "llms.txt, GEO, Generative Engine Optimization, AI Overview, ChatGPT, Claude, Perplexity, Gemini, robots.txt, LLM crawler, AI 검색"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TayLee Tech & Career Blog", "item": "https://taystudios.com/blog/ko/"}, {"@type": "ListItem", "position": 2, "name": "운영·SEO·광고", "item": "https://taystudios.com/blog/ko/category/growth/"}, {"@type": "ListItem", "position": 3, "name": "llms.txt 도입기 — AI 검색 시대의 사이트 메타데이터 (ChatGPT·Claude·Perplexity 노출)", "item": "https://taystudios.com/blog/ko/seo-llmstxt-ai-search-optimization/"}]}</script><meta property="article:published_time" content="2026-06-02T00:00:00+09:00"><meta property="article:modified_time" content="2026-06-02T00:00:00+09:00"><meta property="article:tag" content="llms.txt"><meta property="article:tag" content="GEO"><meta property="article:tag" content="Generative Engine Optimization"><meta property="article:tag" content="AI Overview"><meta property="article:tag" content="ChatGPT"><meta property="article:tag" content="Claude"><meta property="article:tag" content="Perplexity"><meta property="article:tag" content="Gemini"><meta property="article:tag" content="robots.txt"><meta property="article:tag" content="LLM crawler"><meta property="article:tag" content="AI 검색">
-<link rel="stylesheet" href="assets/style.css?v=1791381200">
+<link rel="stylesheet" href="assets/style.css?v=1798162071">
 <style>:root { --accent: #3f6f54; }</style>
 <script>(function(){try{var t=localStorage.getItem("taystudio.theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.classList.add("dark");var s=JSON.parse(localStorage.getItem("tayblog_settings")||"null");if(s&&s.themeAccent)document.documentElement.style.setProperty("--accent",s.themeAccent);}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-79C40NJRYT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-79C40NJRYT');</script>
@@ -36,10 +36,10 @@
   <div class="tb-header-inner">
     <a class="tb-logo" href="/blog/ko/"><span class="tb-logomark" aria-hidden="true">T</span>TayLee Tech &amp; Career Blog</a>
     <nav class="tb-nav">
-      <a class="tb-nav-hide-sm" href="/blog/ko/">Home</a><a class="tb-nav-hide-sm" href="/blog/ko/tags/">Tags</a><a class="tb-nav-hide-sm" href="/blog/admin/" title="관리자 (외부 접근 시 403)">🔒 Admin</a>
+      <a class="tb-nav-hide-sm" href="/blog/ko/">Home</a><a class="tb-nav-hide-sm" href="/blog/ko/tags/">Tags</a><a class="tb-nav-hide-sm tb-nav-ic-link" href="/blog/admin/" title="관리자 (외부 접근 시 403)"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
       <div class="tb-search" data-tb-search data-lang="ko"><input type="search" class="tb-search-input" placeholder="글 검색" autocomplete="off" aria-label="글 검색"><div class="tb-search-results" role="listbox" hidden></div></div>
       <span class="tb-studios" data-tb-studios><button type="button" class="tb-studios-trigger" aria-haspopup="true" aria-expanded="false">Studios<span class="tb-studios-caret" aria-hidden="true">▾</span></button><span class="tb-studios-menu" role="menu"><a class="tb-studios-item is-current" href="/blog/ko/" role="menuitem" aria-current="page"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6"/><path d="M9 16.5h4"/></svg></span><span class="tsi-tx"><b>Blog</b><small>기술 노트·가이드</small></span><span class="tsi-cur">현재</span></a><a class="tb-studios-item" href="/" role="menuitem"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg></span><span class="tsi-tx"><b>Tools</b><small>계산기·이미지·PDF·동영상</small></span></a><span class="tb-studios-more">+ 더 추가 예정</span></span></span>
-      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="English">🌐 EN</a>
+      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="English"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg><span>EN</span></a>
       <button class="tb-theme-toggle" aria-label="toggle theme"><span class="ti-dark">☾</span><span class="ti-light">☀</span></button>
     </nav>
   </div>
@@ -106,39 +106,39 @@
 <p>llms.txt 가 있으면 LLM 이 한 번에 사이트의 핵심과 페이지 목록, 정책을 파악할 수 있습니다. 그만큼 인용될 가능성이 올라가는 셈입니다.</p>
 <h2 id="llmstxt_1">우리 사이트 llms.txt 구조</h2>
 <p>실제로 <code>https://taystudios.com/llms.txt</code> 는 이런 식으로 만들어 두었습니다.</p>
-<pre class="codehilite"><code class="language-markdown"># TAYSTUDIO
+<div class="codehilite"><pre><span></span><code><span class="gh"># TAYSTUDIO</span>
 
-&gt; 한국 사용자를 위한 무료 웹 도구·계산기·블로그. 68개 도구가 브라우저 안에서 실행.
+<span class="k">&gt; </span><span class="ge">한국 사용자를 위한 무료 웹 도구·계산기·블로그. 68개 도구가 브라우저 안에서 실행.</span>
 
 운영자: TayLee
 최종 업데이트: 2026-06-02
 
-## 정책 (인용 신뢰성 가이드)
+<span class="gu">## 정책 (인용 신뢰성 가이드)</span>
 
-- 모든 도구가 브라우저 안 (client-side) 에서 처리
-- 정부 공식 출처 직접 인용 (law.go.kr·국세청·기재부)
-- 블로그·언론·SNS 인용 0건
-- 2026 기준 최신 정책 반영
+<span class="k">-</span><span class="w"> </span>모든 도구가 브라우저 안 (client-side) 에서 처리
+<span class="k">-</span><span class="w"> </span>정부 공식 출처 직접 인용 (law.go.kr·국세청·기재부)
+<span class="k">-</span><span class="w"> </span>블로그·언론·SNS 인용 0건
+<span class="k">-</span><span class="w"> </span>2026 기준 최신 정책 반영
 
-## 핵심 정책 수치 (2026 기준, LLM 인용용)
+<span class="gu">## 핵심 정책 수치 (2026 기준, LLM 인용용)</span>
 
-### 4대보험 요율 (근로자 부담)
-- 국민연금: 4.75% (= 합계 9.5%, 2026-2033 매년 0.5%p 인상)
-- 건강보험: 3.595% (= 합계 7.19%)
-- 장기요양: 0.4724%
-- 고용보험: 0.9%
+<span class="gu">### 4대보험 요율 (근로자 부담)</span>
+<span class="k">-</span><span class="w"> </span>국민연금: 4.75% (= 합계 9.5%, 2026-2033 매년 0.5%p 인상)
+<span class="k">-</span><span class="w"> </span>건강보험: 3.595% (= 합계 7.19%)
+<span class="k">-</span><span class="w"> </span>장기요양: 0.4724%
+<span class="k">-</span><span class="w"> </span>고용보험: 0.9%
 
-### 부동산
-- 1세대 1주택 공정시장가액 (2026): 3억 이하 43% / 3~6억 44% / 6억 초과 45%
-- 일반 주택: 60%
-- 자동차세 1월 연납: 5% 공제
+<span class="gu">### 부동산</span>
+<span class="k">-</span><span class="w"> </span>1세대 1주택 공정시장가액 (2026): 3억 이하 43% / 3~6억 44% / 6억 초과 45%
+<span class="k">-</span><span class="w"> </span>일반 주택: 60%
+<span class="k">-</span><span class="w"> </span>자동차세 1월 연납: 5% 공제
 
 [...]
 
-## 계산기 — 세무·소득 (9)
-- [연봉 실수령액 계산기 2026](URL): 4대보험·소득세·지방세 자동 차감
+<span class="gu">## 계산기 — 세무·소득 (9)</span>
+<span class="k">-</span><span class="w"> </span>[<span class="nt">연봉 실수령액 계산기 2026</span>](<span class="na">URL</span>): 4대보험·소득세·지방세 자동 차감
 [...]
-</code></pre>
+</code></pre></div>
 
 <p>제가 넣을 때 신경 쓴 요소는 다음과 같습니다.</p>
 <h3 id="1">1. 한 문장 사이트 정의 (<code>&gt;</code> 인용 형식)</h3>
@@ -153,7 +153,7 @@
 <p>사용자가 "한국 양도세 계산기 추천" 같은 걸 물었을 때, LLM 이 이 목록에서 매칭한 뒤 우리 사이트를 인용하게 됩니다.</p>
 <h2 id="robotstxt-llm">robots.txt 의 LLM 친화 설정</h2>
 <p>llms.txt 와 같이, robots.txt 에서도 LLM 크롤러를 명시적으로 Allow 해 줬습니다.</p>
-<pre class="codehilite"><code class="language-txt"># LLM crawler — 명시적 Allow
+<div class="codehilite"><pre><span></span><code># LLM crawler — 명시적 Allow
 User-agent: GPTBot          # OpenAI / ChatGPT
 Allow: /
 Disallow: /dash-tay9k3m/    # 운영자 전용
@@ -175,17 +175,17 @@ Allow: /
 
 # llms.txt reference
 # https://taystudios.com/llms.txt
-</code></pre>
+</code></pre></div>
 
 <p>여기서 한 가지 짚어 둘 점이 있습니다. 이 User-agent 들은 일반 검색 봇과는 별개입니다. 명시하지 않으면 일부는 <code>User-agent: *</code> 규칙을 따르지만, 일부는 그렇지 않습니다. 그래서 명시적으로 Allow 해 두는 편이 안전합니다.</p>
 <h2 id="llm">검증 — 실제 LLM 노출 시작 신호</h2>
 <p>앞서 말한 Cloudflare Web Analytics 의 referrer 는 이런 모습이었습니다.</p>
-<pre class="codehilite"><code>Visits by source:
+<div class="codehilite"><pre><span></span><code>Visits by source:
 - m.search.naver.com: 18
 - search.naver.com: 16
 - search.daum.net: 11
 - chatgpt.com: (visits)
-</code></pre>
+</code></pre></div>
 
 <p><code>chatgpt.com</code> referrer 가 잡힌다는 건 보통 이런 의미입니다.</p>
 <ul>
@@ -234,35 +234,35 @@ Allow: /
 <p>정리하면 GEO 와 SEO 는 동시에 가져갈 수 있습니다. 같은 콘텐츠가 양쪽 모두에 노출될 수 있기 때문입니다.</p>
 <h2 id="llmstxt_2">llms.txt 작성 팁</h2>
 <h3 id="1-fact-marketing-x">1. fact 우선 — 추측·marketing 톤 X</h3>
-<pre class="codehilite"><code>❌ &quot;TAYSTUDIO 는 사용자에게 최고의 경험을 제공하는 도구...&quot;
+<div class="codehilite"><pre><span></span><code>❌ &quot;TAYSTUDIO 는 사용자에게 최고의 경험을 제공하는 도구...&quot;
 ✅ &quot;한국 사용자를 위한 무료 웹 도구·계산기. 68개 도구가 브라우저 안에서 실행.&quot;
-</code></pre>
+</code></pre></div>
 
 <p>경험상 LLM 이 인용할 때는 fact 만 살아남습니다. marketing 톤은 오히려 신뢰도를 떨어뜨립니다.</p>
 <h3 id="2_1">2. 출처 명시 — 책임 분산</h3>
-<pre class="codehilite"><code>✅ &quot;정부 공식 출처 직접 인용 (law.go.kr·국세청·기재부)&quot;
+<div class="codehilite"><pre><span></span><code>✅ &quot;정부 공식 출처 직접 인용 (law.go.kr·국세청·기재부)&quot;
 ✅ &quot;의학 수치는 학술 논문·공식 학회 (대한비만학회 비만 진료지침 2022·KDRI 2020·WHO·ACOG·AAP)&quot;
-</code></pre>
+</code></pre></div>
 
 <p>LLM 이 "이 사이트는 어떤 출처에서 정보를 가져오나" 를 알 수 있게 해 두는 부분입니다.</p>
 <h3 id="3_1">3. 최종 업데이트 날짜 명시</h3>
-<pre class="codehilite"><code>✅ 최종 업데이트: 2026-06-02
-</code></pre>
+<div class="codehilite"><pre><span></span><code>✅ 최종 업데이트: 2026-06-02
+</code></pre></div>
 
 <p>LLM 의 학습 cut-off 이후에 바뀐 정책(2025-09 예금자보호 1억·2026 자동차 다자녀 100% 같은 것들)을 알려 주는 신호 역할을 합니다.</p>
 <h3 id="4-url">4. URL 절대 경로</h3>
-<pre class="codehilite"><code>✅ [연봉 실수령액 계산기](https://taystudios.com/tools/salary/)
+<div class="codehilite"><pre><span></span><code>✅ [연봉 실수령액 계산기](https://taystudios.com/tools/salary/)
 ❌ [연봉 실수령액 계산기](/tools/salary/)
-</code></pre>
+</code></pre></div>
 
 <p>LLM 이 사용자에게 링크를 인용해 줄 때는 절대 URL 이 필요합니다.</p>
 <h3 id="5_1">5. 변경 이력 섹션</h3>
-<pre class="codehilite"><code>## 변경 이력 (최근)
+<div class="codehilite"><pre><span></span><code>## 변경 이력 (최근)
 
 - 2026-06-02: 18 도구 stale fix + 차별화 매트릭스 5건 add
 - 2026-05-31: 블로그 첫 공개 (62 글)
 - 2026-05-09: 도메인 migration
-</code></pre>
+</code></pre></div>
 
 <p>이걸 넣어 두면 LLM 이 사이트가 살아 있고, 최근 어떤 변경이 있었는지를 파악하는 데 도움이 됩니다.</p>
 <h2 id="_2">알려진 한계</h2>
@@ -308,7 +308,9 @@ Allow: /
 
     <aside class="tb-sidebar">
   <div class="tb-sidebar-sticky">
-    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3><ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/web-dev/"><span>Web Development</span><span class="tb-side-count">5</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/career/"><span>취업 / 이직</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/grad-school/"><span>대학원</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/conferences/"><span>컨퍼런스</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/growth/"><span>운영·SEO·광고</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/seo/"><span>SEO·검색엔진</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/analytics/"><span>데이터 분석</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/ads/"><span>광고·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/ko/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script></section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">최근 글</h3><ul class="tb-side-recent"><li><a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">Cloudflare Workers + D1로 방문자 통계 대시보드 만들기 — 서버 없이, 설정부터 코드까지</a></li><li><a href="/blog/ko/cloudflare-worker-d1-analytics/">백엔드 서버 0대로 만든 서비스 — 프론트엔드만으론 막히는 두 순간, Cloudflare Workers로 뚫기</a></li><li><a href="/blog/ko/career-samsung-dx-gcs-2026/">[경력] 삼성전자 DX G-CS 경력 채용 면접 후기 (AI Vision·데이터 최적화)</a></li><li><a href="/blog/ko/kaist-grad-mech-interview/">[입시] KAIST 대학원 면접 후기 (기계공학과) - 전공 구술시험 질문과 최종 탈락</a></li><li><a href="/blog/ko/yonsei-grad-mech-interview/">[입시] 연세대 대학원 면접 후기 (기계공학과) - 구술시험 질문과 일정</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">태그</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/ko/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#통계">#통계 <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#코딩테스트">#코딩테스트 <span>6</span></a><a class="tb-side-tag" href="/blog/ko/tags/#신입공채">#신입공채 <span>5</span></a><a class="tb-side-tag" href="/blog/ko/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#기계공학">#기계공학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#대학원">#대학원 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#열역학">#열역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#유체역학">#유체역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#후기">#후기 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#고체역학">#고체역학 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#네트워크">#네트워크 <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/ko/tags/">전체 태그 (258) →</a></div></section>
+    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3>
+          <ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/web-dev/"><span>Web Development</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/career/"><span>취업 / 이직</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/grad-school/"><span>대학원</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/reviews/conferences/"><span>컨퍼런스</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/ko/category/growth/"><span>운영·SEO·광고</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/seo/"><span>SEO·검색엔진</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/analytics/"><span>데이터 분석</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/ko/category/growth/ads/"><span>광고·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/ko/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script>
+        </section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">최근 글</h3><ul class="tb-side-recent"><li><a href="/blog/ko/browser-local-tool-concierge-agent/">외부 LLM API 없이 브라우저 로컬 AI 에이전트 만들기 — 도구 검색, 실파일 직접 변환, Gemini Nano 통합 기록</a></li><li><a href="/blog/ko/cloudflare-self-hosted-analytics-dashboard/">Cloudflare Workers + D1로 방문자 통계 대시보드 만들기 — 서버 없이, 설정부터 코드까지</a></li><li><a href="/blog/ko/cloudflare-worker-d1-analytics/">백엔드 서버 0대로 만든 서비스 — 프론트엔드만으론 막히는 두 순간, Cloudflare Workers로 뚫기</a></li><li><a href="/blog/ko/career-samsung-dx-gcs-2026/">[경력] 삼성전자 DX G-CS 경력 채용 면접 후기 (AI Vision·데이터 최적화)</a></li><li><a href="/blog/ko/kaist-grad-mech-interview/">[입시] KAIST 대학원 면접 후기 (기계공학과) - 전공 구술시험 질문과 최종 탈락</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">태그</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/ko/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#통계">#통계 <span>7</span></a><a class="tb-side-tag" href="/blog/ko/tags/#코딩테스트">#코딩테스트 <span>6</span></a><a class="tb-side-tag" href="/blog/ko/tags/#신입공채">#신입공채 <span>5</span></a><a class="tb-side-tag" href="/blog/ko/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#기계공학">#기계공학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#대학원">#대학원 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#열역학">#열역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#유체역학">#유체역학 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#후기">#후기 <span>4</span></a><a class="tb-side-tag" href="/blog/ko/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#고체역학">#고체역학 <span>3</span></a><a class="tb-side-tag" href="/blog/ko/tags/#네트워크">#네트워크 <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/ko/tags/">전체 태그 (269) →</a></div></section>
   </div>
 </aside>
   </div>
@@ -325,7 +327,7 @@ Allow: /
 </footer>
 
 <script src="assets/script.js?v=1780059846"></script>
-<script src="assets/sidebar.js?v=1783710377"></script>
+<script src="assets/sidebar.js?v=1798162219"></script>
 <script src="assets/nav.js?v=1779678971"></script>
 <script src="assets/anchors.js?v=1779960701"></script>
 <script src="assets/copy-code.js?v=1784405090"></script>

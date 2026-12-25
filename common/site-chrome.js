@@ -311,10 +311,10 @@ const I18N = {
     privacy: '개인정보처리방침',
     terms: '이용약관',
     footerNote: '입력값은 브라우저 안에서만 처리됩니다',
-    langToggleLabel: '🌐 English',
+    langToggleLabel: 'English',
     langToggleTitle: 'View in English',
     // 영어 브라우저 사용자가 한국 페이지에 들어왔을 때 노출 (banner 카피는 영어 — 그 언어 사용자가 읽음)
-    langBannerForEnUser: '🌐 This site is also available in <b>English</b>',
+    langBannerForEnUser: '<svg style="width:14px;height:14px;vertical-align:-2px;margin-right:4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg>This site is also available in <b>English</b>',
     langBannerCTAForEnUser: 'View English version →',
     langBannerDismiss: 'Dismiss',
     themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
@@ -379,10 +379,10 @@ const I18N = {
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
     footerNote: 'All inputs are processed only in your browser',
-    langToggleLabel: '🌐 한국어',
+    langToggleLabel: '한국어',
     langToggleTitle: '한국어로 보기',
     // 한국어 브라우저 사용자가 영어 페이지에 들어왔을 때 노출 (banner 카피는 한국어 — 그 언어 사용자가 읽음)
-    langBannerForKoUser: '🌐 이 사이트는 <b>한국어</b>로도 볼 수 있어요',
+    langBannerForKoUser: '<svg style="width:14px;height:14px;vertical-align:-2px;margin-right:4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg>이 사이트는 <b>한국어</b>로도 볼 수 있어요',
     langBannerCTAForKoUser: '한국어로 보기 →',
     langBannerDismiss: '닫기',
     themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
@@ -1809,4 +1809,18 @@ if (document.readyState === 'loading') {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
+})();
+
+// TayStudio Local Tool Concierge (floating chat assistant — lazy-loaded after page ready)
+(function () {
+  function loadAgent() {
+    if (document.getElementById('ts-tool-agent-script')) return;
+    const s = document.createElement('script');
+    s.id = 'ts-tool-agent-script';
+    s.src = '/common/tool-agent.js';
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+  if (document.readyState === 'complete') loadAgent();
+  else window.addEventListener('load', loadAgent, { once: true });
 })();

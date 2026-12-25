@@ -160,7 +160,7 @@
       "href": "/blog/tags/"
     },
     {
-      "label": "🔒 Admin",
+      "label": "Admin",
       "href": "/blog/admin/",
       "title": "관리자 (외부 접근 시 403)"
     }

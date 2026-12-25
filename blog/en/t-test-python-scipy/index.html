@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://taystudios.com/blog/assets/posts/t-test/cover.webp"><meta name="twitter:image" content="https://taystudios.com/blog/assets/posts/t-test/cover.webp">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Implementing the t-test (t test) [One, Two, Paired Samples t-test: Python feat. SciPy & Statsmodels]", "description": "Turning t-test theory into SciPy code — ttest_1samp, ttest_ind with the equal_var toggle, and ttest_rel — and verifying the hand-computed t and p match SciPy.", "datePublished": "2024-11-05T00:00:00+09:00", "dateModified": "2024-11-05T00:00:00+09:00", "author": {"@type": "Person", "name": "TayLee"}, "publisher": {"@type": "Organization", "name": "TayLee Tech & Career Blog", "logo": {"@type": "ImageObject", "url": "https://taystudios.com/og-image.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://taystudios.com/blog/en/t-test-python-scipy/"}, "image": ["https://taystudios.com/blog/assets/posts/t-test/cover.webp"], "keywords": "statistics, t-test, Python, SciPy, statsmodels, mean-test"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TayLee Tech & Career Blog", "item": "https://taystudios.com/blog/en/"}, {"@type": "ListItem", "position": 2, "name": "Data Analysis & Statistics", "item": "https://taystudios.com/blog/en/category/data/"}, {"@type": "ListItem", "position": 3, "name": "Implementing the t-test (t test) [One, Two, Paired Samples t-test: Python feat. SciPy & Statsmodels]", "item": "https://taystudios.com/blog/en/t-test-python-scipy/"}]}</script><meta property="article:published_time" content="2024-11-05T00:00:00+09:00"><meta property="article:modified_time" content="2024-11-05T00:00:00+09:00"><meta property="article:tag" content="statistics"><meta property="article:tag" content="t-test"><meta property="article:tag" content="Python"><meta property="article:tag" content="SciPy"><meta property="article:tag" content="statsmodels"><meta property="article:tag" content="mean-test">
-<link rel="stylesheet" href="assets/style.css?v=1791381200">
+<link rel="stylesheet" href="assets/style.css?v=1798162071">
 <style>:root { --accent: #3f6f54; }</style>
 <script>(function(){try{var t=localStorage.getItem("taystudio.theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.classList.add("dark");var s=JSON.parse(localStorage.getItem("tayblog_settings")||"null");if(s&&s.themeAccent)document.documentElement.style.setProperty("--accent",s.themeAccent);}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-79C40NJRYT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-79C40NJRYT');</script>
@@ -36,10 +36,10 @@
   <div class="tb-header-inner">
     <a class="tb-logo" href="/blog/en/"><span class="tb-logomark" aria-hidden="true">T</span>TayLee Tech &amp; Career Blog</a>
     <nav class="tb-nav">
-      <a class="tb-nav-hide-sm" href="/blog/en/">Home</a><a class="tb-nav-hide-sm" href="/blog/en/tags/">Tags</a><a class="tb-nav-hide-sm" href="/blog/admin/" title="관리자 (외부 접근 시 403)">🔒 Admin</a>
+      <a class="tb-nav-hide-sm" href="/blog/en/">Home</a><a class="tb-nav-hide-sm" href="/blog/en/tags/">Tags</a><a class="tb-nav-hide-sm tb-nav-ic-link" href="/blog/admin/" title="관리자 (외부 접근 시 403)"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
       <div class="tb-search" data-tb-search data-lang="en"><input type="search" class="tb-search-input" placeholder="Search posts" autocomplete="off" aria-label="Search posts"><div class="tb-search-results" role="listbox" hidden></div></div>
       <span class="tb-studios" data-tb-studios><button type="button" class="tb-studios-trigger" aria-haspopup="true" aria-expanded="false">Studios<span class="tb-studios-caret" aria-hidden="true">▾</span></button><span class="tb-studios-menu" role="menu"><a class="tb-studios-item is-current" href="/blog/en/" role="menuitem" aria-current="page"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6"/><path d="M9 16.5h4"/></svg></span><span class="tsi-tx"><b>Blog</b><small>Tech notes · guides</small></span><span class="tsi-cur">current</span></a><a class="tb-studios-item" href="/en/" role="menuitem"><span class="tsi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg></span><span class="tsi-tx"><b>Tools</b><small>Calculators · Image · PDF · Video</small></span></a><span class="tb-studios-more">+ more coming</span></span></span>
-      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="한국어">🌐 KO</a>
+      <a class="tb-lang-toggle" href="" data-lang-toggle aria-label="한국어"><svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19a14 14 0 0 1 0-19z"/></svg><span>KO</span></a>
       <button class="tb-theme-toggle" aria-label="toggle theme"><span class="ti-dark">☾</span><span class="ti-light">☀</span></button>
     </nav>
   </div>
@@ -99,24 +99,24 @@
 <h2 id="1-statistics-libraries-in-the-python-ecosystem">1. Statistics libraries in the Python ecosystem</h2>
 <p>In the Python ecosystem, the representative libraries for statistical analysis are SciPy and statsmodels, and in machine learning scikit-learn is widely used. This time I plan to mainly use SciPy as the statistics library, but I'll mention the characteristics of statsmodels as well.</p>
 <h2 id="2-the-difference-between-scipy-and-statsmodels">2. The difference between SciPy and Statsmodels</h2>
-<pre class="codehilite"><code class="language-bash"># Python Package Manager
-pip install scipy
-pip install statsmodels
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Python Package Manager</span>
+pip<span class="w"> </span>install<span class="w"> </span>scipy
+pip<span class="w"> </span>install<span class="w"> </span>statsmodels
+</code></pre></div>
 
 <p>Having used both libraries, I can summarize as follows.</p>
 <p><strong>SciPy</strong> : optimized for quickly producing p-values and basic statistics; it's often used for simple statistical computations when processing large data or when a fast judgment is needed.</p>
 <p>Since the t-test results don't differ much, I'll show the output difference using linear regression as an example.</p>
-<pre class="codehilite"><code class="language-text"># SciPy output
+<div class="codehilite"><pre><span></span><code># SciPy output
 Slope: -1.7
 Intercept: 86.16666666666667
 R-squared: 0.12690281030444972
 P-value: 0.19248793653349897
-</code></pre>
+</code></pre></div>
 
 <p><strong>Statsmodels</strong> : provides various features needed for diagnosing and evaluating statistical models. For example, after a linear regression it provides detailed statistics including each variable's test statistic (t-value), the model's test statistic (F-value), and model performance metrics (the coefficient of determination, R-squared). Through these various indicators, it can be used to interpret and validate statistical models.</p>
 <p>Running a linear regression with Statsmodels gives the following output.</p>
-<pre class="codehilite"><code class="language-text"># Statsmodels output
+<div class="codehilite"><pre><span></span><code># Statsmodels output
                             OLS Regression Results
 ==============================================================================
 Dep. Variable:                 scores   R-squared:                       0.127
@@ -139,7 +139,7 @@ Prob(Omnibus):                  0.504   Jarque-Bera (JB):                0.911
 Skew:                          -0.272   Prob(JB):                        0.634
 Kurtosis:                       1.922   Cond. No.                         2.92
 ==============================================================================
-</code></pre>
+</code></pre></div>
 
 <p>To summarize: if you need a fast judgment and want to quickly produce p-values and test statistics, using SciPy seems suitable. On the other hand, if you need more precise validation and model diagnostics, I think using Statsmodels is the way to go.</p>
 <h2 id="3-mean-tests-t-test-using-scipy">3. Mean tests (t-test) using SciPy</h2><div class="tb-adfit tb-adfit-post-middle" data-ad-pos="post_middle"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-1gvCOnOVRyjVso72" data-ad-width="300" data-ad-height="250"></ins></div>
@@ -177,17 +177,17 @@ Kurtosis:                       1.922   Cond. No.                         2.92
 </tbody>
 </table></div>
 <p>Test whether this group's mean blood pressure is significantly different from the baseline (120 mm Hg).</p>
-<pre class="codehilite"><code class="language-python"># Use the ttest_1samp method in scipy.stats
-from scipy import stats
-import numpy as np
+<div class="codehilite"><pre><span></span><code><span class="c1"># Use the ttest_1samp method in scipy.stats</span>
+<span class="kn">from</span> <span class="nn">scipy</span> <span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
-x1 = np.array([118, 121, 119, 117, 120])
-mu0 = 120.0  # the mean value to compare against
-result = stats.ttest_1samp(x1, popmean=mu0, alternative=alternative, axis=0)
+<span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">118</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">119</span><span class="p">,</span> <span class="mi">117</span><span class="p">,</span> <span class="mi">120</span><span class="p">])</span>
+<span class="n">mu0</span> <span class="o">=</span> <span class="mf">120.0</span>  <span class="c1"># the mean value to compare against</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_1samp</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">popmean</span><span class="o">=</span><span class="n">mu0</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="n">alternative</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-# Result (t test statistic, p-value)
-# TtestResult(statistic=np.float64(-1.414213562373095), pvalue=np.float64(0.23019964108049873), df=np.int64(4))
-</code></pre>
+<span class="c1"># Result (t test statistic, p-value)</span>
+<span class="c1"># TtestResult(statistic=np.float64(-1.414213562373095), pvalue=np.float64(0.23019964108049873), df=np.int64(4))</span>
+</code></pre></div>
 
 <p>For the one-sample t-test, it's in scipy.stats. The method name is ttest_1samp. (per the official docs)</p>
 <p><strong>Positional argument</strong></p>
@@ -208,28 +208,28 @@ result = stats.ttest_1samp(x1, popmean=mu0, alternative=alternative, axis=0)
 <li>1 : if set to 1, it reads by rows (used for a 2D matrix)</li>
 <li>None : raveled (flattened) — flattens 2D into 1D before the test.</li>
 </ul>
-<pre class="codehilite"><code class="language-python">from scipy import stats
-import numpy as np
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">scipy</span> <span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
-# Example of results depending on the axis argument
-arr = np.array([[1.5, 2.3, 3.7],
-                [4.1, 5.2, 6.8],
-                [7.4, 8.5, 9.1],
-                [10.2, 11.4, 12.9],
-                [13.3, 14.1, 15.6]])
+<span class="c1"># Example of results depending on the axis argument</span>
+<span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mf">3.7</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">4.1</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span> <span class="mf">6.8</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">7.4</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">,</span> <span class="mf">9.1</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">10.2</span><span class="p">,</span> <span class="mf">11.4</span><span class="p">,</span> <span class="mf">12.9</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">13.3</span><span class="p">,</span> <span class="mf">14.1</span><span class="p">,</span> <span class="mf">15.6</span><span class="p">]])</span>
 
-mu0 = 5
+<span class="n">mu0</span> <span class="o">=</span> <span class="mi">5</span>
 
-'''
-For reference, the example above just printed the result object,
-but you can unpack and return it split into the test statistic and p-value.
-'''
-t_stat, p_value = stats.ttest_1samp(arr, popmean=mu0, axis=0)
-t_stat, p_value = stats.ttest_1samp(arr, popmean=mu0, axis=1)
-t_stat_axis1, p_value_axis1 = stats.ttest_1samp(arr, popmean=mu, axis=None)
-</code></pre>
+<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">For reference, the example above just printed the result object,</span>
+<span class="sd">but you can unpack and return it split into the test statistic and p-value.</span>
+<span class="sd">&#39;&#39;&#39;</span>
+<span class="n">t_stat</span><span class="p">,</span> <span class="n">p_value</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_1samp</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">popmean</span><span class="o">=</span><span class="n">mu0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">t_stat</span><span class="p">,</span> <span class="n">p_value</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_1samp</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">popmean</span><span class="o">=</span><span class="n">mu0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">t_stat_axis1</span><span class="p">,</span> <span class="n">p_value_axis1</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_1samp</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">popmean</span><span class="o">=</span><span class="n">mu</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-text"># result when axis = 0 (you can confirm 3 values come out, by column)
+<div class="codehilite"><pre><span></span><code># result when axis = 0 (you can confirm 3 values come out, by column)
 T-statistic: [1.09461774 1.56522962 2.1804585 ]
 P-value: [0.33517446 0.19258282 0.09469596]
 
@@ -240,7 +240,7 @@ P-value: [0.06022121 0.68597053 0.02158075 0.01413253 0.00517637]
 # result when axis = None (everything is made 1D, so one value comes out)
 T-statistic: 2.947475125290377
 P-value: 0.010598724800782978
-</code></pre>
+</code></pre></div>
 
 <p>I checked how the result changes depending on the axis option in the code snippet above.</p>
 <p>Besides that, there's nan_policy and the like for how to handle NaN values, but this part isn't really related to statistics, so I'll skip it.</p>
@@ -284,18 +284,18 @@ P-value: 0.010598724800782978
 </table></div>
 <p>Test whether the mean blood pressure of the dosed group and the not-dosed group is significantly different. (The two groups' sample sizes don't have to be equal.)</p>
 <h4 id="321-students-t-test">3.2.1 Student's t-test</h4>
-<pre class="codehilite"><code class="language-python">from scipy import stats
-import numpy as np
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">scipy</span> <span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
-x1 = np.array([115, 118, 116])  # dosed group
-x2 = np.array([122, 124])       # not-dosed group
+<span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">115</span><span class="p">,</span> <span class="mi">118</span><span class="p">,</span> <span class="mi">116</span><span class="p">])</span>  <span class="c1"># dosed group</span>
+<span class="n">x2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">122</span><span class="p">,</span> <span class="mi">124</span><span class="p">])</span>       <span class="c1"># not-dosed group</span>
 
-t_stat, p_val = stats.ttest_ind(x1, x2, equal_var=True, alternative=alternative)
+<span class="n">t_stat</span><span class="p">,</span> <span class="n">p_val</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_ind</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">equal_var</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="n">alternative</span><span class="p">)</span>
 
-# Result - Student's t-test, when equal_var = True
-# T-statistic: -4.898979485566359
-# P-value: 0.016276603459428517
-</code></pre>
+<span class="c1"># Result - Student&#39;s t-test, when equal_var = True</span>
+<span class="c1"># T-statistic: -4.898979485566359</span>
+<span class="c1"># P-value: 0.016276603459428517</span>
+</code></pre></div>
 
 <p>For the independent-samples t-test, it's in scipy.stats; the method name is ttest_ind. (official docs)</p>
 <p><strong>Positional arguments</strong></p>
@@ -320,20 +320,20 @@ t_stat, p_val = stats.ttest_ind(x1, x2, equal_var=True, alternative=alternative)
 <li>1 : if set to 1, it reads by rows (used for a 2D matrix)</li>
 <li>None : converts 2D to 1D before the test. (omitted since done above)</li>
 </ul>
-<pre class="codehilite"><code class="language-python">data = np.array([[115, 118, 116],
-                 [122, 124, 123]])
+<div class="codehilite"><pre><span></span><code><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">115</span><span class="p">,</span> <span class="mi">118</span><span class="p">,</span> <span class="mi">116</span><span class="p">],</span>
+                 <span class="p">[</span><span class="mi">122</span><span class="p">,</span> <span class="mi">124</span><span class="p">,</span> <span class="mi">123</span><span class="p">]])</span>
 
-data1 = np.array([[231, 123, 132],
-                  [223, 321, 421]])
+<span class="n">data1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">231</span><span class="p">,</span> <span class="mi">123</span><span class="p">,</span> <span class="mi">132</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">223</span><span class="p">,</span> <span class="mi">321</span><span class="p">,</span> <span class="mi">421</span><span class="p">]])</span>
 
-# 1. axis=0 (by column)
-t_stat_axis0, p_val_axis0 = stats.ttest_ind(data, data1, axis=0, equal_var=True)
+<span class="c1"># 1. axis=0 (by column)</span>
+<span class="n">t_stat_axis0</span><span class="p">,</span> <span class="n">p_val_axis0</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_ind</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">data1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">equal_var</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-# 2. axis=1 (by row)
-t_stat_axis1, p_val_axis1 = stats.ttest_ind(data, data1, axis=1, equal_var=True)
-</code></pre>
+<span class="c1"># 2. axis=1 (by row)</span>
+<span class="n">t_stat_axis1</span><span class="p">,</span> <span class="n">p_val_axis1</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_ind</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">data1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">equal_var</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-text"># results by axis
+<div class="codehilite"><pre><span></span><code># results by axis
 # axis=0
 T-statistic: [-20.41364284  -1.01973393  -1.08618662]
 P-value: [0.00239111 0.41512875 0.39087777]
@@ -341,21 +341,21 @@ P-value: [0.00239111 0.41512875 0.39087777]
 # axis=1
 T-statistic: [-1.31950545 -3.47552886]
 P-value: [0.25745718 0.02545524]
-</code></pre>
+</code></pre></div>
 
 <h4 id="322-welchs-t-test">3.2.2 Welch's t-test</h4>
-<pre class="codehilite"><code class="language-python">from scipy import stats
-import numpy as np
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">scipy</span> <span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
-x1 = np.array([115, 118, 116])  # dosed group
-x2 = np.array([122, 124])       # not-dosed group
+<span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">115</span><span class="p">,</span> <span class="mi">118</span><span class="p">,</span> <span class="mi">116</span><span class="p">])</span>  <span class="c1"># dosed group</span>
+<span class="n">x2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">122</span><span class="p">,</span> <span class="mi">124</span><span class="p">])</span>       <span class="c1"># not-dosed group</span>
 
-t_stat, p_val = stats.ttest_ind(x1, x2, equal_var=False, alternative=alternative)
+<span class="n">t_stat</span><span class="p">,</span> <span class="n">p_val</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_ind</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">equal_var</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="n">alternative</span><span class="p">)</span>
 
-# Result - Welch's t-test, when equal_var = False
-# T-statistic: -5.0000000000000036
-# P-value: 0.025054956171761823
-</code></pre>
+<span class="c1"># Result - Welch&#39;s t-test, when equal_var = False</span>
+<span class="c1"># T-statistic: -5.0000000000000036</span>
+<span class="c1"># P-value: 0.025054956171761823</span>
+</code></pre></div>
 
 <p>The method is the same as Student's t-test, but by setting the equal_var option to False you can use this test technique. (when the equal-variance assumption isn't satisfied)</p>
 <p>The remaining arguments are the same as Student's t-test, so refer to the above.</p>
@@ -399,19 +399,19 @@ t_stat, p_val = stats.ttest_ind(x1, x2, equal_var=False, alternative=alternative
 </table></div>
 <p>Test whether the mean blood-pressure difference before and after dosing significantly decreased.</p>
 <p>In the theory post we checked whether they're significantly the same, but this time let's test whether it significantly decreased.</p>
-<pre class="codehilite"><code class="language-python"># blood-pressure data before dosing (data)
-data = np.array([130, 128, 135, 132, 129])
+<div class="codehilite"><pre><span></span><code><span class="c1"># blood-pressure data before dosing (data)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">130</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">135</span><span class="p">,</span> <span class="mi">132</span><span class="p">,</span> <span class="mi">129</span><span class="p">])</span>
 
-# blood-pressure data after dosing (data1)
-data1 = np.array([120, 119, 125, 123, 121])
+<span class="c1"># blood-pressure data after dosing (data1)</span>
+<span class="n">data1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">120</span><span class="p">,</span> <span class="mi">119</span><span class="p">,</span> <span class="mi">125</span><span class="p">,</span> <span class="mi">123</span><span class="p">,</span> <span class="mi">121</span><span class="p">])</span>
 
-# perform the paired-samples t-test
-t_stat, p_val = stats.ttest_rel(data, data1, alternative='less')  # 'less' tests whether it decreased
+<span class="c1"># perform the paired-samples t-test</span>
+<span class="n">t_stat</span><span class="p">,</span> <span class="n">p_val</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_rel</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">data1</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s1">&#39;less&#39;</span><span class="p">)</span>  <span class="c1"># &#39;less&#39; tests whether it decreased</span>
 
-# Result
-# T-statistic: 24.58803425594304
-# P-value: 0.9999918819424217
-</code></pre>
+<span class="c1"># Result</span>
+<span class="c1"># T-statistic: 24.58803425594304</span>
+<span class="c1"># P-value: 0.9999918819424217</span>
+</code></pre></div>
 
 <p>For the paired-samples t-test, it's in scipy.stats; the method name is ttest_rel. (official docs)</p>
 <p>Taking the significance level as 0.05, since it's already 0.9999, we accept the null hypothesis. That is, we can see that the blood pressure significantly decreased due to the drug effect. The remaining arguments like axis and alternative were explained above, so I'll skip them.</p>
@@ -445,7 +445,9 @@ t_stat, p_val = stats.ttest_rel(data, data1, alternative='less')  # 'less' tests
 
     <aside class="tb-sidebar">
   <div class="tb-sidebar-sticky">
-    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3><ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/web-dev/"><span>Web Development</span><span class="tb-side-count">5</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/career/"><span>Career</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/grad-school/"><span>Grad School</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/conferences/"><span>Conferences</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/growth/"><span>Operations·SEO·Ads</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/seo/"><span>SEO·Search Engines</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/analytics/"><span>Analytics</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/ads/"><span>Ads·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed_en")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/en/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script></section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">Recent posts</h3><ul class="tb-side-recent"><li><a href="/blog/en/cloudflare-self-hosted-analytics-dashboard/">Build Self-Hosted Web Analytics on Cloudflare Workers + D1 — No Server, Setup to Dashboard</a></li><li><a href="/blog/en/cloudflare-worker-d1-analytics/">When to Use Cloudflare Workers — Zero-Backend Server Logic and a CORS Proxy</a></li><li><a href="/blog/en/career-samsung-dx-gcs-2026/">[Career] Samsung Electronics DX G-CS Experienced Hire Interview (AI Vision &amp; Data Optimization)</a></li><li><a href="/blog/en/kaist-grad-mech-interview/">[Admissions] KAIST Grad School Interview (Mechanical Engineering) - Oral Exam Questions &amp; Final Rejection</a></li><li><a href="/blog/en/yonsei-grad-mech-interview/">[Admissions] Yonsei Grad School Interview (Mechanical Engineering) - Oral Exam Questions &amp; Timeline</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">Tags</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/en/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#statistics">#statistics <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#coding-test">#coding-test <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#fluid mechanics">#fluid mechanics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#grad school">#grad school <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#thermodynamics">#thermodynamics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#aptitude">#aptitude <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#networking">#networking <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#new-grad">#new-grad <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#review">#review <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#solid mechanics">#solid mechanics <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/en/tags/">All tags (263) →</a></div></section>
+    <section class="tb-side-card"><h3 class="tb-side-title">Categories</h3>
+          <ul class="tb-side-list" data-cat-signature="web-dev::fastapi|os-settings,cloud::aws|cloudflare|server-setup|database,reviews::career|grad-school|conferences,study::system-design,errors::java|python,data::,growth::seo|analytics|ads"><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/web-dev/"><span>Web Development</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/fastapi/"><span>Python: FastAPI</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/web-dev/os-settings/"><span>OS Settings</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/cloud/"><span>Cloud &amp; Architecture</span><span class="tb-side-count">9</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/aws/"><span>AWS</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/cloudflare/"><span>Cloudflare</span><span class="tb-side-count">2</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/server-setup/"><span>Server Setup</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/cloud/database/"><span>Database</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/reviews/"><span>Reviews</span><span class="tb-side-count">13</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/career/"><span>Career</span><span class="tb-side-count">7</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/grad-school/"><span>Grad School</span><span class="tb-side-count">4</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/reviews/conferences/"><span>Conferences</span><span class="tb-side-count">2</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/study/"><span>Study</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/study/system-design/"><span>System Design Book</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/errors/"><span>Error Docs</span><span class="tb-side-count">1</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/java/"><span>Java</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/errors/python/"><span>Python</span><span class="tb-side-count">1</span></a></li></ul></li><li><div class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/data/"><span>Data Analysis &amp; Statistics</span><span class="tb-side-count">7</span></a></div></li><li><div class="tb-side-row"><button type="button" class="tb-side-toggle" aria-label="하위 카테고리 접기/펼치기"><span class="tb-side-toggle-icon">▶</span></button><a href="/blog/en/category/growth/"><span>Operations·SEO·Ads</span><span class="tb-side-count">6</span></a></div><ul class="tb-side-sub"><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/seo/"><span>SEO·Search Engines</span><span class="tb-side-count">5</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/analytics/"><span>Analytics</span><span class="tb-side-count">1</span></a></li><li class="tb-side-row"><span class="tb-side-toggle-spacer"></span><a href="/blog/en/category/growth/ads/"><span>Ads·AdSense</span></a></li></ul></li></ul><script>(function(){try{var c=JSON.parse(localStorage.getItem("tayblog_cat_collapsed_en")||"[]");if(!c.length)return;var ul=document.currentScript.previousElementSibling;c.forEach(function(s){var a=ul.querySelector('a[href="/blog/en/category/'+s+'/"]');if(!a)return;var li=a.closest("li");if(!li)return;var sub=li.querySelector(".tb-side-sub");var tg=li.querySelector(".tb-side-toggle");if(sub){sub.classList.add("collapsed","no-anim");sub.style.maxHeight="0";}if(tg)tg.classList.add("collapsed")});requestAnimationFrame(function(){ul.querySelectorAll(".tb-side-sub.no-anim").forEach(function(s){s.classList.remove("no-anim")})});}catch(e){}})();</script>
+        </section><section class="tb-side-card tb-side-ad"><div class="tb-adfit tb-adfit-sidebar" data-ad-pos="sidebar"><div class="ad-label">광고</div><ins class="kakao_ad_area" style="display:none" data-ad-unit="DAN-KKurtDE6FnLiPnHE" data-ad-width="250" data-ad-height="250"></ins></div></section><section class="tb-side-card"><h3 class="tb-side-title">Recent posts</h3><ul class="tb-side-recent"><li><a href="/blog/en/browser-local-tool-concierge-agent/">Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano</a></li><li><a href="/blog/en/cloudflare-self-hosted-analytics-dashboard/">Build Self-Hosted Web Analytics on Cloudflare Workers + D1 — No Server, Setup to Dashboard</a></li><li><a href="/blog/en/cloudflare-worker-d1-analytics/">When to Use Cloudflare Workers — Zero-Backend Server Logic and a CORS Proxy</a></li><li><a href="/blog/en/career-samsung-dx-gcs-2026/">[Career] Samsung Electronics DX G-CS Experienced Hire Interview (AI Vision &amp; Data Optimization)</a></li><li><a href="/blog/en/kaist-grad-mech-interview/">[Admissions] KAIST Grad School Interview (Mechanical Engineering) - Oral Exam Questions &amp; Final Rejection</a></li></ul></section><section class="tb-side-card"><h3 class="tb-side-title">Tags</h3><div class="tb-side-tags"><a class="tb-side-tag" href="/blog/en/tags/#AWS">#AWS <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#statistics">#statistics <span>7</span></a><a class="tb-side-tag" href="/blog/en/tags/#SEO">#SEO <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#coding-test">#coding-test <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#fluid mechanics">#fluid mechanics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#grad school">#grad school <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#thermodynamics">#thermodynamics <span>4</span></a><a class="tb-side-tag" href="/blog/en/tags/#2019">#2019 <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#KAIST">#KAIST <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#Python">#Python <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#aptitude">#aptitude <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#networking">#networking <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#new-grad">#new-grad <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#review">#review <span>3</span></a><a class="tb-side-tag" href="/blog/en/tags/#solid mechanics">#solid mechanics <span>3</span></a><a class="tb-side-tag tb-side-tag-more" href="/blog/en/tags/">All tags (274) →</a></div></section>
   </div>
 </aside>
   </div>
@@ -462,7 +464,7 @@ t_stat, p_val = stats.ttest_rel(data, data1, alternative='less')  # 'less' tests
 </footer>
 
 <script src="assets/script.js?v=1780059846"></script>
-<script src="assets/sidebar.js?v=1783710377"></script>
+<script src="assets/sidebar.js?v=1798162219"></script>
 <script src="assets/nav.js?v=1779678971"></script>
 <script src="assets/anchors.js?v=1779960701"></script>
 <script src="assets/copy-code.js?v=1784405090"></script>

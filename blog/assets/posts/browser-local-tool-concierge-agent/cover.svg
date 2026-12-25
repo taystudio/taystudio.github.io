@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f8ff"/>
+      <stop offset="100%" stop-color="#e8f0fe"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <filter id="drop" x="-25%" y="-20%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#1d4ed8" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#halo)"/>
+
+  <!-- Subtle minimal rings -->
+  <circle cx="600" cy="315" r="210" fill="none" stroke="#3b82f6" stroke-opacity="0.10" stroke-width="1.5"/>
+  <circle cx="600" cy="315" r="295" fill="none" stroke="#3b82f6" stroke-opacity="0.06" stroke-width="1.5"/>
+
+  <!-- Centered clean TayStudio T + subtle chat dot -->
+  <g filter="url(#drop)">
+    <rect x="495" y="210" width="210" height="210" rx="52" fill="url(#logoGrad)"/>
+    <rect x="497" y="212" width="206" height="206" rx="50" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2.5"/>
+    <!-- Crisp geometric T -->
+    <path d="M546 270 H654 V298 H615 V368 H585 V298 H546 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- Minimal green active status dot -->
+  <circle cx="688" cy="226" r="22" fill="#ffffff"/>
+  <circle cx="688" cy="226" r="14" fill="#10b981"/>
+</svg>

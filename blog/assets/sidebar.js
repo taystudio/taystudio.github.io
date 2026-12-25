@@ -87,11 +87,24 @@
           var anchor = nav.querySelector('.tb-studios') || nav.querySelector('.tb-lang-toggle') || nav.querySelector('.tb-theme-toggle');
           currentLinks.forEach(function(a) { a.remove(); });
           var lastIdx = settings.menu.length - 1;
+          var LOCK_SVG = '<svg class="tb-nav-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
           settings.menu.forEach(function(m, i) {
             var a = document.createElement('a');
-            a.href = normHref(m.href || '#');
-            a.textContent = m.label || '';
-            a.className = (i === lastIdx && settings.menu.length > 4) ? 'tb-nav-hide-md' : 'tb-nav-hide-sm';
+            var rawHref = m.href || '#';
+            var rawLabel = m.label || '';
+            var isAdmin = rawHref.indexOf('/blog/admin') === 0 || rawLabel.indexOf('🔒') === 0;
+            a.href = normHref(rawHref);
+            var baseCls = (i === lastIdx && settings.menu.length > 4) ? 'tb-nav-hide-md' : 'tb-nav-hide-sm';
+            if (isAdmin) {
+              var cleanLabel = rawLabel.replace(/^🔒\s*/, '') || 'Admin';
+              a.className = baseCls + ' tb-nav-ic-link';
+              a.innerHTML = LOCK_SVG + '<span></span>';
+              a.querySelector('span').textContent = cleanLabel;
+            } else {
+              a.className = baseCls;
+              a.textContent = rawLabel;
+            }
+            if (m.title) a.title = m.title;
             if (anchor) nav.insertBefore(a, anchor);
             else nav.appendChild(a);
           });

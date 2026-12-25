@@ -515,6 +515,90 @@
       .home-pillars { grid-template-columns: 1fr; gap: 10px; }
     }
 
+    /* TayStudio AI Agent slim bar */
+    .home-agent-bar {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(14, 165, 233, 0.05));
+      border: 1px solid rgba(37, 99, 235, 0.22);
+    }
+    .home-agent-bar-l {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+    .home-agent-bar-ic {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .home-agent-bar-txt { min-width: 0; }
+    .home-agent-bar-txt b {
+      display: inline;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin-right: 6px;
+    }
+    .home-agent-bar-txt span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .home-agent-bar-r {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    button.home-agent-btn {
+      width: auto;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform .15s, border-color .15s;
+    }
+    button.home-agent-btn.primary {
+      background: #2563eb;
+      color: #fff;
+      border: 1px solid #2563eb;
+    }
+    button.home-agent-btn.primary:hover { transform: translateY(-1px); background: #1d4ed8; }
+    button.home-agent-btn.ghost {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    button.home-agent-btn.ghost:hover { border-color: var(--primary); color: var(--primary); background: var(--card); }
+    @media (max-width: 640px) {
+      .home-agent-bar { padding: 12px 14px; gap: 10px; }
+      .home-agent-bar-r { width: 100%; }
+      button.home-agent-btn { flex: 1; justify-content: center; }
+    }
+
     /* Tabbed unified FAQ card */
     .home-faq-wrap {
       margin-top: 48px;
@@ -642,13 +726,13 @@
       .hub-hero { padding: 56px 16px 32px; }
     }
 
-    /* What's New bottom-right floating bell + popover */
-    .whatsnew-fab { position:fixed; bottom:24px; right:24px; z-index:90; width:44px; height:44px; border-radius:50%; background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); box-shadow:var(--shadow-lg); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; transition:transform .15s, border-color .15s; }
+    /* What's New bottom-right floating bell + popover (stacked cleanly above AI Agent pill) */
+    .whatsnew-fab { position:fixed; bottom:max(76px, calc(env(safe-area-inset-bottom, 20px) + 56px)); right:20px; z-index:90; width:44px; height:44px; border-radius:50%; background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); box-shadow:var(--shadow-lg); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; transition:transform .15s, border-color .15s; }
     .whatsnew-fab:hover { transform:translateY(-2px); border-color:var(--border-strong); background:var(--card, #fff); }
     .whatsnew-fab svg { width:19px; height:19px; color:var(--text, #1a1d23); }
     .whatsnew-fab .wn-dot { position:absolute; top:8px; right:8px; width:8px; height:8px; background:#dc2626; border-radius:50%; border:2px solid var(--card, #fff); display:none; }
     .whatsnew-fab.has-new .wn-dot { display:block; }
-    .whatsnew-popover { position:fixed; bottom:78px; right:24px; z-index:91; width:360px; max-width:calc(100vw - 32px); max-height:min(62vh, 480px); background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); border-radius:14px; box-shadow:var(--shadow-lg); overflow:hidden; display:flex; flex-direction:column; opacity:0; transform:translateY(8px); transition:opacity .18s, transform .18s; pointer-events:none; }
+    .whatsnew-popover { position:fixed; bottom:130px; right:20px; z-index:9992; width:360px; max-width:calc(100vw - 32px); max-height:min(58vh, 460px); background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); border-radius:14px; box-shadow:var(--shadow-lg); overflow:hidden; display:flex; flex-direction:column; opacity:0; transform:translateY(8px); transition:opacity .18s, transform .18s; pointer-events:none; }
     .whatsnew-popover.open { opacity:1; transform:translateY(0); pointer-events:auto; }
     .wn-pop-header { padding:14px 18px; border-bottom:1px solid var(--border, #e5e7eb); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; gap:12px; }
     .wn-pop-title { font-size:14px; font-weight:700; color:var(--text, #1a1d23); display:flex; align-items:center; gap:8px; flex:1 1 auto; min-width:0; white-space:nowrap; }
@@ -666,8 +750,8 @@
     .wn-tag.UPDATE { background:rgba(37,99,235,0.12); color:#2563eb; }
     .wn-tag.FIX { background:rgba(217,119,6,0.12); color:#d97706; }
     @media (max-width: 640px) {
-      .whatsnew-fab { top:auto; bottom:20px; right:20px; }
-      .whatsnew-popover { top:auto; bottom:80px; right:20px; left:20px; width:auto; max-height:60vh; }
+      .whatsnew-fab { top:auto; bottom:max(66px, calc(env(safe-area-inset-bottom, 14px) + 52px)); right:14px; }
+      .whatsnew-popover { top:auto; bottom:120px; right:14px; left:14px; width:auto; max-height:56vh; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -749,7 +833,7 @@
         const itemsKey = isEn ? 'items_en' : 'items_ko';
         const LAST_SEEN_KEY = 'taystudios.changelog.lastSeen';
         let latestDate = null;
-        fetch('/data/changelog.json').then(r => r.json()).then(data => {
+        fetch('/data/changelog.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
           const raw = data.updates || [];
           if (!raw.length) return;
           raw.sort((a, b) => b.date.localeCompare(a.date));
@@ -912,6 +996,20 @@
       })();
     </script>
 
+    <section class="home-agent-bar" aria-label="TayStudio AI Agent">
+      <div class="home-agent-bar-l">
+        <div class="home-agent-bar-ic" aria-hidden="true">✦</div>
+        <div class="home-agent-bar-txt">
+          <b>AI Agent</b>
+          <span>Find tools by describing your task, run quick math, or drop images and PDFs to convert locally.</span>
+        </div>
+      </div>
+      <div class="home-agent-bar-r">
+        <button type="button" class="home-agent-btn primary" onclick="window.TayStudioAgent ? window.TayStudioAgent.open(false) : document.querySelector('.ts-agent-fab')?.click()">Open Agent</button>
+        <button type="button" class="home-agent-btn ghost" onclick="window.TayStudioAgent ? window.TayStudioAgent.open(true) : document.querySelector('.ts-agent-fab')?.click()">? Guide</button>
+      </div>
+    </section>
+
     <section class="home-trust">
       <div class="home-trust-head">
         <h2 class="home-trust-title">Your files <span class="hl">never leave your browser</span></h2>
@@ -1044,6 +1142,19 @@
           <p class="small">Your files stay on your device. See <a href="/en/licenses/">Licenses</a> for full attributions.</p>
         </div>
       </details>
+
+      <details>
+        <summary>What can TayStudio AI Agent do?</summary>
+        <div class="body">
+          <p>The <b>AI Agent</b> button in the bottom-right corner combines three browser-local capabilities with zero server uploads:</p>
+          <ul>
+            <li><b>Tool discovery &amp; workflows</b>: Finds matching tools across all 44 utilities and orders multi-step tasks (STEP 1, 2, 3).</li>
+            <li><b>Direct file execution (📎 attach or drag)</b>: Converts images to PDF, merges multiple PDFs, strips GPS/EXIF metadata, resizes or converts to WebP/JPG, and stitches images right inside the chat.</li>
+            <li><b>Instant math &amp; Chrome AI</b>: Runs BMI, TDEE calories, compound interest, mortgage, and character counts inline, and uses Chrome on-device Gemini Nano for open-ended questions when available (strictly verified against real tools). Works smoothly on Safari, Edge, Firefox, and mobile too.</li>
+          </ul>
+          <p class="small">Word/Excel conversion, automatic video subtitles, and AI image generation are not supported yet. Click the <b>? Guide</b> button inside the AI Agent header anytime for a full overview.</p>
+        </div>
+      </details>
       </div>
     </section>
     <script>
@@ -1052,7 +1163,7 @@
         const tabs = document.querySelectorAll('.home-faq-tab');
         if (!card || !tabs.length) return;
         const items = Array.from(card.querySelectorAll(':scope > details'));
-        const basicIdx = new Set([2, 3, 4, 8, 9]);
+        const basicIdx = new Set([2, 3, 4, 8, 9, 11]);
         function applyTab(mode) {
           tabs.forEach(t => {
             const on = t.dataset.faqTab === mode;

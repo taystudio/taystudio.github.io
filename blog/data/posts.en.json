@@ -86,6 +86,30 @@
     "lang": "en"
   },
   {
+    "slug": "browser-local-tool-concierge-agent",
+    "title": "Building a Browser-Local AI Agent Without External LLM APIs: Tool Discovery, Direct File Conversion, and Gemini Nano",
+    "date": "2026-12-25",
+    "excerpt": "As a utility site grows to dozens of tools, users struggle to remember tool names and want quick conversions without switching pages. Here is how I built the TayStudio AI Agent entirely inside the browser, combining multi-step tool routing, direct image-to-PDF and PDF merging, instant calculators, and optional on-device Gemini Nano verified with 55 Playwright browser tests.",
+    "category": [
+      "web-dev"
+    ],
+    "tags": [
+      "JavaScript",
+      "Browser AI",
+      "AI Agent",
+      "Intent Routing",
+      "Canvas",
+      "pdf-lib",
+      "Gemini Nano",
+      "Privacy",
+      "Playwright",
+      "QA",
+      "TayStudio"
+    ],
+    "image": "assets/posts/browser-local-tool-concierge-agent/cover.svg",
+    "lang": "en"
+  },
+  {
     "slug": "career-hyundai-carcloud-newgrad-2023",
     "title": "[New Grad] Hyundai Motor — CarCloud Role — Coding Test + 1st Interview (Rejected) Recap (2023 H1)",
     "date": "2023-05-12",
