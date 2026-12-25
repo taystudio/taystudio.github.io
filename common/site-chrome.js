@@ -1811,16 +1811,12 @@ if (document.readyState === 'loading') {
   else run();
 })();
 
-// TayStudio Local Tool Concierge (floating chat assistant — lazy-loaded after page ready)
+// TayStudio AI Agent (floating assistant — non-blocking async load as early as possible)
 (function () {
-  function loadAgent() {
-    if (document.getElementById('ts-tool-agent-script')) return;
-    const s = document.createElement('script');
-    s.id = 'ts-tool-agent-script';
-    s.src = '/common/tool-agent.js';
-    s.defer = true;
-    document.body.appendChild(s);
-  }
-  if (document.readyState === 'complete') loadAgent();
-  else window.addEventListener('load', loadAgent, { once: true });
+  if (document.getElementById('ts-tool-agent-script')) return;
+  const s = document.createElement('script');
+  s.id = 'ts-tool-agent-script';
+  s.src = '/common/tool-agent.js';
+  s.async = true;
+  (document.head || document.documentElement).appendChild(s);
 })();

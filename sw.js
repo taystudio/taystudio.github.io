@@ -11,7 +11,7 @@
  * 이전 = `/tools/sw.js` (scope `./tools/`)만 동작. 사이트 4 카테고리 확장 후 root scope로 통합.
  */
 
-const CACHE_VERSION = 'taystudio-v32';  // v32: TayStudio AI 에이전트 + 공지사항 + 블로그 한·영 글 & SVG 헤더 아이콘.
+const CACHE_VERSION = 'taystudio-v33';  // v33: tool-agent.js 즉시 async 로드 + SW 프리캐시.
 
 // install 시 즉시 캐시 — 루트 + 5 카테고리 hub + about + 공용 자산. 도구별 페이지·vendor는 navigate 시 자연 캐싱
 const STATIC_ASSETS = [
@@ -24,6 +24,7 @@ const STATIC_ASSETS = [
   '/video/',
   '/common/css/style.css',
   '/common/site-chrome.js',
+  '/common/tool-agent.js',
   '/common/icons.svg?v=3',
   '/favicon.svg',
   '/favicon.ico',
