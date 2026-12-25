@@ -1297,13 +1297,17 @@ Catalog:\n${catalogLines}`
     injectStyles();
 
     let fab = document.querySelector('.ts-agent-fab');
+    const fabHtml = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${IS_EN ? 'AI Assistant' : 'AI 도우미'}</span>`;
     if (!fab) {
       fab = document.createElement('button');
       fab.type = 'button';
       fab.className = 'ts-agent-fab';
       fab.setAttribute('aria-label', IS_EN ? 'Open TayStudio AI Assistant' : 'TayStudio AI 도우미 열기');
-      fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${IS_EN ? 'AI Assistant' : 'AI 도우미'}</span>`;
+      fab.innerHTML = fabHtml;
       document.body.appendChild(fab);
+    } else {
+      fab.innerHTML = fabHtml;
+      fab.style.opacity = '';
     }
 
     const panel = document.createElement('div');

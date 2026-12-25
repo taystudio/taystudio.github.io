@@ -1870,11 +1870,21 @@ if (document.readyState === 'loading') {
     const fab = document.createElement('button');
     fab.type = 'button';
     fab.className = 'ts-agent-fab';
+    const fabLabel = isEn ? 'AI Assistant' : 'AI 도우미';
     fab.setAttribute('aria-label', isEn ? 'Open TayStudio AI Assistant' : 'TayStudio AI 도우미 열기');
-    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${isEn ? 'AI Assistant' : 'AI 도우미'}</span>`;
+    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${fabLabel}</span>`;
     fab.addEventListener('click', () => {
       if (window.TayStudioAgent && !window.TayStudioAgent._stub) return;
       window.__tsPendingAgentOpen = { showGuide: false };
+      const span = fab.querySelector('span');
+      if (span) span.textContent = isEn ? 'Opening...' : '여는 중...';
+      fab.style.opacity = '0.85';
+      setTimeout(() => {
+        if (window.TayStudioAgent && window.TayStudioAgent._stub && span) {
+          span.textContent = fabLabel;
+          fab.style.opacity = '';
+        }
+      }, 4000);
     });
     document.body.appendChild(fab);
   }
