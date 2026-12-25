@@ -11,7 +11,7 @@
  * 이전 = `/tools/sw.js` (scope `./tools/`)만 동작. 사이트 4 카테고리 확장 후 root scope로 통합.
  */
 
-const CACHE_VERSION = 'taystudio-v34';  // v34: HTML/JS/CSS/JSON network-first + ETag(no-cache) 재검증으로 배포 즉시 최신 반영.
+const CACHE_VERSION = 'taystudio-v35';  // v35: AI 도우미(AI Assistant) 네이밍 통일 + 병렬 스크립트 로드(?v=2).
 
 // install 시 즉시 캐시 — 루트 + 5 카테고리 hub + about + 공용 자산. 도구별 페이지·vendor는 navigate 시 자연 캐싱
 const STATIC_ASSETS = [

@@ -1870,8 +1870,8 @@ if (document.readyState === 'loading') {
     const fab = document.createElement('button');
     fab.type = 'button';
     fab.className = 'ts-agent-fab';
-    fab.setAttribute('aria-label', isEn ? 'Open TayStudio AI Agent' : 'TayStudio AI 에이전트 열기');
-    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${isEn ? 'AI Agent' : 'AI 에이전트'}</span>`;
+    fab.setAttribute('aria-label', isEn ? 'Open TayStudio AI Assistant' : 'TayStudio AI 도우미 열기');
+    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${isEn ? 'AI Assistant' : 'AI 도우미'}</span>`;
     fab.addEventListener('click', () => {
       if (window.TayStudioAgent && !window.TayStudioAgent._stub) return;
       window.__tsPendingAgentOpen = { showGuide: false };
@@ -1890,10 +1890,10 @@ if (document.readyState === 'loading') {
   if (document.body) ensureAgentFab();
   else document.addEventListener('DOMContentLoaded', ensureAgentFab, { once: true });
 
-  if (!document.getElementById('ts-tool-agent-script')) {
+  if (!document.getElementById('ts-tool-agent-script') && !document.querySelector('script[src*="/common/tool-agent.js"]')) {
     const s = document.createElement('script');
     s.id = 'ts-tool-agent-script';
-    s.src = '/common/tool-agent.js';
+    s.src = '/common/tool-agent.js?v=2';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   }

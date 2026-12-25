@@ -759,7 +759,8 @@
       .fade-up { opacity: 1 !important; transform: none !important; }
     }
   </style>
-<script src="/common/site-chrome.js"></script>
+<script src="/common/site-chrome.js?v=2"></script>
+<script src="/common/tool-agent.js?v=2" defer></script>
 </head>
 <body>
   <div class="hub-bg" aria-hidden="true"></div>
@@ -997,16 +998,16 @@
       })();
     </script>
 
-    <section class="home-agent-bar" aria-label="TayStudio AI Agent">
+    <section class="home-agent-bar" aria-label="TayStudio AI Assistant">
       <div class="home-agent-bar-l">
         <div class="home-agent-bar-ic" aria-hidden="true">✦</div>
         <div class="home-agent-bar-txt">
-          <b>AI Agent</b>
+          <b>AI Assistant</b>
           <span>Find tools by describing your task, run quick math, or drop images and PDFs to convert locally.</span>
         </div>
       </div>
       <div class="home-agent-bar-r">
-        <button type="button" class="home-agent-btn primary" onclick="window.TayStudioAgent ? window.TayStudioAgent.open(false) : document.querySelector('.ts-agent-fab')?.click()">Open Agent</button>
+        <button type="button" class="home-agent-btn primary" onclick="window.TayStudioAgent ? window.TayStudioAgent.open(false) : document.querySelector('.ts-agent-fab')?.click()">Open Assistant</button>
         <button type="button" class="home-agent-btn ghost" onclick="window.TayStudioAgent ? window.TayStudioAgent.open(true) : document.querySelector('.ts-agent-fab')?.click()">? Guide</button>
       </div>
     </section>
@@ -1145,15 +1146,15 @@
       </details>
 
       <details>
-        <summary>What can TayStudio AI Agent do?</summary>
+        <summary>What can TayStudio AI Assistant do?</summary>
         <div class="body">
-          <p>The <b>AI Agent</b> button in the bottom-right corner combines three browser-local capabilities with zero server uploads:</p>
+          <p>The <b>AI Assistant</b> button in the bottom-right corner combines three browser-local capabilities with zero server uploads:</p>
           <ul>
             <li><b>Tool discovery &amp; workflows</b>: Finds matching tools across all 44 utilities and orders multi-step tasks (STEP 1, 2, 3).</li>
             <li><b>Direct file execution (📎 attach or drag)</b>: Converts images to PDF, merges multiple PDFs, strips GPS/EXIF metadata, resizes or converts to WebP/JPG, and stitches images right inside the chat.</li>
             <li><b>Instant math &amp; Chrome AI</b>: Runs BMI, TDEE calories, compound interest, mortgage, and character counts inline, and uses Chrome on-device Gemini Nano for open-ended questions when available (strictly verified against real tools). Works smoothly on Safari, Edge, Firefox, and mobile too.</li>
           </ul>
-          <p class="small">Word/Excel conversion, automatic video subtitles, and AI image generation are not supported yet. Click the <b>? Guide</b> button inside the AI Agent header anytime for a full overview.</p>
+          <p class="small">Word/Excel conversion, automatic video subtitles, and AI image generation are not supported yet. Click the <b>? Guide</b> button inside the AI Assistant header anytime for a full overview.</p>
         </div>
       </details>
       </div>

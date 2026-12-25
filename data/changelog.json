@@ -4,14 +4,14 @@
    "date": "2026-12-25",
    "items_ko": [
     {
-     "text": "TayStudio AI 에이전트 출시 — 우측 하단 'AI 에이전트'에서 필요한 도구를 말로 찾고, 연봉·BMI·대출을 바로 계산하며, 이미지·PDF를 올려 PDF 생성·병합·GPS 삭제·WebP 변환까지 브라우저 안에서 즉시 실행할 수 있어요. (서버 전송 0% · 지원 Chrome에서는 온디바이스 Gemini Nano 보조)",
+     "text": "TayStudio AI 도우미 출시 — 우측 하단 'AI 도우미'에서 필요한 도구를 말로 찾고, 연봉·BMI·대출을 바로 계산하며, 이미지·PDF를 올려 PDF 생성·병합·GPS 삭제·WebP 변환까지 브라우저 안에서 즉시 실행할 수 있어요. (서버 전송 0% · 지원 Chrome에서는 온디바이스 Gemini Nano 보조)",
      "url": "#ai-agent",
      "tag": "NEW"
     }
    ],
    "items_en": [
     {
-     "text": "New: TayStudio AI Agent. Open 'AI Agent' in the bottom-right corner to find tools by describing your task, run quick BMI/loan/compound math, or drop images and PDFs to convert and merge directly in your browser with zero uploads (with optional Chrome on-device Gemini Nano assist).",
+     "text": "New: TayStudio AI Assistant. Open 'AI Assistant' in the bottom-right corner to find tools by describing your task, run quick BMI/loan/compound math, or drop images and PDFs to convert and merge directly in your browser with zero uploads (with optional Chrome on-device Gemini Nano assist).",
      "url": "#ai-agent",
      "tag": "NEW"
     }

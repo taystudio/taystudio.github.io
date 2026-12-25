@@ -596,8 +596,8 @@
       return {
         trace: IS_EN ? ['Instant reply'] : ['즉시 응답'],
         text: IS_EN
-          ? `Hi! I'm TayStudio AI Agent. Ask me to find any of our ${list.length} free browser tools, calculate BMI/mortgage/compound interest, or drop images & PDFs with 📎 to convert and merge right here.`
-          : `안녕하세요! TayStudio AI 에이전트입니다. 보유한 ${list.length}개 무료 도구를 찾아드리고, 연봉·BMI·대출은 바로 계산하며, 이미지나 PDF를 📎로 올리시면 여기서 직접 변환·병합해 드려요.`,
+          ? `Hi! I'm TayStudio AI Assistant. Ask me to find any of our ${list.length} free browser tools, calculate BMI/mortgage/compound interest, or drop images & PDFs with 📎 to convert and merge right here.`
+          : `안녕하세요! TayStudio AI 도우미입니다. 보유한 ${list.length}개 무료 도구를 찾아드리고, 연봉·BMI·대출은 바로 계산하며, 이미지나 PDF를 📎로 올리시면 여기서 직접 변환·병합해 드려요.`,
         promptAttach: true,
         chips: IS_EN
           ? ['Find a tool to merge & sign a PDF', 'Tool to pull MP3 audio from a video', 'BMI 178cm 74kg']
@@ -612,10 +612,10 @@
     }
     if (/(뭐\s*할\s*수\s*있|무슨\s*기능|어떤\s*도구|도움말|사용법|넌\s*누구|누구야|정체가|what\s*can\s*you\s*do|who\s*are\s*you|^help$)/i.test(clean)) {
       return {
-        trace: IS_EN ? ['TayStudio AI Agent'] : ['TayStudio AI 에이전트'],
+        trace: IS_EN ? ['TayStudio AI Assistant'] : ['TayStudio AI 도우미'],
         text: IS_EN
-          ? `I am TayStudio AI Agent (${list.length} free browser tools + local file executor):\n• Fast tool finder & multi-step workflows\n• Instant calculators (BMI, calories, compound interest, mortgage, char count)\n• Direct in-browser execution with 📎: Images → PDF, Merge PDFs, Strip GPS/EXIF + Resize + WebP/JPG, Stitch images\n• Chrome on-device Gemini Nano assist when available`
-          : `저는 TayStudio AI 에이전트입니다 (${list.length}개 무료 도구 + 로컬 파일 실행):\n• 빠른 도구 검색 & 복합 작업 순서 안내\n• 연봉·BMI·복리·대출·글자수 즉시 계산\n• 📎 파일 첨부 시 여기서 바로 실행: 이미지 → PDF, PDF 병합, GPS/EXIF 삭제·압축·리사이즈·WebP 변환, 이미지 이어붙이기\n• Chrome 내장 AI(Gemini Nano) 지원 시 자연어 대화 보조`,
+          ? `I am TayStudio AI Assistant (${list.length} free browser tools + local file executor):\n• Fast tool finder & multi-step workflows\n• Instant calculators (BMI, calories, compound interest, mortgage, char count)\n• Direct in-browser execution with 📎: Images → PDF, Merge PDFs, Strip GPS/EXIF + Resize + WebP/JPG, Stitch images\n• Chrome on-device Gemini Nano assist when available`
+          : `저는 TayStudio AI 도우미입니다 (${list.length}개 무료 도구 + 로컬 파일 실행):\n• 빠른 도구 검색 & 복합 작업 순서 안내\n• 연봉·BMI·복리·대출·글자수 즉시 계산\n• 📎 파일 첨부 시 여기서 바로 실행: 이미지 → PDF, PDF 병합, GPS/EXIF 삭제·압축·리사이즈·WebP 변환, 이미지 이어붙이기\n• Chrome 내장 AI(Gemini Nano) 지원 시 자연어 대화 보조`,
         promptAttach: true,
       };
     }
@@ -884,12 +884,12 @@
     if (!api) return null;
     const catalogLines = list.map((t) => `${t.path}: ${t.title}`).join('\n');
     const systemPrompt = IS_EN
-      ? `You are TayStudio AI Agent, a concise, helpful browser-local assistant.
+      ? `You are TayStudio AI Assistant, a concise, helpful browser-local assistant.
 You can: (1) recommend ONLY real tools from the catalog below, (2) invite the user to attach images/PDFs with 📎 to convert/merge directly in chat, and (3) answer brief conversational follow-ups naturally in 1-2 short sentences.
 Never invent tool URLs or features outside the catalog.
 Reply ONLY in valid JSON: {"reply": "short natural answer", "paths": ["/en/.../"], "suggestAttach": false}
 Catalog:\n${catalogLines}`
-      : `당신은 TayStudio AI 에이전트입니다. 친절하고 간결한 한국어 비서로 1~2문장으로 자연스럽게 답하세요.
+      : `당신은 TayStudio AI 도우미입니다. 친절하고 간결한 한국어 도우미로 1~2문장으로 자연스럽게 답하세요.
 가능한 일: (1) 아래 카탈로그에 실제로 있는 도구 경로만 추천, (2) 이미지·PDF 변환/병합이 필요하면 📎 버튼으로 파일 첨부를 안내, (3) 일상 대화나 맥락 있는 후속 질문에 자연스럽게 응대.
 카탈로그에 없는 URL이나 미지원 기능을 절대 지어내지 마세요.
 반드시 JSON 형식으로만 답하세요: {"reply": "자연스러운 짧은 답변", "paths": ["/.../" ], "suggestAttach": false}
@@ -1036,7 +1036,7 @@ Catalog:\n${catalogLines}`
       ? [{ path: '/en/pdf/', title: 'Browse all PDF Tools' }, { path: '/en/image/', title: 'Browse all Image Tools' }, { path: '/en/video/', title: 'Browse all Video Tools' }]
       : [{ path: '/pdf/', title: 'PDF 도구 전체 보기' }, { path: '/image/', title: '이미지 도구 전체 보기' }, { path: '/video/', title: '동영상 도구 전체 보기' }];
     return {
-      trace: IS_EN ? ['Local Agent'] : ['로컬 에이전트'],
+      trace: IS_EN ? ['Local Assistant'] : ['로컬 도우미'],
       text: IS_EN
         ? `I couldn't find an exact match among ${list.length} tools yet. Tell me the task (e.g. "sign PDF", "strip GPS", "BMI 178cm 74kg") or drop images/PDFs with 📎 to run directly here:`
         : `현재 ${list.length}개 도구 중 딱 맞는 항목을 아직 못 찾았어요. 원하시는 작업(예: "사진 집주소 삭제", "연봉 6천 실수령액")을 말씀하시거나 📎로 이미지·PDF를 바로 올려보세요:`,
@@ -1134,7 +1134,7 @@ Catalog:\n${catalogLines}`
         box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22); overflow: hidden;
         font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
       }
-      .ts-agent-panel.open { display: flex; animation: tsAgentPop .18s ease-out; }
+      .ts-agent-panel.open { display: flex; animation: tsAgentPop .09s ease-out; }
       .ts-agent-panel.drag-over { border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22); }
       @keyframes tsAgentPop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
       .ts-agent-head {
@@ -1301,26 +1301,26 @@ Catalog:\n${catalogLines}`
       fab = document.createElement('button');
       fab.type = 'button';
       fab.className = 'ts-agent-fab';
-      fab.setAttribute('aria-label', IS_EN ? 'Open TayStudio AI Agent' : 'TayStudio AI 에이전트 열기');
-      fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${IS_EN ? 'AI Agent' : 'AI 에이전트'}</span>`;
+      fab.setAttribute('aria-label', IS_EN ? 'Open TayStudio AI Assistant' : 'TayStudio AI 도우미 열기');
+      fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span>${IS_EN ? 'AI Assistant' : 'AI 도우미'}</span>`;
       document.body.appendChild(fab);
     }
 
     const panel = document.createElement('div');
     panel.className = 'ts-agent-panel';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', IS_EN ? 'TayStudio AI Agent' : 'TayStudio AI 에이전트');
+    panel.setAttribute('aria-label', IS_EN ? 'TayStudio AI Assistant' : 'TayStudio AI 도우미');
     panel.innerHTML = `
       <div class="ts-agent-head">
         <div class="ts-agent-head-l">
           <div class="ts-agent-badge">T</div>
           <div>
-            <div class="ts-agent-title">${IS_EN ? 'TayStudio AI Agent' : 'TayStudio AI 에이전트'}</div>
+            <div class="ts-agent-title">${IS_EN ? 'TayStudio AI Assistant' : 'TayStudio AI 도우미'}</div>
             <div class="ts-agent-sub" id="tsAgentSub">${IS_EN ? '● Browser Local | Search &amp; Run' : '● 브라우저 로컬 · 도구 찾기 + 즉시 실행'}</div>
           </div>
         </div>
         <div class="ts-agent-head-r">
-          <button type="button" class="ts-agent-help" id="tsAgentHelpBtn" aria-label="${IS_EN ? 'How to use AI Agent' : 'AI 에이전트 사용법 보기'}">? ${IS_EN ? 'Guide' : '사용법'}</button>
+          <button type="button" class="ts-agent-help" id="tsAgentHelpBtn" aria-label="${IS_EN ? 'How to use AI Assistant' : 'AI 도우미 사용법 보기'}">? ${IS_EN ? 'Guide' : '사용법'}</button>
           <button type="button" class="ts-agent-close" aria-label="Close">✕</button>
         </div>
       </div>
@@ -1549,8 +1549,8 @@ Catalog:\n${catalogLines}`
           greeted = true;
           appendBot({
             text: IS_EN
-              ? 'Hi! I am TayStudio AI Agent. Ask me to find any free tool, run quick calculations, or drop images/PDFs with 📎 to convert and merge right here.'
-              : '안녕하세요! TayStudio AI 에이전트입니다. 필요한 무료 도구를 빠르게 찾아드리고, 연봉·BMI·대출은 바로 계산하며, 이미지·PDF를 📎로 올리시면 여기서 직접 변환·병합해 드려요.',
+              ? 'Hi! I am TayStudio AI Assistant. Ask me to find any free tool, run quick calculations, or drop images/PDFs with 📎 to convert and merge right here.'
+              : '안녕하세요! TayStudio AI 도우미입니다. 필요한 무료 도구를 빠르게 찾아드리고, 연봉·BMI·대출은 바로 계산하며, 이미지·PDF를 📎로 올리시면 여기서 직접 변환·병합해 드려요.',
             promptAttach: true,
           }, IS_EN
             ? [
