@@ -1903,7 +1903,7 @@ if (document.readyState === 'loading') {
   if (!document.getElementById('ts-tool-agent-script') && !document.querySelector('script[src*="/common/tool-agent.js"]')) {
     const s = document.createElement('script');
     s.id = 'ts-tool-agent-script';
-    s.src = '/common/tool-agent.js?v=2';
+    s.src = '/common/tool-agent.js?v=3';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   }

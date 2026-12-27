@@ -11,7 +11,7 @@
  * 이전 = `/tools/sw.js` (scope `./tools/`)만 동작. 사이트 4 카테고리 확장 후 root scope로 통합.
  */
 
-const CACHE_VERSION = 'taystudio-v36';  // v36: 하위 페이지 로딩 중 클릭 시 '여는 중...' 즉시 피드백.
+const CACHE_VERSION = 'taystudio-v37';  // v37: pdf-lib·tool-titles 프리캐시 (오프라인·비행기 모드 PDF 생성 보장).
 
 // install 시 즉시 캐시 — 루트 + 5 카테고리 hub + about + 공용 자산. 도구별 페이지·vendor는 navigate 시 자연 캐싱
 const STATIC_ASSETS = [
@@ -25,6 +25,8 @@ const STATIC_ASSETS = [
   '/common/css/style.css',
   '/common/site-chrome.js',
   '/common/tool-agent.js',
+  '/common/tool-titles.json',
+  '/pdf/vendor/pdf-lib.min.js',
   '/common/icons.svg?v=3',
   '/favicon.svg',
   '/favicon.ico',

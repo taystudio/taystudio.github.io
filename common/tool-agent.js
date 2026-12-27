@@ -19,7 +19,7 @@
     return `${(b / (1024 * 1024)).toFixed(2)} MB`;
   };
 
-  // Lazy-load vendored pdf-lib (MIT, local /pdf/vendor/pdf-lib.min.js) only when PDF action runs
+  // Load vendored pdf-lib (MIT, local /pdf/vendor/pdf-lib.min.js) lazily or during idle so Airplane Mode PDF works
   let pdfLibPromise = null;
   function loadPdfLib() {
     if (window.PDFLib && window.PDFLib.PDFDocument) return Promise.resolve(window.PDFLib);
@@ -28,11 +28,31 @@
       const s = document.createElement('script');
       s.src = '/pdf/vendor/pdf-lib.min.js';
       s.async = true;
-      s.onload = () => (window.PDFLib ? resolve(window.PDFLib) : reject(new Error('PDFLib missing')));
-      s.onerror = () => reject(new Error('Failed to load pdf-lib'));
+      s.onload = () => {
+        if (window.PDFLib) resolve(window.PDFLib);
+        else { pdfLibPromise = null; reject(new Error('PDFLib missing')); }
+      };
+      s.onerror = () => { pdfLibPromise = null; reject(new Error('Failed to load pdf-lib')); };
       document.head.appendChild(s);
     });
     return pdfLibPromise;
+  }
+  function warmPdfLib() {
+    if (window.PDFLib && window.PDFLib.PDFDocument) return;
+    if (navigator.onLine === false) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    loadPdfLib().catch(() => {});
+  }
+  function scheduleIdleWarmup() {
+    const run = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => warmPdfLib(), { timeout: 2500 });
+      } else {
+        setTimeout(warmPdfLib, 1500);
+      }
+    };
+    if (document.readyState === 'complete') run();
+    else window.addEventListener('load', run, { once: true });
   }
 
   // Track created Object URLs so we clean up cleanly on page unload
@@ -1573,6 +1593,7 @@ Catalog:\n${catalogLines}`
               ]);
         }
         setGuide(Boolean(showGuide));
+        warmPdfLib();
         if (!showGuide) setTimeout(() => input.focus(), 60);
       }
     }
@@ -1594,6 +1615,7 @@ Catalog:\n${catalogLines}`
     async function handleFilesAdded(fileList) {
       const added = Array.from(fileList || []).filter((f) => f && f.size > 0);
       if (!added.length) return;
+      warmPdfLib();
       attachedFiles = [...attachedFiles, ...added].slice(0, 20);
       renderTray();
       const names = added.map((f) => f.name).join(', ');
@@ -1649,4 +1671,5 @@ Catalog:\n${catalogLines}`
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
+  scheduleIdleWarmup();
 })();
