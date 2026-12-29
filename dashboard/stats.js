@@ -70,14 +70,22 @@
     paint();
   }
 
-  /* ── 실시간 (지금 보는 중) — 20초마다 갱신 ── */
+  /* ── 실시간 (지금 보는 중) — 60초마다 갱신, 백그라운드 탭에서는 중지 (D1 쿼리 절감) ── */
   var rtTimer = null;
+  var rtVisBound = false;
   function startRealtime() {
     pollRealtime();
     if (rtTimer) clearInterval(rtTimer);
-    rtTimer = setInterval(pollRealtime, 20000);
+    rtTimer = setInterval(pollRealtime, 60000);
+    if (!rtVisBound) {
+      rtVisBound = true;
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) pollRealtime();
+      });
+    }
   }
   function pollRealtime() {
+    if (document.hidden) return;
     if (state.demo) { setRt(2 + Math.floor(Math.abs(Math.sin(Date.now() / 6e4)) * 6), [{ path: '/tools/salary/' }, { path: '/image/compress/' }]); return; }
     fetch('/_stats/realtime?token=' + encodeURIComponent(state.token), { cache: 'no-store' })
       .then(function (r) { return (r.ok && (r.headers.get('content-type') || '').indexOf('json') > -1) ? r.json() : null; })
