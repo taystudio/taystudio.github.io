@@ -11,7 +11,7 @@
  * 이전 = `/tools/sw.js` (scope `./tools/`)만 동작. 사이트 4 카테고리 확장 후 root scope로 통합.
  */
 
-const CACHE_VERSION = 'taystudio-v38';  // v38: PDF 모자이크(영구 가림) + AI 도우미 모자이크 라우팅 반영.
+const CACHE_VERSION = 'taystudio-v39';  // v39: PDF 페이지 정리 / PDF 주석·모자이크 타이틀 구분 반영.
 
 // install 시 즉시 캐시 — 루트 + 5 카테고리 hub + about + 공용 자산. 도구별 페이지·vendor는 navigate 시 자연 캐싱
 const STATIC_ASSETS = [
