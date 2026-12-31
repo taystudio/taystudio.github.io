@@ -19,8 +19,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="TayStudio PDF">
-  <meta property="og:title" content="PDF 편집·주석 | 무료 PDF 글자·형광펜·가림 (한글 글꼴)">
-  <meta property="og:description" content="PDF 위에 텍스트·펜·형광펜·도형을 얹고 흰색으로 가립니다. 한글·영문 글꼴 지원. 가입·설치 없이 브라우저 안에서.">
+  <meta property="og:title" content="PDF 편집·주석·모자이크 | 무료 PDF 글자·형광펜·영구 가림">
+  <meta property="og:description" content="PDF 위에 텍스트·펜·형광펜·도형을 얹고 모자이크(영구 텍스트 제거)·흰색으로 가립니다. 한글·영문 글꼴 지원. 가입·설치 없이 브라우저 안에서.">
   <meta property="og:url" content="https://taystudios.com/pdf/pdf-annotate/">
   <meta property="og:image" content="https://taystudios.com/og-image.png">
   <meta property="og:image:secure_url" content="https://taystudios.com/og-image.png">
@@ -29,13 +29,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="TayStudio — 자주 쓰는 무료 도구 모음">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PDF 편집·주석 | 무료">
-  <meta name="twitter:description" content="PDF에 글자·형광펜·가림을 드래그로 — 한글·영문 글꼴.">
+  <meta name="twitter:title" content="PDF 편집·주석·모자이크 | 무료">
+  <meta name="twitter:description" content="PDF에 글자·형광펜·영구 모자이크 가림을 드래그로 — 한글·영문 글꼴.">
   <meta name="twitter:image" content="https://taystudios.com/og-image.png">
   <meta name="twitter:image:alt" content="TayStudio — 자주 쓰는 무료 도구 모음">
-  <title>PDF 편집·주석 | 무료 PDF 글자·형광펜·가림 (한글 글꼴)</title>
-  <meta name="description" content="무료 PDF 편집·주석 도구. PDF 위에 텍스트(한글·영문 글꼴)·펜·형광펜·도형을 얹고 흰색으로 가려 양식 작성·수정·민감정보 가림. pdf-lib·pdf.js 기반, 외부 업로드 없이 브라우저 안에서 처리.">
-  <meta name="keywords" content="pdf 편집, pdf 주석, pdf 글자 넣기, pdf 텍스트 입력, pdf 형광펜, pdf 가림, pdf 흰색 지우기, pdf 양식 작성, 무료 pdf 편집기, pdf 메모">
+  <title>PDF 편집·주석·모자이크 | 무료 PDF 글자·형광펜·영구 가림</title>
+  <meta name="description" content="무료 PDF 편집·주석·모자이크 도구. PDF 위에 텍스트(한글·영문 글꼴)·펜·형광펜·도형을 얹고 민감정보를 모자이크(원본 텍스트 영구 제거) 또는 흰색으로 가립니다. 외부 업로드 없이 브라우저 안에서 처리.">
+  <meta name="keywords" content="pdf 편집, pdf 주석, pdf 모자이크, pdf 개인정보 가림, pdf 영구 가림, pdf 글자 넣기, pdf 텍스트 입력, pdf 형광펜, pdf 가림, pdf 흰색 지우기, pdf 양식 작성, 무료 pdf 편집기">
   <link rel="canonical" href="https://taystudios.com/pdf/pdf-annotate/">
   <link rel="alternate" hreflang="ko" href="https://taystudios.com/pdf/pdf-annotate/">
 <link rel="alternate" hreflang="x-default" href="https://taystudios.com/pdf/pdf-annotate/">
@@ -59,7 +59,8 @@
         "자유 펜 드로잉",
         "형광펜 하이라이트",
         "사각형·도형",
-        "흰색 가림 (기존 내용 덮기·민감정보 가림)",
+        "흰색 가림 (기존 내용 덮기)",
+        "모자이크 영구 가림 (원본 텍스트 레이어 제거, 복사·추출 차단)",
         "드래그로 위치 이동 + 글자 크기·색·글꼴 편집",
         "영역 선택·올가미로 묶어 Delete 키로 한 번에 삭제",
         "지우개로 펜·형광펜을 지나간 부분만 부분 지우기",
@@ -108,8 +109,8 @@
         },
         {
           "@type": "Question",
-          "name": "민감정보를 가릴 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "흰색 가림 도구로 주민번호·계좌번호 등을 덮을 수 있습니다. 다만 시각적으로 가리는 방식이므로, 원본 텍스트가 추출되지 않도록 하려면 가린 영역이 글자를 완전히 덮는지 확인하세요." }
+          "name": "민감정보를 모자이크로 영구 가릴 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 모자이크 도구로 주민번호·계좌번호·연락처를 드래그해 가리면, 저장 시 해당 페이지를 고해상도 이미지로 평탄화(플래튼)해 구워 원본 텍스트 레이어가 완전히 제거됩니다. 가린 글자는 복사하거나 추출할 수 없으며, 모자이크가 없는 페이지는 원본 벡터 품질 그대로 유지됩니다." }
         },
         {
           "@type": "Question",
@@ -138,7 +139,7 @@
       .pa-toolcard .pa-tool i{ font-size:17px; }
       .pa-toolcard .pa-row{ margin-top:6px; font-size:11px; gap:6px; white-space:nowrap; }
       .pa-toolcard .pa-sw{ width:19px; height:19px; }
-      .pa-toolcard #fontRow, .pa-toolcard #sizeRow, .pa-toolcard #thickRow{ font-size:11px; }
+      .pa-toolcard #fontRow, .pa-toolcard #sizeRow, .pa-toolcard #thickRow, .pa-toolcard #mosaicRow{ font-size:11px; }
       .pa-toolcard .pa-hint{ display:none; }
     }
     .pa-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
@@ -186,11 +187,11 @@
   <main class="container">
     <div class="breadcrumb"><a href="/">홈</a> · <a href="../">PDF</a> · 편집·주석</div>
     <h1>PDF 편집·주석</h1>
-    <p class="lead">PDF 위에 <b>텍스트·펜·형광펜·도형</b>을 얹고 <b>흰색으로 가립니다</b>. 한글·영문 글꼴을 지원하고, 모든 처리는 브라우저 안에서만 일어납니다.</p>
+    <p class="lead">PDF 위에 <b>텍스트·펜·형광펜·도형</b>을 얹고, 민감정보는 <b>모자이크(영구 가림)</b>나 <b>흰색</b>으로 가립니다. 한글·영문 글꼴을 지원하고, 모든 처리는 브라우저 안에서만 일어납니다.</p>
 
     <div class="privacy-box">🔒 <b>입력 PDF는 외부로 전송되지 않습니다.</b> pdf-lib·pdf.js JavaScript 라이브러리로 브라우저 안에서만 처리됩니다.</div>
 
-    <div class="pa-note">⚠️ 이미 박혀 있는 글자를 직접 고치는 게 아니라 <b>위에 덧입히는</b> 방식입니다. 기존 내용을 바꾸려면 <b>가림(흰색)</b>으로 덮고 그 위에 텍스트를 얹으세요.</div>
+    <div class="pa-note">⚠️ 기존 내용을 수정할 때는 <b>가림(흰색)</b>으로 덮고 텍스트를 얹으세요. 주민번호·계좌번호 등 <b>복사·추출까지 막아야 하는 민감정보</b>는 <b>모자이크</b>를 쓰면 저장 시 해당 페이지의 텍스트 레이어가 완전히 제거됩니다.</div>
 
     <div class="pa-layout">
         <div class="pa-card pa-area-file">
@@ -208,6 +209,7 @@
             <div class="pa-tool" data-tool="hl"><i class="fa-solid fa-highlighter"></i>형광펜</div>
             <div class="pa-tool" data-tool="rect"><i class="fa-regular fa-square"></i>사각형</div>
             <div class="pa-tool" data-tool="white"><i class="fa-solid fa-fill-drip"></i>가림(흰색)</div>
+            <div class="pa-tool" data-tool="mosaic"><i class="fa-solid fa-table-cells"></i>모자이크</div>
             <div class="pa-tool" data-tool="rsel"><i class="fa-solid fa-vector-square"></i>영역 선택</div>
             <div class="pa-tool" data-tool="lasso"><i class="fa-solid fa-draw-polygon"></i>올가미 선택</div>
             <div class="pa-tool" data-tool="eraser"><i class="fa-solid fa-eraser"></i>지우개</div>
@@ -216,7 +218,9 @@
           <div class="pa-row" id="fontRow">글꼴 <select id="fontSel" style="flex:1;padding:5px 6px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);font-size:12px"></select></div>
           <div class="pa-row" id="sizeRow">글자 크기 <input type="range" class="pa-range" id="fontSize" min="9" max="48" value="16"> <span id="fontSizeVal">16</span></div>
           <div class="pa-row" id="thickRow" style="display:none">두께 <input type="range" class="pa-range" id="thick" min="1" max="14" value="3"> <span id="thickVal">3</span></div>
-          <div class="pa-hint">💡 텍스트 박스 <b>클릭</b> → 글자 크기·색·글꼴 변경(즉시) / 내용 재입력. ✛ 이동 · × 삭제.<br>🗑️ <b>영역 선택</b>(네모)·<b>올가미</b>(자유)로 감싼 뒤 <b>Delete 키</b>로 삭제 (Esc 해제). <b>지우개</b>는 드래그로 지나간 부분만 지움(선은 부분 지우기, 글자·도형은 통째로).</div>
+          <div class="pa-row" id="mosaicRow" style="display:none">모자이크 강도 <input type="range" class="pa-range" id="mosaicSize" min="6" max="28" value="14"> <span id="mosaicVal">14</span></div>
+          <div class="pa-hint" id="mosaicNote" style="display:none;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.35);border-radius:7px;padding:6px 8px;color:var(--text);">🛡️ <b>영구 모자이크(텍스트 제거)</b>: 모자이크를 적용한 페이지는 저장 시 고해상도 이미지로 구워져 가린 글자를 복사·추출할 수 없습니다.</div>
+          <div class="pa-hint">💡 텍스트 박스 <b>클릭</b> → 글자 크기·색·글꼴 변경(즉시) / 내용 재입력. ✛ 이동 · × 삭제.<br>🛡️ <b>모자이크</b>는 드래그로 민감정보를 가리며, 저장 시 해당 페이지 원본 텍스트가 영구 제거됩니다.<br>🗑️ <b>영역 선택</b>(네모)·<b>올가미</b>(자유)로 감싼 뒤 <b>Delete 키</b>로 삭제 (Esc 해제). <b>지우개</b>는 드래그로 지나간 부분만 지움(선은 부분 지우기, 글자·도형·모자이크는 통째로).</div>
         </div>
 
         <div class="pa-card pa-area-save">
@@ -265,7 +269,7 @@
       <ul class="pa-usecases">
         <li><b>신청서·양식 채우기</b>인쇄 없이 빈칸에 이름·날짜·내용을 바로 입력</li>
         <li><b>오타·내용 수정</b>틀린 부분을 흰색으로 가리고 그 위에 새 글자</li>
-        <li><b>민감정보 가림</b>주민번호·계좌번호 등을 흰색으로 덮어 제출</li>
+        <li><b>민감정보 영구 가림</b>주민번호·계좌번호·연락처를 모자이크로 가려 복사·추출 차단</li>
         <li><b>강조·검토</b>형광펜·사각형·펜으로 중요한 곳 표시</li>
         <li><b>도장·서명 자리</b>텍스트·손글씨 글꼴로 표시 (서명은 전자서명 도구도)</li>
         <li><b>과제·결재</b>코멘트를 얹어 회신</li>
@@ -289,7 +293,7 @@
       <ul>
         <li><b>외부 업로드 없음</b> — PDF는 브라우저 메모리에서만 처리됩니다. pdf-lib·pdf.js가 클라이언트 사이드로 동작.</li>
         <li><b>서버 저장 없음</b> — 운영자도 파일 내용을 볼 수 없습니다. 탭을 닫으면 메모리에서 사라집니다.</li>
-        <li><b>가림 주의</b> — 흰색 가림은 위에 덮는 방식입니다. 추출 차단이 중요하면 가린 영역이 글자를 완전히 덮는지 확인하세요.</li>
+        <li><b>모자이크 영구 가림</b> — <b>모자이크</b>를 적용한 페이지는 저장 시 고해상도 이미지로 평탄화(플래튼)되어 원본 텍스트 레이어가 완전히 사라집니다. 반면 <b>흰색 가림</b>은 위에 덮는 방식이므로 민감정보 차단에는 모자이크를 권장합니다.</li>
       </ul>
 
       <h2>관련 도구</h2>
@@ -304,7 +308,7 @@
       <details><summary>PDF가 외부 서버로 업로드되나요?</summary><div class="answer">전송되지 않습니다. <b>브라우저의 pdf-lib·pdf.js JavaScript 라이브러리</b>에서만 처리하며, 운영자도 PDF 내용을 볼 수 없습니다.</div></details>
       <details><summary>이미 있는 글자를 직접 고칠 수 있나요?</summary><div class="answer">PDF는 글자가 좌표에 고정돼 있어 기존 글자를 직접 수정·재배치하는 것은 불가능합니다. 대신 <b>흰색 가림</b>으로 덮은 뒤 그 위에 새 텍스트를 얹는 방식으로 수정합니다.</div></details>
       <details><summary>한글 글꼴도 지원하나요?</summary><div class="answer">네. 나눔고딕·고운돋움·나눔명조·나눔손글씨·검은고딕·도현 등 한글 글꼴과 Helvetica·Times New Roman·Courier 등 영문 글꼴을 지원하며, 선택한 글꼴이 출력 PDF에 함께 포함됩니다.</div></details>
-      <details><summary>민감정보를 가릴 수 있나요?</summary><div class="answer">흰색 가림 도구로 주민번호·계좌번호 등을 덮을 수 있습니다. 시각적으로 가리는 방식이므로, 원본 텍스트가 추출되지 않도록 하려면 가린 영역이 글자를 완전히 덮는지 확인하세요.</div></details>
+      <details><summary>민감정보를 모자이크로 영구 가릴 수 있나요?</summary><div class="answer">네. <b>모자이크</b> 도구로 주민번호·계좌번호·연락처 등을 드래그해 가리면, 저장 시 해당 페이지를 고해상도 이미지로 평탄화해 구워 <b>원본 텍스트 레이어가 완전히 제거</b>됩니다. 가린 글자는 드래그 복사나 텍스트 추출이 불가능하며, 모자이크가 없는 페이지는 원본 벡터 그대로 유지됩니다.</div></details>
       <details><summary>그린 선이나 주석을 지울 수 있나요?</summary><div class="answer">네. <b>지우개</b>로 펜·형광펜을 드래그하면 지나간 부분만 지워지고(부분 지우기), <b>영역 선택</b>(네모)·<b>올가미</b>(자유 곡선)로 여러 주석을 묶은 뒤 <b>Delete 키</b>로 한 번에 삭제할 수 있습니다. 텍스트 박스는 × 버튼으로도 지웁니다.</div></details>
 
       <section class="sources" style="margin-top:32px;">
@@ -323,6 +327,6 @@
   <script src="/common/site-chrome.js"></script>
   <script src="/pdf/vendor/pdf-lib.min.js" defer></script>
   <script src="/pdf/vendor/fontkit.umd.min.js" defer></script>
-  <script type="module" src="./pdf-annotate.js?v=5"></script>
+  <script type="module" src="./pdf-annotate.js?v=6"></script>
 </body>
 </html>

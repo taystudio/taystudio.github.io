@@ -20,8 +20,8 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:site_name" content="TayStudio PDF">
-  <meta property="og:title" content="PDF Edit & Annotate | Free PDF Text, Highlight, White-out">
-  <meta property="og:description" content="Add text, pen, highlighter and shapes on a PDF and white-out content. Korean & English fonts. No signup, no install — runs in your browser.">
+  <meta property="og:title" content="PDF Edit, Annotate & Mosaic Redact | Free Browser PDF Tool">
+  <meta property="og:description" content="Add text, pen, highlighter, shapes, white-out, and permanent mosaic redaction on a PDF. Korean & English fonts. No signup, no upload — runs in your browser.">
   <meta property="og:url" content="https://taystudios.com/en/pdf/pdf-annotate/">
   <meta property="og:image" content="https://taystudios.com/og-image-en.png">
   <meta property="og:image:secure_url" content="https://taystudios.com/og-image-en.png">
@@ -30,13 +30,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="TayStudio — Free privacy-first browser tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PDF Edit & Annotate | Free">
-  <meta name="twitter:description" content="Add text, highlight, and white-out on a PDF — KR/EN fonts.">
+  <meta name="twitter:title" content="PDF Edit, Annotate & Mosaic Redact | Free">
+  <meta name="twitter:description" content="Add text, highlight, white-out, and permanent mosaic redaction on a PDF — KR/EN fonts.">
   <meta name="twitter:image" content="https://taystudios.com/og-image-en.png">
   <meta name="twitter:image:alt" content="TayStudio — Free privacy-first browser tools">
-  <title>PDF Edit & Annotate | Free PDF Text, Highlight, White-out</title>
-  <meta name="description" content="Free PDF editor & annotator — add text (KR/EN fonts), pen, highlighter, shapes, and white-out to fill forms, fix or redact. Processed in your browser, no upload.">
-  <meta name="keywords" content="pdf edit, pdf annotate, add text to pdf, pdf highlighter, pdf white out, fill pdf form, free pdf editor, pdf markup">
+  <title>PDF Edit, Annotate & Mosaic Redact | Free Browser PDF Tool</title>
+  <meta name="description" content="Free PDF editor, annotator & mosaic redaction tool — add text (KR/EN fonts), pen, highlighter, shapes, white-out, and permanent pixel mosaic that strips underlying text. Processed in your browser, no upload.">
+  <meta name="keywords" content="pdf edit, pdf annotate, pdf mosaic, redact pdf, blur pdf, add text to pdf, pdf highlighter, pdf white out, fill pdf form, free pdf editor">
   <link rel="canonical" href="https://taystudios.com/en/pdf/pdf-annotate/">
   <meta name="robots" content="noindex, follow">
 <script type="application/ld+json">
@@ -59,7 +59,8 @@
         "Freehand pen",
         "Highlighter",
         "Rectangle / shapes",
-        "White-out (cover content / hide sensitive info)",
+        "White-out (cover content)",
+        "Permanent Mosaic redaction (flattens redacted pages to remove underlying text)",
         "Drag to position + edit size, color, font",
         "Marquee / lasso select then Delete to remove in one go",
         "Eraser rubs out just the part of a stroke you drag over",
@@ -108,8 +109,8 @@
         },
         {
           "@type": "Question",
-          "name": "Can I hide sensitive info?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use the white-out tool to cover IDs or account numbers. It covers visually, so to prevent text extraction make sure the white box fully covers the characters." }
+          "name": "Can I permanently redact sensitive info with mosaic?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drag over IDs, account numbers, or addresses with the Mosaic tool. On save, pages containing mosaic are flattened into high-resolution images so the underlying text layer is permanently removed and cannot be copied or extracted, while untouched pages keep original vector quality." }
         },
         {
           "@type": "Question",
@@ -138,7 +139,7 @@
       .pa-toolcard .pa-tool i{ font-size:17px; }
       .pa-toolcard .pa-row{ margin-top:6px; font-size:11px; gap:6px; white-space:nowrap; }
       .pa-toolcard .pa-sw{ width:19px; height:19px; }
-      .pa-toolcard #fontRow, .pa-toolcard #sizeRow, .pa-toolcard #thickRow{ font-size:11px; }
+      .pa-toolcard #fontRow, .pa-toolcard #sizeRow, .pa-toolcard #thickRow, .pa-toolcard #mosaicRow{ font-size:11px; }
       .pa-toolcard .pa-hint{ display:none; }
     }
     .pa-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
@@ -186,11 +187,11 @@
   <main class="container">
     <div class="breadcrumb"><a href="/en/">Home</a> · <a href="../">PDF</a> · Edit & Annotate</div>
     <h1>PDF Edit & Annotate</h1>
-    <p class="lead">Add <b>text, pen, highlighter and shapes</b> on a PDF and <b>white-out</b> content. Korean & English fonts, all processed in your browser.</p>
+    <p class="lead">Add <b>text, pen, highlighter and shapes</b> on a PDF, or hide sensitive info with <b>permanent mosaic</b> and <b>white-out</b>. Korean & English fonts, all processed in your browser.</p>
 
     <div class="privacy-box">🔒 <b>Your PDF is never uploaded.</b> Everything runs in your browser via the pdf-lib & pdf.js JavaScript libraries.</div>
 
-    <div class="pa-note">⚠️ This <b>overlays</b> on top of the PDF rather than editing existing text in place. To change existing content, cover it with <b>white-out</b> and add new text on top.</div>
+    <div class="pa-note">⚠️ Use <b>white-out</b> to cover text and type over it. For <b>sensitive info that must not be copyable</b> (IDs, SSN, bank accounts), use <b>Mosaic</b> — redacted pages are flattened on save so underlying text is permanently removed.</div>
 
     <div class="pa-layout">
         <div class="pa-card pa-area-file">
@@ -208,6 +209,7 @@
             <div class="pa-tool" data-tool="hl"><i class="fa-solid fa-highlighter"></i>Highlight</div>
             <div class="pa-tool" data-tool="rect"><i class="fa-regular fa-square"></i>Rectangle</div>
             <div class="pa-tool" data-tool="white"><i class="fa-solid fa-fill-drip"></i>White-out</div>
+            <div class="pa-tool" data-tool="mosaic"><i class="fa-solid fa-table-cells"></i>Mosaic</div>
             <div class="pa-tool" data-tool="rsel"><i class="fa-solid fa-vector-square"></i>Select area</div>
             <div class="pa-tool" data-tool="lasso"><i class="fa-solid fa-draw-polygon"></i>Lasso select</div>
             <div class="pa-tool" data-tool="eraser"><i class="fa-solid fa-eraser"></i>Eraser</div>
@@ -216,7 +218,9 @@
           <div class="pa-row" id="fontRow">Font <select id="fontSel" style="flex:1;padding:5px 6px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);font-size:12px"></select></div>
           <div class="pa-row" id="sizeRow">Text size <input type="range" class="pa-range" id="fontSize" min="9" max="48" value="16"> <span id="fontSizeVal">16</span></div>
           <div class="pa-row" id="thickRow" style="display:none">Thickness <input type="range" class="pa-range" id="thick" min="1" max="14" value="3"> <span id="thickVal">3</span></div>
-          <div class="pa-hint">💡 Click a text box → change size, color or font (live) / retype. ✛ move · × delete.<br>🗑️ <b>Select area</b> (box) or <b>Lasso</b> (free) then press <b>Delete</b> (Esc to clear). <b>Eraser</b> rubs out just the part you drag over (strokes erase partially; text/shapes whole).</div>
+          <div class="pa-row" id="mosaicRow" style="display:none">Block size <input type="range" class="pa-range" id="mosaicSize" min="6" max="28" value="14"> <span id="mosaicVal">14</span></div>
+          <div class="pa-hint" id="mosaicNote" style="display:none;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.35);border-radius:7px;padding:6px 8px;color:var(--text);">🛡️ <b>Permanent redaction</b>: Pages with mosaic are flattened into high-res images on save so hidden text cannot be copied or extracted.</div>
+          <div class="pa-hint">💡 Click a text box → change size, color or font (live) / retype. ✛ move · × delete.<br>🛡️ <b>Mosaic</b> drags pixel blocks over sensitive data and permanently strips the text layer on those pages when saved.<br>🗑️ <b>Select area</b> (box) or <b>Lasso</b> (free) then press <b>Delete</b> (Esc to clear). <b>Eraser</b> rubs out just the part you drag over (strokes erase partially; text/shapes/mosaic whole).</div>
         </div>
 
         <div class="pa-card pa-area-save">
@@ -265,7 +269,7 @@
       <ul class="pa-usecases">
         <li><b>Fill forms</b>type names, dates and details into blanks without printing</li>
         <li><b>Fix typos</b>white-out the wrong part and type new text over it</li>
-        <li><b>Hide sensitive info</b>cover IDs / account numbers with white-out before sharing</li>
+        <li><b>Permanent redaction</b>pixelate IDs, account numbers & addresses with Mosaic so hidden text cannot be copied</li>
         <li><b>Highlight & review</b>mark key spots with highlighter, rectangle or pen</li>
         <li><b>Signature / stamp spot</b>use text or a handwriting font (or the e-sign tool)</li>
         <li><b>Assignments & approvals</b>add comments and send back</li>
@@ -289,7 +293,7 @@
       <ul>
         <li><b>No upload</b> — the PDF is processed only in browser memory via pdf-lib & pdf.js.</li>
         <li><b>No server storage</b> — the operator cannot see your file. Closing the tab clears it from memory.</li>
-        <li><b>White-out note</b> — white-out covers visually. If preventing text extraction matters, ensure the box fully covers the characters.</li>
+        <li><b>Permanent Mosaic redaction</b> — pages containing <b>Mosaic</b> are flattened into high-resolution images on save so underlying text is permanently removed. <b>White-out</b> is a visual overlay, so use Mosaic for sensitive data.</li>
       </ul>
 
       <h2>Related tools</h2>
@@ -304,7 +308,7 @@
       <details><summary>Are my PDFs uploaded to a server?</summary><div class="answer">No. All processing runs in your browser via the <b>pdf-lib and pdf.js JavaScript libraries</b>; the operator cannot see your PDF content.</div></details>
       <details><summary>Can I edit existing text directly?</summary><div class="answer">PDF text is fixed at coordinates, so editing or reflowing existing text is not possible. Instead, cover it with <b>white-out</b> and add new text on top.</div></details>
       <details><summary>Are Korean fonts supported?</summary><div class="answer">Yes. Korean fonts (Nanum Gothic, Gowun Dodum, Nanum Myeongjo, etc.) and English fonts (Helvetica, Times New Roman, Courier, etc.) are supported, and the chosen font is embedded in the output PDF.</div></details>
-      <details><summary>Can I hide sensitive info?</summary><div class="answer">Use the white-out tool to cover IDs or account numbers. It covers visually, so to prevent text extraction make sure the white box fully covers the characters.</div></details>
+      <details><summary>Can I permanently redact sensitive info with mosaic?</summary><div class="answer">Yes. Drag over IDs, account numbers, or addresses with the <b>Mosaic</b> tool. On save, pages with mosaic are flattened into high-resolution images so the <b>underlying text layer is permanently removed</b> and cannot be copied or extracted, while untouched pages stay lossless vector.</div></details>
       <details><summary>Can I erase strokes or annotations?</summary><div class="answer">Yes. The <b>eraser</b> rubs out only the part of a pen/highlighter stroke you drag over, and <b>Select area</b> (box) or <b>Lasso</b> (freeform) lets you group annotations and remove them with the <b>Delete</b> key. Text boxes also have an × button.</div></details>
 
       <section class="sources" style="margin-top:32px;">
@@ -323,6 +327,6 @@
   <script src="/common/site-chrome.js"></script>
   <script src="/pdf/vendor/pdf-lib.min.js" defer></script>
   <script src="/pdf/vendor/fontkit.umd.min.js" defer></script>
-  <script type="module" src="./pdf-annotate.js?v=5"></script>
+  <script type="module" src="./pdf-annotate.js?v=6"></script>
 </body>
 </html>

@@ -46,7 +46,7 @@ const fontFamily = (key) => {
 
 let pdfBytes = null, pdfjsDoc = null, pdfName = '';
 let curPage = 1, pageCount = 1, viewport = null;
-let tool = 'select', color = COLORS[0], fontSize = 16, thick = 3, fontKey = CFG.defaultFont;
+let tool = 'select', color = COLORS[0], fontSize = 16, thick = 3, mosaicSize = 14, fontKey = CFG.defaultFont;
 let activeText = null;
 let annos = [];
 let selection = [], selOutline = null;   // selected annotations + selection outline
@@ -91,6 +91,8 @@ document.querySelectorAll('.pa-tool').forEach(b => {
     $('sizeRow').style.display = textMode ? 'flex' : 'none';
     $('fontRow').style.display = textMode ? 'flex' : 'none';
     $('thickRow').style.display = (tool === 'pen' || tool === 'hl' || tool === 'rect' || tool === 'eraser') ? 'flex' : 'none';
+    if ($('mosaicRow')) $('mosaicRow').style.display = (tool === 'mosaic') ? 'flex' : 'none';
+    if ($('mosaicNote')) $('mosaicNote').style.display = (tool === 'mosaic') ? 'block' : 'none';
     $('overlay').style.cursor = (tool === 'select') ? 'default' : 'crosshair';
     $('overlay').style.pointerEvents = (tool === 'select') ? 'none' : 'auto';
     redrawOverlay(); renderTextBoxes();
@@ -98,6 +100,7 @@ document.querySelectorAll('.pa-tool').forEach(b => {
 });
 $('fontSize').oninput = (e) => { fontSize = +e.target.value; $('fontSizeVal').textContent = fontSize; if (activeText && (tool === 'text' || tool === 'select')) { activeText.size = fontSize; liveStyleActive(); } };
 $('thick').oninput = (e) => { thick = +e.target.value; $('thickVal').textContent = thick; };
+if ($('mosaicSize')) $('mosaicSize').oninput = (e) => { mosaicSize = +e.target.value; $('mosaicVal').textContent = mosaicSize; };
 
 (function initFontSelect() {
   const sel = $('fontSel');
@@ -148,6 +151,37 @@ $('prevPage').onclick = () => gotoPage(curPage - 1);
 $('nextPage').onclick = () => gotoPage(curPage + 1);
 $('pageNum').onchange = () => gotoPage(+$('pageNum').value);
 
+function drawMosaicOnCtx(dstCtx, srcCanvas, nx, ny, nw, nh, blockPx, showOutline) {
+  if (!srcCanvas || !srcCanvas.width || !srcCanvas.height) return;
+  const W = dstCtx.canvas.width, H = dstCtx.canvas.height;
+  const sx = Math.max(0, Math.floor(nx * W));
+  const sy = Math.max(0, Math.floor(ny * H));
+  const ex = Math.min(W, Math.ceil((nx + nw) * W));
+  const ey = Math.min(H, Math.ceil((ny + nh) * H));
+  const rw = ex - sx, rh = ey - sy;
+  if (rw < 2 || rh < 2) return;
+  const blk = Math.max(4, Math.round(blockPx || 14));
+  const cols = Math.max(1, Math.round(rw / blk));
+  const rows = Math.max(1, Math.round(rh / blk));
+  const tiny = document.createElement('canvas');
+  tiny.width = cols; tiny.height = rows;
+  const tctx = tiny.getContext('2d');
+  tctx.imageSmoothingEnabled = true;
+  tctx.imageSmoothingQuality = 'medium';
+  tctx.drawImage(srcCanvas, sx, sy, rw, rh, 0, 0, cols, rows);
+  dstCtx.save();
+  dstCtx.imageSmoothingEnabled = false;
+  dstCtx.drawImage(tiny, 0, 0, cols, rows, sx, sy, rw, rh);
+  if (showOutline) {
+    dstCtx.strokeStyle = 'rgba(37,99,235,.45)';
+    dstCtx.lineWidth = 1;
+    dstCtx.setLineDash([4, 3]);
+    dstCtx.strokeRect(sx + 0.5, sy + 0.5, rw - 1, rh - 1);
+    dstCtx.setLineDash([]);
+  }
+  dstCtx.restore();
+}
+
 function redrawOverlay() {
   const c = $('overlay').getContext('2d'); const W = $('overlay').width, H = $('overlay').height;
   c.clearRect(0, 0, W, H);
@@ -160,6 +194,8 @@ function redrawOverlay() {
       c.save(); c.strokeStyle = a.color; c.lineWidth = a.w; c.strokeRect(a.nx * W, a.ny * H, a.nw * W, a.nh * H); c.restore();
     } else if (a.type === 'white') {
       c.save(); c.fillStyle = '#fff'; c.strokeStyle = 'rgba(0,0,0,.12)'; c.lineWidth = 1; c.fillRect(a.nx * W, a.ny * H, a.nw * W, a.nh * H); c.strokeRect(a.nx * W, a.ny * H, a.nw * W, a.nh * H); c.restore();
+    } else if (a.type === 'mosaic') {
+      drawMosaicOnCtx(c, $('pdfCanvas'), a.nx, a.ny, a.nw, a.nh, a.block || 14, true);
     }
   });
   drawSelection(c, W, H);
@@ -191,7 +227,7 @@ ov.addEventListener('pointerdown', (e) => {
   if (tool === 'eraser') { clearSelection(); draft = { type: 'eraser', pts: [p] }; eraseAtNorm(p); redrawOverlay(); renderTextBoxes(); drawEraserCursor(p); return; }
   if (tool === 'rsel' || tool === 'lasso') clearSelection();
   if (isPathTool(tool)) draft = { type: tool, page: curPage, pts: [p], color, w: thick };
-  else draft = { type: tool, page: curPage, nx: p.nx, ny: p.ny, nw: 0, nh: 0, color, w: thick, _sx: p.nx, _sy: p.ny };
+  else draft = { type: tool, page: curPage, nx: p.nx, ny: p.ny, nw: 0, nh: 0, color, w: thick, block: mosaicSize, _sx: p.nx, _sy: p.ny };
 });
 ov.addEventListener('pointermove', (e) => {
   if (!draft) return;
@@ -294,6 +330,8 @@ function redrawDraft() {
     c.strokeStyle = '#2563eb'; c.lineWidth = 1.5; c.setLineDash([6, 4]); c.beginPath(); draft.pts.forEach((p, i) => { const x = p.nx * W, y = p.ny * H; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.setLineDash([]);
   } else if (draft.type === 'white') {
     c.fillStyle = '#fff'; c.strokeStyle = 'rgba(0,0,0,.2)'; c.fillRect(draft.nx * W, draft.ny * H, draft.nw * W, draft.nh * H); c.strokeRect(draft.nx * W, draft.ny * H, draft.nw * W, draft.nh * H);
+  } else if (draft.type === 'mosaic') {
+    drawMosaicOnCtx(c, $('pdfCanvas'), draft.nx, draft.ny, draft.nw, draft.nh, draft.block || mosaicSize, true);
   } else if (draft.type === 'rsel') {
     c.fillStyle = 'rgba(37,99,235,.08)'; c.fillRect(draft.nx * W, draft.ny * H, draft.nw * W, draft.nh * H);
     c.strokeStyle = '#2563eb'; c.lineWidth = 1.5; c.setLineDash([6, 4]); c.strokeRect(draft.nx * W, draft.ny * H, draft.nw * W, draft.nh * H); c.setLineDash([]);
@@ -355,7 +393,8 @@ async function loadFontBytes(key) {
 
 async function bakeToBytes() {
   const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
-  const needFont = annos.some(a => a.type === 'text' && a.text.trim());
+  const mosaicPages = new Set(annos.filter(a => a.type === 'mosaic').map(a => a.page));
+  const needFont = annos.some(a => a.type === 'text' && a.text.trim() && !mosaicPages.has(a.page));
   const doc = await PDFDocument.load(pdfBytes.slice(0), { ignoreEncryption: false });
   if (doc.isEncrypted) throw new Error('ENCRYPTED');
   const embedded = {};
@@ -367,6 +406,7 @@ async function bakeToBytes() {
   };
   const pages = doc.getPages();
   for (const a of annos) {
+    if (mosaicPages.has(a.page)) continue; // flattened below for true permanent redaction
     const pg = pages[a.page - 1]; if (!pg) continue;
     const { width: PW, height: PH } = pg.getSize();
     const inv = 1 / SCALE;
@@ -388,6 +428,66 @@ async function bakeToBytes() {
       a.text.split('\n').forEach((ln, i) => { if (!ln) return; pg.drawText(ln, { x: a.nx * PW + 2 * inv, y: PH - a.ny * PH - sizePt * (i + 0.82), size: sizePt, font, color: rgb(col.r, col.g, col.b) }); });
     }
   }
+
+  if (mosaicPages.size > 0) {
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (_) {} }
+    const REDACT_SCALE = 2.0;
+    const ratio = REDACT_SCALE / SCALE;
+    for (const pNum of [...mosaicPages].sort((x, y) => x - y)) {
+      const pIdx = pNum - 1;
+      if (pIdx < 0 || pIdx >= doc.getPageCount()) continue;
+      $('status').textContent = `Flattening redacted page… (${pNum}p)`;
+      const pdfPage = await pdfjsDoc.getPage(pNum);
+      const vp1 = pdfPage.getViewport({ scale: 1 });
+      const vp = pdfPage.getViewport({ scale: REDACT_SCALE });
+      const flatCv = document.createElement('canvas');
+      flatCv.width = Math.round(vp.width);
+      flatCv.height = Math.round(vp.height);
+      const fctx = flatCv.getContext('2d');
+      fctx.fillStyle = '#ffffff';
+      fctx.fillRect(0, 0, flatCv.width, flatCv.height);
+      await pdfPage.render({ canvasContext: fctx, viewport: vp }).promise;
+
+      const FW = flatCv.width, FH = flatCv.height;
+      for (const a of annos) {
+        if (a.page !== pNum) continue;
+        if (a.type === 'mosaic') {
+          drawMosaicOnCtx(fctx, flatCv, a.nx, a.ny, a.nw, a.nh, (a.block || 14) * ratio, false);
+        } else if (a.type === 'white') {
+          fctx.save(); fctx.fillStyle = '#ffffff';
+          fctx.fillRect(a.nx * FW, a.ny * FH, a.nw * FW, a.nh * FH);
+          fctx.restore();
+        } else if (a.type === 'rect') {
+          fctx.save(); fctx.strokeStyle = a.color || '#111111'; fctx.lineWidth = a.w * ratio;
+          fctx.strokeRect(a.nx * FW, a.ny * FH, a.nw * FW, a.nh * FH);
+          fctx.restore();
+        } else if (a.type === 'pen' || a.type === 'hl') {
+          fctx.save(); fctx.strokeStyle = a.color || '#111111'; fctx.lineCap = 'round'; fctx.lineJoin = 'round';
+          fctx.lineWidth = (a.type === 'hl' ? a.w * 3 : a.w) * ratio;
+          if (a.type === 'hl') fctx.globalAlpha = 0.4;
+          fctx.beginPath();
+          a.pts.forEach((pt, i) => { const x = pt.nx * FW, y = pt.ny * FH; i ? fctx.lineTo(x, y) : fctx.moveTo(x, y); });
+          fctx.stroke(); fctx.restore();
+        } else if (a.type === 'text' && a.text.trim()) {
+          let key = a.font || CFG.defaultFont;
+          if (FONTS[key] && FONTS[key].latin && /[^\x00-\xff]/.test(a.text)) key = 'nanumgothic';
+          const fs = a.size * ratio;
+          fctx.save(); fctx.fillStyle = a.color || '#111111'; fctx.font = `${fs}px ${fontFamily(key)}`; fctx.textBaseline = 'alphabetic';
+          a.text.split('\n').forEach((ln, i) => { if (!ln) return; fctx.fillText(ln, a.nx * FW + 2 * ratio, a.ny * FH + fs * (i + 0.85)); });
+          fctx.restore();
+        }
+      }
+
+      const jpgBlob = await new Promise((resolve, reject) =>
+        flatCv.toBlob((b) => (b ? resolve(b) : reject(new Error('canvas'))), 'image/jpeg', 0.90)
+      );
+      const jpgImg = await doc.embedJpg(new Uint8Array(await jpgBlob.arrayBuffer()));
+      doc.removePage(pIdx);
+      const newPg = doc.insertPage(pIdx, [vp1.width, vp1.height]);
+      newPg.drawImage(jpgImg, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+    }
+  }
+
   return await doc.save();
 }
 
