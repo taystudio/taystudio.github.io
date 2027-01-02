@@ -1314,9 +1314,18 @@ class SiteHeader extends HTMLElement {
         box.innerHTML = box.innerHTML.replace(/^\s*📱\s*/, tipSvg);
       }
     });
-    // 4) 파일 드롭존 아이콘
+    // 4) 파일 드롭존 아이콘 + 모바일 줄바꿈 정리 (단어 1개/1글자 고아 줄바꿈 방지)
     document.querySelectorAll('.file-drop-zone .drop-icon').forEach((el) => {
       if (!el.querySelector('svg')) el.innerHTML = makeUseSvg('upload');
+    });
+    document.querySelectorAll('.file-drop-zone .drop-title').forEach((el) => {
+      if (el.querySelector('.drop-nowrap')) return;
+      const html = el.innerHTML;
+      const next = html.replace(
+        /(\s+)(or click to (?:select|choose)(?:\s+images)?|클릭해서 선택(?:\s*\([^)]+\))?)(\s*)$/,
+        '$1<span class="drop-nowrap">$2</span>$3'
+      );
+      if (next !== html) el.innerHTML = next;
     });
     // 4-b) 주의(.note) / 팁 안내 이모지 → 통일된 벡터 SVG
     document.querySelectorAll('.note, .pa-note').forEach((el) => {

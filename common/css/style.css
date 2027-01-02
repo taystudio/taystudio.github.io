@@ -1796,13 +1796,22 @@ button:hover {
 .file-drop-zone .drop-title {
   font-weight: 600;
   font-size: 15px;
+  line-height: 1.45;
   color: var(--text);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  word-break: keep-all;
+}
+
+.file-drop-zone .drop-title .drop-nowrap {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .file-drop-zone .drop-hint {
   font-size: 12.5px;
+  line-height: 1.45;
   color: var(--muted);
+  word-break: keep-all;
 }
 
 .file-drop-zone input[type="file"] {
