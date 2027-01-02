@@ -1300,13 +1300,30 @@ class SiteHeader extends HTMLElement {
     document.querySelectorAll('.tool-search .ts-icon').forEach((el) => {
       if (!el.querySelector('svg')) el.innerHTML = makeUseSvg('search');
     });
-    // 3) 프라이버시 안내 자물쇠 아이콘
+    const warnSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#d97706" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-3px;margin-right:5px" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+    const tipSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-3px;margin-right:5px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+    // 3) 프라이버시 안내 자물쇠 아이콘 (.icon 래퍼 유무 모두 처리)
     document.querySelectorAll('.privacy-box .icon').forEach((el) => {
       if (!el.querySelector('svg')) el.innerHTML = makeUseSvg('shield-check');
+    });
+    document.querySelectorAll('.privacy-box').forEach((box) => {
+      if (box.querySelector('.icon')) return;
+      if (/^\s*🔒\s*/.test(box.innerHTML)) {
+        box.innerHTML = box.innerHTML.replace(/^\s*🔒\s*/, '<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px;margin-right:5px" aria-hidden="true"><use href="/common/icons.svg?v=3#shield-check"/></svg>');
+      } else if (/^\s*📱\s*/.test(box.innerHTML)) {
+        box.innerHTML = box.innerHTML.replace(/^\s*📱\s*/, tipSvg);
+      }
     });
     // 4) 파일 드롭존 아이콘
     document.querySelectorAll('.file-drop-zone .drop-icon').forEach((el) => {
       if (!el.querySelector('svg')) el.innerHTML = makeUseSvg('upload');
+    });
+    // 4-b) 주의(.note) / 팁 안내 이모지 → 통일된 벡터 SVG
+    document.querySelectorAll('.note, .pa-note').forEach((el) => {
+      if (/^\s*⚠️?\s*/.test(el.innerHTML)) el.innerHTML = el.innerHTML.replace(/^\s*⚠️?\s*/, warnSvg);
+    });
+    document.querySelectorAll('p.small, .help-tip, #helpTip').forEach((el) => {
+      if (/^\s*💡\s*/.test(el.innerHTML)) el.innerHTML = el.innerHTML.replace(/^\s*💡\s*/, tipSvg);
     });
     // 5) 시즌 배너 아이콘
     document.querySelectorAll('.season-banner .icon').forEach((el) => {
