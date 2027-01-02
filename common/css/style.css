@@ -398,12 +398,21 @@ h1 {
   font-weight: 700;
   margin-bottom: 8px;
   letter-spacing: -0.02em;
+  word-break: keep-all;
+  text-wrap: balance;
 }
 
 h2 {
   font-size: 20px;
   font-weight: 600;
   margin-bottom: 12px;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.subtitle, .lead, .lede {
+  word-break: keep-all;
+  text-wrap: pretty;
 }
 
 .subtitle {
@@ -1812,6 +1821,7 @@ button:hover {
   line-height: 1.45;
   color: var(--muted);
   word-break: keep-all;
+  text-wrap: balance;
 }
 
 .file-drop-zone input[type="file"] {
@@ -2393,7 +2403,7 @@ h1, h2 { letter-spacing: -0.03em; font-weight: 800; }
 }
 /* 검색·개인정보·드롭존·시즌배너 SVG 아이콘 정렬 */
 .tool-search .ts-icon svg { width: 16px; height: 16px; display: block; color: var(--muted); }
-.privacy-box { word-break: keep-all; }
+.privacy-box, .pa-note, .note { word-break: keep-all; text-wrap: pretty; }
 .privacy-box .icon {
   width: 24px; height: 24px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
